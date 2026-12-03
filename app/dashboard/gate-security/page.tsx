@@ -1076,29 +1076,29 @@ export default function GateSecurityDashboardPage() {
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
       {/* Top Banner & Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-6 shadow-sm">
-        <div className="max-w-7xl mx-auto min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-5 shadow-sm">
+        <div className="max-w-7xl mx-auto min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Link
               href="/dashboard"
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm whitespace-nowrap shrink-0"
               title="Return to Main Dashboard"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
             </Link>
             <div>
               <div className="flex items-center gap-3 flex-wrap">
                 <div className="p-2 rounded-xl bg-red-600 text-white shadow-md shadow-red-500/20 shrink-0">
-                  <ShieldAlert className="w-6 h-6" />
+                  <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2 flex-wrap whitespace-nowrap">
+                  <h1 className="text-lg font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2 flex-wrap whitespace-nowrap">
                     Gate Security &amp; Asset Protection
                     <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-red-100 dark:bg-red-950/80 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 whitespace-nowrap shrink-0">
                       Company Isolated
                     </span>
                   </h1>
-                  <p className="text-base text-slate-500 dark:text-slate-400 font-medium">
+                  <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
                     Plant Perimeter, Weighbridge Fast-Pass, Visitor RFID &amp; Emergency Gate Ops
                   </p>
                 </div>
@@ -1107,9 +1107,9 @@ export default function GateSecurityDashboardPage() {
           </div>
 
           {/* Right Header: Theme Toggle & Company Context */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <div className="text-right hidden sm:block">
-              <div className="text-base font-bold text-slate-800 dark:text-slate-200 flex items-center justify-end gap-1.5 whitespace-nowrap">
+              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-end gap-1.5 whitespace-nowrap">
                 <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>{companyInfo.companyName}</span>
               </div>
@@ -1120,36 +1120,36 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-sm transition-all whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-sm transition-all whitespace-nowrap shrink-0"
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
+      <main className="max-w-7xl mx-auto px-4 py-4 space-y-4">
         {/* Company Isolation Alert & Verification Banner */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-200 dark:border-red-900/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-sm">
+        <div className="p-4 rounded-xl bg-gradient-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-200 dark:border-red-900/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
             <div>
-              <span className="text-base font-bold text-slate-900 dark:text-white">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">
                 Multi-Tenant Gate Security Enforced
               </span>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 All visitor passes, vehicle weighbridge fast-passes, frisking audits, and night patrols are strictly scoped to{' '}
                 <span className="font-bold text-slate-900 dark:text-slate-100">{companyInfo.companyName}</span> ({companyInfo.id}). Cross-tenant leakage is strictly blocked.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
               CCTV Surveillance 100%
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800">
               Fire Lanes Clear
             </span>
           </div>
@@ -1157,63 +1157,63 @@ export default function GateSecurityDashboardPage() {
 
         {/* Global Key Metrics Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
+          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-slate-400">Vehicles in Plant</p>
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{activeVehiclesCount}</h3>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Vehicles in Plant</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{activeVehiclesCount}</h3>
               <p className="text-xs font-semibold text-emerald-600 mt-0.5">Weighbridge active</p>
             </div>
-            <div className="p-3 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400">
-              <Truck className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400">
+              <Truck className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
+          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-slate-400">Active Visitors</p>
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{activeVisitorsCount}</h3>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Active Visitors</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{activeVisitorsCount}</h3>
               <p className="text-xs font-semibold text-blue-600 mt-0.5">RFID badge verified</p>
             </div>
-            <div className="p-3 rounded-xl bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
-              <Users className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+              <Users className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
+          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-slate-400">Detained Cargo</p>
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{detainedInspectionsCount}</h3>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Detained Cargo</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{detainedInspectionsCount}</h3>
               <p className="text-xs font-semibold text-rose-600 mt-0.5">Discrepancy / Audit</p>
             </div>
-            <div className="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
-              <AlertTriangle className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
+              <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
+          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-slate-400">Parking Violations</p>
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{parkingViolationsCount}</h3>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Parking Violations</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{parkingViolationsCount}</h3>
               <p className="text-xs font-semibold text-amber-600 mt-0.5">Emergency lane checks</p>
             </div>
-            <div className="p-3 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
-              <AlertOctagon className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
+              <AlertOctagon className="w-5 h-5" />
             </div>
           </div>
         </div>
 
         {/* Sub-Tabs Navigation */}
         <div className="border-b border-slate-200 dark:border-slate-800">
-          <nav className="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3">
+          <nav className="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar pb-3">
             <button
               onClick={() => setActiveTab('vehicles')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'vehicles'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Truck className="w-5 h-5 shrink-0" />
+              <Truck className="w-4 h-4 shrink-0" />
               <span>1. Vehicle Gate Entry &amp; Weighbridge</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {vehicles.length}
@@ -1222,13 +1222,13 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={() => setActiveTab('visitors')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'visitors'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Users className="w-5 h-5 shrink-0" />
+              <Users className="w-4 h-4 shrink-0" />
               <span>2. Visitor &amp; Contractor RFID</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {visitors.length}
@@ -1237,13 +1237,13 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={() => setActiveTab('inspections')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'inspections'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <FileCheck2 className="w-5 h-5 shrink-0" />
+              <FileCheck2 className="w-4 h-4 shrink-0" />
               <span>3. Physical Cargo Inspection</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {inspections.length}
@@ -1252,13 +1252,13 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={() => setActiveTab('traffic')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'traffic'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Car className="w-5 h-5 shrink-0" />
+              <Car className="w-4 h-4 shrink-0" />
               <span>4. Parking &amp; Traffic Bay</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {traffic.length}
@@ -1267,13 +1267,13 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={() => setActiveTab('emergency')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'emergency'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Flame className="w-5 h-5 shrink-0" />
+              <Flame className="w-4 h-4 shrink-0" />
               <span>5. Fire &amp; Emergency Gate Ops</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {emergencies.length}
@@ -1282,13 +1282,13 @@ export default function GateSecurityDashboardPage() {
 
             <button
               onClick={() => setActiveTab('patrol')}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-base transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'patrol'
                   ? 'bg-red-600 text-white shadow-md shadow-red-500/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Lock className="w-5 h-5 shrink-0" />
+              <Lock className="w-4 h-4 shrink-0" />
               <span>6. Night Shift Patrol</span>
               <span className="ml-1 px-2 py-0.5 rounded-full text-xs bg-black/20 text-white shrink-0">
                 {patrols.length}
@@ -1302,66 +1302,66 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Inward &amp; Outward Vehicle Gate Entries
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   FASTag / ANPR vehicle gate passes, weighbridge tonnage, driver credentials &amp; e-Way bills.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('vehicle')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Log Vehicle Inward Entry</span>
               </button>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Gate Pass #</th>
-                      <th className="px-5 py-4">Vehicle &amp; Transporter</th>
-                      <th className="px-5 py-4">Driver &amp; License</th>
-                      <th className="px-5 py-4">Purpose &amp; Documents</th>
-                      <th className="px-5 py-4">Weighbridge (Kg)</th>
-                      <th className="px-5 py-4">Status</th>
-                      <th className="px-5 py-4 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5">Gate Pass #</th>
+                      <th className="px-3.5 py-2.5">Vehicle &amp; Transporter</th>
+                      <th className="px-3.5 py-2.5">Driver &amp; License</th>
+                      <th className="px-3.5 py-2.5">Purpose &amp; Documents</th>
+                      <th className="px-3.5 py-2.5">Weighbridge (Kg)</th>
+                      <th className="px-3.5 py-2.5">Status</th>
+                      <th className="px-3.5 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {vehicles.map((v) => (
                       <tr key={v.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {v.gatePassNumber}
                           <div className="text-xs text-slate-400 font-sans">
                             {new Date(v.inwardTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                             <Truck className="w-4 h-4 text-slate-400" />
                             {v.vehicleNumber}
                           </div>
                           <div className="text-xs text-slate-500 font-medium">{v.vehicleType} • {v.transporterAgency}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-semibold text-slate-800 dark:text-slate-200">{v.driverName}</div>
                           <div className="text-xs text-slate-500">{v.driverPhone} • {v.driverLicenseNumber}</div>
                         </td>
-                        <td className="px-5 py-4">
-                          <span className="font-semibold text-sm px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <td className="px-3.5 py-2.5">
+                          <span className="font-semibold text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                             {v.entryPurpose.replace(/_/g, ' ')}
                           </span>
                           <div className="text-xs text-slate-500 mt-1">
                             EWB: {v.ewayBillNumber || 'N/A'} • DC: {v.deliveryChallanRef || 'N/A'}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {v.netWeightKg ? (
                             <div>
                               <span className="font-black text-emerald-600">Net: {v.netWeightKg.toLocaleString()} kg</span>
@@ -1373,9 +1373,9 @@ export default function GateSecurityDashboardPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               v.gateEntryStatus === 'EXIT_CLEARED'
                                 ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                                 : v.gateEntryStatus === 'UNLOADING_LOADING_AT_BAY'
@@ -1386,7 +1386,7 @@ export default function GateSecurityDashboardPage() {
                             {v.gateEntryStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right space-x-2">
+                        <td className="px-3.5 py-2.5 text-right space-x-2">
                           <button
                             onClick={() => setSelectedVehicleForPrint(v)}
                             className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
@@ -1397,7 +1397,7 @@ export default function GateSecurityDashboardPage() {
                           {v.gateEntryStatus !== 'EXIT_CLEARED' && (
                             <button
                               onClick={() => markVehicleExitCleared(v.id)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Authorize Exit
                             </button>
@@ -1417,61 +1417,61 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Visitor Management &amp; Contractor RFID Passes
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Government photo ID verification, department host clearance, and mandatory safety PPE kit checks.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('visitor')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Issue Visitor Pass</span>
               </button>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Visitor Pass #</th>
-                      <th className="px-5 py-4">Visitor &amp; Org</th>
-                      <th className="px-5 py-4">Govt ID Proof</th>
-                      <th className="px-5 py-4">Host &amp; Department</th>
-                      <th className="px-5 py-4">PPE Compliance</th>
-                      <th className="px-5 py-4">Status</th>
-                      <th className="px-5 py-4 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5">Visitor Pass #</th>
+                      <th className="px-3.5 py-2.5">Visitor &amp; Org</th>
+                      <th className="px-3.5 py-2.5">Govt ID Proof</th>
+                      <th className="px-3.5 py-2.5">Host &amp; Department</th>
+                      <th className="px-3.5 py-2.5">PPE Compliance</th>
+                      <th className="px-3.5 py-2.5">Status</th>
+                      <th className="px-3.5 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {visitors.map((vis) => (
                       <tr key={vis.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {vis.visitorPassNumber}
                           <div className="text-xs text-slate-400 font-sans">
                             In: {new Date(vis.checkInTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white">{vis.visitorName}</div>
                           <div className="text-xs text-slate-500">{vis.visitorOrganization} • {vis.visitorPhone}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span className="font-semibold text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
                             {vis.idProofType}
                           </span>
                           <div className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-0.5">{vis.idProofNumber}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-semibold text-slate-800 dark:text-slate-200">{vis.hostPersonToMeet}</div>
                           <div className="text-xs text-blue-600 dark:text-blue-400 font-bold">{vis.hostDepartment} • {vis.visitPurpose.replace(/_/g, ' ')}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="flex items-center gap-1.5">
                             {vis.safetyPpeHelmetIssued && (
                               <span title="Safety Helmet Issued" className="inline-flex">
@@ -1483,9 +1483,9 @@ export default function GateSecurityDashboardPage() {
                           </div>
                           <div className="text-xs text-slate-400 mt-0.5">RFID: {vis.rfidCardBadgeNumber || 'Pending'}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               vis.accessStatus === 'ACTIVE_IN_PLANT'
                                 ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -1494,11 +1494,11 @@ export default function GateSecurityDashboardPage() {
                             {vis.accessStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {vis.accessStatus === 'ACTIVE_IN_PLANT' && (
                             <button
                               onClick={() => markVisitorCheckout(vis.id)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Check-Out Pass
                             </button>
@@ -1518,48 +1518,48 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Physical Cargo Seal Inspection &amp; Labor Frisking
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Container bolt seal integrity, challan vs physical SKU verification, metal detection &amp; pilferage control.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('inspection')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>New Cargo Audit Log</span>
               </button>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Audit Code</th>
-                      <th className="px-5 py-4">Vehicle &amp; Cargo</th>
-                      <th className="px-5 py-4">Container &amp; Seal</th>
-                      <th className="px-5 py-4">Physical vs Challan</th>
-                      <th className="px-5 py-4">Labor Frisking</th>
-                      <th className="px-5 py-4">Status</th>
-                      <th className="px-5 py-4 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5">Audit Code</th>
+                      <th className="px-3.5 py-2.5">Vehicle &amp; Cargo</th>
+                      <th className="px-3.5 py-2.5">Container &amp; Seal</th>
+                      <th className="px-3.5 py-2.5">Physical vs Challan</th>
+                      <th className="px-3.5 py-2.5">Labor Frisking</th>
+                      <th className="px-3.5 py-2.5">Status</th>
+                      <th className="px-3.5 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {inspections.map((ins) => (
                       <tr key={ins.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {ins.inspectionRecordCode}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white">{ins.vehicleNumber}</div>
                           <div className="text-xs text-slate-500">{ins.materialType.replace(/_/g, ' ')} • Ref: {ins.gatePassRef}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
                             className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                               ins.containerInspectionStatus === 'SEAL_INTACT_VERIFIED'
@@ -1573,22 +1573,22 @@ export default function GateSecurityDashboardPage() {
                             <div className="text-xs font-mono text-slate-400 mt-1">Seal: {ins.containerSealNumber}</div>
                           )}
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-semibold text-xs text-slate-800 dark:text-slate-200">
                             {ins.physicalVsChallanMatch.replace(/_/g, ' ')}
                           </div>
                           <div className="text-xs text-slate-500 truncate max-w-xs">{ins.discrepancyRemarks || 'No issues reported'}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                             <CheckCircle2 className="w-4 h-4" />
                             <span>Frisking &amp; DFMD Cleared</span>
                           </div>
                           <div className="text-xs text-slate-400">Officer: {ins.inspectingOfficerName}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               ins.inspectionStatus === 'PASSED_CLEARED'
                                 ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                                 : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
@@ -1597,18 +1597,18 @@ export default function GateSecurityDashboardPage() {
                             {ins.inspectionStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {ins.inspectionStatus === 'DETAINED_FOR_AUDIT' ? (
                             <button
                               onClick={() => updateInspectionStatus(ins.id, 'PASSED_CLEARED')}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Release Cargo
                             </button>
                           ) : (
                             <button
                               onClick={() => updateInspectionStatus(ins.id, 'DETAINED_FOR_AUDIT')}
-                              className="px-3 py-1.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-bold"
+                              className="px-2.5 py-0.5.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-bold"
                             >
                               Detain
                             </button>
@@ -1628,55 +1628,55 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Industrial Yard Traffic &amp; Fire Lane Parking Control
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Unloading bay assignment, staff parking bays, and non-negotiable emergency fire exit lane clearance.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('traffic')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Allocate Parking / Bay</span>
               </button>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Slot Code</th>
-                      <th className="px-5 py-4">Vehicle Category &amp; Reg</th>
-                      <th className="px-5 py-4">Allocated Bay / Slot</th>
-                      <th className="px-5 py-4">Driver / Owner</th>
-                      <th className="px-5 py-4">Fire Lane Clearance</th>
-                      <th className="px-5 py-4">Violation Status</th>
-                      <th className="px-5 py-4 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5">Slot Code</th>
+                      <th className="px-3.5 py-2.5">Vehicle Category &amp; Reg</th>
+                      <th className="px-3.5 py-2.5">Allocated Bay / Slot</th>
+                      <th className="px-3.5 py-2.5">Driver / Owner</th>
+                      <th className="px-3.5 py-2.5">Fire Lane Clearance</th>
+                      <th className="px-3.5 py-2.5">Violation Status</th>
+                      <th className="px-3.5 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {traffic.map((trf) => (
                       <tr key={trf.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {trf.trafficSlotCode}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white">{trf.vehicleRegistrationNumber}</div>
                           <div className="text-xs text-slate-500">{trf.vehicleCategory.replace(/_/g, ' ')}</div>
                         </td>
-                        <td className="px-5 py-4 font-black text-blue-600 dark:text-blue-400">
+                        <td className="px-3.5 py-2.5 font-black text-blue-600 dark:text-blue-400">
                           {trf.allocatedSlotOrBay}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-semibold text-slate-800 dark:text-slate-200">{trf.driverOrOwnerName}</div>
                           <div className="text-xs text-slate-500">{trf.driverContactPhone || 'N/A'}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {trf.fireExitClearanceVerified ? (
                             <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
                               <CheckCircle2 className="w-4 h-4" /> Fire Hydrant Clear
@@ -1687,9 +1687,9 @@ export default function GateSecurityDashboardPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               trf.parkingViolationStatus === 'NO_VIOLATION' || trf.parkingViolationStatus === 'RESOLVED'
                                 ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                                 : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
@@ -1698,11 +1698,11 @@ export default function GateSecurityDashboardPage() {
                             {trf.parkingViolationStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {trf.parkingViolationStatus === 'OBSTRUCTING_FIRE_LANE' && (
                             <button
                               onClick={() => resolveParkingViolation(trf.id)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Reposition &amp; Clear
                             </button>
@@ -1722,106 +1722,106 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Plant Emergency, Fire Alarm &amp; Evacuation Clearance
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Instant boom-barrier override, SOS dialer integration (Fire 101 / Police 100 / Ambulance 108), &amp; CCTV gateway health.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('emergency')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Flame className="w-5 h-5" />
+                <Flame className="w-4 h-4" />
                 <span>Trigger Gate Alarm / Drill</span>
               </button>
             </div>
 
             {/* Quick Contacts Bar */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40">
               <div className="flex items-center gap-3">
-                <PhoneCall className="w-5 h-5 text-red-600" />
+                <PhoneCall className="w-4 h-4 text-red-600" />
                 <div>
                   <div className="text-xs font-bold text-slate-500">Fire Brigade SOS</div>
-                  <div className="text-base font-black text-red-600">Dial: 101</div>
+                  <div className="text-sm font-black text-red-600">Dial: 101</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <PhoneCall className="w-5 h-5 text-blue-600" />
+                <PhoneCall className="w-4 h-4 text-blue-600" />
                 <div>
                   <div className="text-xs font-bold text-slate-500">Police Control</div>
-                  <div className="text-base font-black text-blue-600">Dial: 100</div>
+                  <div className="text-sm font-black text-blue-600">Dial: 100</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <PhoneCall className="w-5 h-5 text-emerald-600" />
+                <PhoneCall className="w-4 h-4 text-emerald-600" />
                 <div>
                   <div className="text-xs font-bold text-slate-500">Ambulance Rapid</div>
-                  <div className="text-base font-black text-emerald-600">Dial: 108</div>
+                  <div className="text-sm font-black text-emerald-600">Dial: 108</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Building2 className="w-5 h-5 text-indigo-600" />
+                <Building2 className="w-4 h-4 text-indigo-600" />
                 <div>
                   <div className="text-xs font-bold text-slate-500">Plant EHS Hospital</div>
-                  <div className="text-base font-black text-indigo-600">Ext: 4400</div>
+                  <div className="text-sm font-black text-indigo-600">Ext: 4400</div>
                 </div>
               </div>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Incident Code</th>
-                      <th className="px-5 py-4">Type &amp; Severity</th>
-                      <th className="px-5 py-4">Gate Station &amp; Mode</th>
-                      <th className="px-5 py-4">Agencies Dispatched</th>
-                      <th className="px-5 py-4">CCTV Surveillance</th>
-                      <th className="px-5 py-4">Resolution Summary</th>
-                      <th className="px-5 py-4 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5">Incident Code</th>
+                      <th className="px-3.5 py-2.5">Type &amp; Severity</th>
+                      <th className="px-3.5 py-2.5">Gate Station &amp; Mode</th>
+                      <th className="px-3.5 py-2.5">Agencies Dispatched</th>
+                      <th className="px-3.5 py-2.5">CCTV Surveillance</th>
+                      <th className="px-3.5 py-2.5">Resolution Summary</th>
+                      <th className="px-3.5 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {emergencies.map((emg) => (
                       <tr key={emg.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {emg.incidentLogCode}
                           <div className="text-xs text-slate-400 font-sans">
                             {new Date(emg.incidentStartTime).toLocaleDateString()}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white">{emg.incidentType.replace(/_/g, ' ')}</div>
                           <span className="text-xs font-bold text-amber-600">{emg.incidentSeverity}</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-semibold text-slate-800 dark:text-slate-200">{emg.gateStationNumber}</div>
                           <span className="text-xs font-mono font-bold text-red-600 bg-red-100 dark:bg-red-950/60 px-2 py-0.5 rounded">
                             {emg.gateOperationsMode.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 font-medium text-sm">
+                        <td className="px-3.5 py-2.5 font-medium text-xs">
                           {emg.emergencyAgencyNotified.replace(/_/g, ' ')}
                           <div className="text-xs text-slate-400">{emg.emergencyContactPhone}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
                             <Camera className="w-3.5 h-3.5" />
                             {emg.cctvSurveillanceStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300 max-w-xs">
+                        <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 max-w-xs">
                           {emg.resolutionSummary || 'Active incident in progress'}
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {!emg.incidentResolvedTime && (
                             <button
                               onClick={() => resolveEmergency(emg.id)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Resolve &amp; Reset Barrier
                             </button>
@@ -1841,54 +1841,54 @@ export default function GateSecurityDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Night Shift Patrol &amp; Restricted Storage Yard Security
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Perimeter boundary scans, scrap yard godrej locks inspection, floodlight bulb audits &amp; suspicious incident alerts.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen('patrol')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Log Night Patrol Checkpoint</span>
               </button>
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-sm uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs uppercase font-extrabold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-4">Patrol Code</th>
-                      <th className="px-5 py-4">Shift &amp; Guards</th>
-                      <th className="px-5 py-4">Checkpoint Zone</th>
-                      <th className="px-5 py-4">Padlocks Integrity</th>
-                      <th className="px-5 py-4">Perimeter Floodlights</th>
-                      <th className="px-5 py-4">Suspicious Alert</th>
-                      <th className="px-5 py-4 text-right">Escalation Notes</th>
+                      <th className="px-3.5 py-2.5">Patrol Code</th>
+                      <th className="px-3.5 py-2.5">Shift &amp; Guards</th>
+                      <th className="px-3.5 py-2.5">Checkpoint Zone</th>
+                      <th className="px-3.5 py-2.5">Padlocks Integrity</th>
+                      <th className="px-3.5 py-2.5">Perimeter Floodlights</th>
+                      <th className="px-3.5 py-2.5">Suspicious Alert</th>
+                      <th className="px-3.5 py-2.5 text-right">Escalation Notes</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {patrols.map((pat) => (
                       <tr key={pat.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-mono font-bold text-red-600 dark:text-red-400">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-red-600 dark:text-red-400">
                           {pat.patrolLogCode}
                           <div className="text-xs text-slate-400 font-sans">
                             {new Date(pat.checkpointScanTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-white">{pat.leadPatrolGuardName}</div>
                           <div className="text-xs text-slate-500">{pat.patrolShift.replace(/_/g, ' ')}</div>
                         </td>
-                        <td className="px-5 py-4 font-semibold text-slate-800 dark:text-slate-200">
+                        <td className="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-200">
                           {pat.patrolCheckpointZone.replace(/_/g, ' ')}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {pat.physicalLockSecure ? (
                             <span className="flex items-center gap-1 text-xs font-bold text-emerald-600">
                               <Lock className="w-3.5 h-3.5" /> Padlocks Sealed
@@ -1900,7 +1900,7 @@ export default function GateSecurityDashboardPage() {
                           )}
                           <div className="text-xs text-slate-400">{pat.lockConditionDetails}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
                             className={`text-xs font-bold px-2 py-0.5 rounded ${
                               pat.perimeterLightingStatus === 'ADEQUATE_FLOODLIGHTS'
@@ -1911,7 +1911,7 @@ export default function GateSecurityDashboardPage() {
                             {pat.perimeterLightingStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {pat.suspiciousActivityDetected ? (
                             <span className="px-2.5 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-700 border border-rose-300">
                               ALERT FLAGGED
@@ -1922,7 +1922,7 @@ export default function GateSecurityDashboardPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-4 text-right text-xs text-slate-500 max-w-xs truncate">
+                        <td className="px-3.5 py-2.5 text-right text-xs text-slate-500 max-w-xs truncate">
                           {pat.securityManagerActionNotes || 'Normal patrol cycle completed'}
                         </td>
                       </tr>
@@ -1942,24 +1942,24 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 1: Vehicle Entry */}
       {modalOpen === 'vehicle' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Truck className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <Truck className="w-4 h-4 text-red-600" />
                 New Vehicle Inward Gate Pass Entry
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateVehicle} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreateVehicle} className="mt-4 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Vehicle Registration Number *
                   </label>
                   <input
@@ -1972,7 +1972,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Type *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Type *</label>
                   <select
                     value={newVehicle.vehicleType}
                     onChange={(e) => setNewVehicle({ ...newVehicle, vehicleType: e.target.value })}
@@ -1989,7 +1989,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Driver Name *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Driver Name *</label>
                   <input
                     type="text"
                     required
@@ -2000,7 +2000,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Driver Phone</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Driver Phone</label>
                   <input
                     type="text"
                     placeholder="+91 98XXX XXXXX"
@@ -2013,11 +2013,11 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Entry Purpose *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Entry Purpose *</label>
                   <select
                     value={newVehicle.entryPurpose}
                     onChange={(e) => setNewVehicle({ ...newVehicle, entryPurpose: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                   >
                     <option value="RAW_MATERIAL_INWARD">Raw Material Inward</option>
                     <option value="FINISHED_GOODS_OUTWARD">Finished Goods Outward</option>
@@ -2026,30 +2026,30 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">e-Way Bill Ref</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">e-Way Bill Ref</label>
                   <input
                     type="text"
                     placeholder="EWB-XXXXXXXX"
                     value={newVehicle.ewayBillNumber}
                     onChange={(e) => setNewVehicle({ ...newVehicle, ewayBillNumber: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Delivery Challan</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Delivery Challan</label>
                   <input
                     type="text"
                     placeholder="DC-2026-XXXX"
                     value={newVehicle.deliveryChallanRef}
                     onChange={(e) => setNewVehicle({ ...newVehicle, deliveryChallanRef: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Weighbridge Gross Weight (Kg)
                   </label>
                   <input
@@ -2061,7 +2061,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Weighbridge Tare Weight (Kg)
                   </label>
                   <input
@@ -2078,13 +2078,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Create Vehicle Pass
                 </button>
@@ -2097,24 +2097,24 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 2: Visitor Pass */}
       {modalOpen === 'visitor' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <Users className="w-4 h-4 text-red-600" />
                 Issue Temporary Visitor / Contractor RFID Pass
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateVisitor} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreateVisitor} className="mt-4 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Visitor Full Name *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Visitor Full Name *</label>
                   <input
                     type="text"
                     required
@@ -2125,7 +2125,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Contact Phone *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Contact Phone *</label>
                   <input
                     type="text"
                     required
@@ -2139,7 +2139,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Company / Organization *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Company / Organization *</label>
                   <input
                     type="text"
                     required
@@ -2150,7 +2150,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Govt ID Proof Type *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Govt ID Proof Type *</label>
                   <select
                     value={newVisitor.idProofType}
                     onChange={(e) => setNewVisitor({ ...newVisitor, idProofType: e.target.value })}
@@ -2166,7 +2166,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">ID Proof Number *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ID Proof Number *</label>
                   <input
                     type="text"
                     required
@@ -2177,7 +2177,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Host Person to Meet *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Host Person to Meet *</label>
                   <input
                     type="text"
                     required
@@ -2191,11 +2191,11 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Host Department *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Host Department *</label>
                   <select
                     value={newVisitor.hostDepartment}
                     onChange={(e) => setNewVisitor({ ...newVisitor, hostDepartment: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                   >
                     <option value="PRODUCTION">Production</option>
                     <option value="MAINTENANCE">Maintenance</option>
@@ -2205,11 +2205,11 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Purpose *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Purpose *</label>
                   <select
                     value={newVisitor.visitPurpose}
                     onChange={(e) => setNewVisitor({ ...newVisitor, visitPurpose: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                   >
                     <option value="MACHINE_SERVICING">Machine Servicing</option>
                     <option value="AUDIT_INSPECTION">Audit / Inspection</option>
@@ -2218,13 +2218,13 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">RFID Badge #</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">RFID Badge #</label>
                   <input
                     type="text"
                     placeholder="e.g. RFID-VIS-042"
                     value={newVisitor.rfidCardBadgeNumber}
                     onChange={(e) => setNewVisitor({ ...newVisitor, rfidCardBadgeNumber: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
               </div>
@@ -2233,13 +2233,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Issue Pass
                 </button>
@@ -2252,24 +2252,24 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 3: Material Inspection */}
       {modalOpen === 'inspection' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <FileCheck2 className="w-4 h-4 text-red-600" />
                 New Cargo Seal &amp; Frisking Audit Record
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateInspection} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreateInspection} className="mt-4 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Registration # *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Registration # *</label>
                   <input
                     type="text"
                     required
@@ -2280,7 +2280,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Material Type *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Material Type *</label>
                   <select
                     value={newInspection.materialType}
                     onChange={(e) => setNewInspection({ ...newInspection, materialType: e.target.value })}
@@ -2296,7 +2296,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Container Seal Status *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Container Seal Status *</label>
                   <select
                     value={newInspection.containerInspectionStatus}
                     onChange={(e) => setNewInspection({ ...newInspection, containerInspectionStatus: e.target.value })}
@@ -2308,7 +2308,7 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Container Seal #</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Container Seal #</label>
                   <input
                     type="text"
                     placeholder="SEAL-XXXXX"
@@ -2321,7 +2321,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Physical vs Challan Match *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Physical vs Challan Match *</label>
                   <select
                     value={newInspection.physicalVsChallanMatch}
                     onChange={(e) => setNewInspection({ ...newInspection, physicalVsChallanMatch: e.target.value })}
@@ -2333,7 +2333,7 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Inspecting Officer *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Inspecting Officer *</label>
                   <input
                     type="text"
                     required
@@ -2352,7 +2352,7 @@ export default function GateSecurityDashboardPage() {
                   onChange={(e) => setNewInspection({ ...newInspection, smugglingAlertFlag: e.target.checked })}
                   className="rounded border-slate-300 text-red-600 focus:ring-red-500"
                 />
-                <label htmlFor="smugglingAlert" className="text-sm font-bold text-rose-600">
+                <label htmlFor="smugglingAlert" className="text-xs font-bold text-rose-600">
                   Raise Smuggling / Pilferage Alert (Detains cargo immediately)
                 </label>
               </div>
@@ -2361,13 +2361,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Submit Inspection
                 </button>
@@ -2380,23 +2380,23 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 4: Traffic Parking */}
       {modalOpen === 'traffic' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Car className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <Car className="w-4 h-4 text-red-600" />
                 Allocate Bay / Parking Slot
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateTraffic} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreateTraffic} className="mt-4 space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Registration # *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Registration # *</label>
                 <input
                   type="text"
                   required
@@ -2409,7 +2409,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Category *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Category *</label>
                   <select
                     value={newTraffic.vehicleCategory}
                     onChange={(e) => setNewTraffic({ ...newTraffic, vehicleCategory: e.target.value })}
@@ -2423,7 +2423,7 @@ export default function GateSecurityDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Allocated Bay / Slot *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Allocated Bay / Slot *</label>
                   <input
                     type="text"
                     required
@@ -2436,7 +2436,7 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Driver / Owner Name *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Driver / Owner Name *</label>
                 <input
                   type="text"
                   required
@@ -2454,7 +2454,7 @@ export default function GateSecurityDashboardPage() {
                   onChange={(e) => setNewTraffic({ ...newTraffic, fireExitClearanceVerified: e.target.checked })}
                   className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                 />
-                <label htmlFor="fireClear" className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                <label htmlFor="fireClear" className="text-xs font-bold text-slate-700 dark:text-slate-300">
                   Fire Exit Lane Verified Clear (No hydrant obstruction)
                 </label>
               </div>
@@ -2463,13 +2463,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Assign Bay
                 </button>
@@ -2482,23 +2482,23 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 5: Emergency Alert */}
       {modalOpen === 'emergency' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-red-300 dark:border-red-900/60 shadow-2xl p-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-red-300 dark:border-red-900/60 shadow-2xl p-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-red-600 flex items-center gap-2">
-                <Flame className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-red-600 flex items-center gap-2">
+                <Flame className="w-4 h-4 text-red-600" />
                 Trigger Emergency Gate Operation / Fire Drill
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateEmergency} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreateEmergency} className="mt-4 space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Incident Type *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Incident Type *</label>
                 <select
                   value={newEmergency.incidentType}
                   onChange={(e) => setNewEmergency({ ...newEmergency, incidentType: e.target.value })}
@@ -2512,7 +2512,7 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Gate Operation Mode *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Gate Operation Mode *</label>
                 <select
                   value={newEmergency.gateOperationsMode}
                   onChange={(e) => setNewEmergency({ ...newEmergency, gateOperationsMode: e.target.value })}
@@ -2524,7 +2524,7 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Emergency Agency Notified *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Emergency Agency Notified *</label>
                 <select
                   value={newEmergency.emergencyAgencyNotified}
                   onChange={(e) => setNewEmergency({ ...newEmergency, emergencyAgencyNotified: e.target.value })}
@@ -2541,13 +2541,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Confirm Emergency Mode
                 </button>
@@ -2560,23 +2560,23 @@ export default function GateSecurityDashboardPage() {
       {/* Modal 6: Night Patrol */}
       {modalOpen === 'patrol' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Lock className="w-5 h-5 text-red-600" />
+              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <Lock className="w-4 h-4 text-red-600" />
                 Log Night Shift Perimeter Patrol Checkpoint
               </h3>
               <button
                 onClick={() => setModalOpen(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreatePatrol} className="mt-4 space-y-4 text-base">
+            <form onSubmit={handleCreatePatrol} className="mt-4 space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Patrol Shift *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Patrol Shift *</label>
                 <select
                   value={newPatrol.patrolShift}
                   onChange={(e) => setNewPatrol({ ...newPatrol, patrolShift: e.target.value })}
@@ -2589,7 +2589,7 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Checkpoint Zone *</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Checkpoint Zone *</label>
                 <select
                   value={newPatrol.patrolCheckpointZone}
                   onChange={(e) => setNewPatrol({ ...newPatrol, patrolCheckpointZone: e.target.value })}
@@ -2605,7 +2605,7 @@ export default function GateSecurityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Lead Patrol Guard *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Lead Patrol Guard *</label>
                   <input
                     type="text"
                     required
@@ -2615,7 +2615,7 @@ export default function GateSecurityDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Perimeter Lighting Status *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Perimeter Lighting Status *</label>
                   <select
                     value={newPatrol.perimeterLightingStatus}
                     onChange={(e) => setNewPatrol({ ...newPatrol, perimeterLightingStatus: e.target.value })}
@@ -2632,13 +2632,13 @@ export default function GateSecurityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
+                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md shadow-red-500/20"
                 >
                   Save Patrol Scan
                 </button>
@@ -2653,11 +2653,11 @@ export default function GateSecurityDashboardPage() {
       {/* ========================================================================= */}
       {selectedVehicleForPrint && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-8 overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Printer className="w-6 h-6 text-red-600" />
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                <Printer className="w-5 h-5 text-red-600" />
+                <h3 className="text-base font-black text-slate-900 dark:text-white">
                   Official Industrial Vehicle Gate Pass &amp; Security Clearance
                 </h3>
               </div>
@@ -2665,16 +2665,16 @@ export default function GateSecurityDashboardPage() {
                 onClick={() => setSelectedVehicleForPrint(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Document Body */}
-            <div className="mt-6 p-6 border-2 border-slate-800 dark:border-slate-200 rounded-2xl bg-white text-slate-900 space-y-6">
+            <div className="mt-6 p-4 border-2 border-slate-800 dark:border-slate-200 rounded-xl bg-white text-slate-900 space-y-4">
               {/* Header Letterhead */}
               <div className="text-center border-b-2 border-slate-800 pb-4">
-                <h2 className="text-2xl font-black uppercase tracking-wider">{companyInfo.companyName}</h2>
-                <p className="text-sm font-semibold text-slate-600">
+                <h2 className="text-lg font-black uppercase tracking-wider">{companyInfo.companyName}</h2>
+                <p className="text-xs font-semibold text-slate-600">
                   Manufacturing Facility Gate Pass &amp; Weighbridge FastPass Slip
                 </p>
                 <div className="text-xs text-slate-500 mt-1">
@@ -2683,10 +2683,10 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               {/* Grid Details */}
-              <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="font-bold text-slate-500">GATE PASS NUMBER:</span>
-                  <div className="font-mono font-black text-lg text-red-600">{selectedVehicleForPrint.gatePassNumber}</div>
+                  <div className="font-mono font-black text-sm text-red-600">{selectedVehicleForPrint.gatePassNumber}</div>
                 </div>
                 <div>
                   <span className="font-bold text-slate-500">DATE &amp; INWARD TIME:</span>
@@ -2694,7 +2694,7 @@ export default function GateSecurityDashboardPage() {
                 </div>
                 <div>
                   <span className="font-bold text-slate-500">VEHICLE NUMBER:</span>
-                  <div className="font-mono font-black text-lg">{selectedVehicleForPrint.vehicleNumber}</div>
+                  <div className="font-mono font-black text-sm">{selectedVehicleForPrint.vehicleNumber}</div>
                 </div>
                 <div>
                   <span className="font-bold text-slate-500">TRANSPORTER / FLEET:</span>
@@ -2718,19 +2718,19 @@ export default function GateSecurityDashboardPage() {
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
                     <div className="text-xs text-slate-400">Gross Weight</div>
-                    <div className="font-mono font-black text-base">
+                    <div className="font-mono font-black text-sm">
                       {selectedVehicleForPrint.grossWeightKg ? `${selectedVehicleForPrint.grossWeightKg.toLocaleString()} kg` : 'Pending'}
                     </div>
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Tare Weight</div>
-                    <div className="font-mono font-black text-base">
+                    <div className="font-mono font-black text-sm">
                       {selectedVehicleForPrint.tareWeightKg ? `${selectedVehicleForPrint.tareWeightKg.toLocaleString()} kg` : 'Pending'}
                     </div>
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Net Weight</div>
-                    <div className="font-mono font-black text-base text-emerald-600">
+                    <div className="font-mono font-black text-sm text-emerald-600">
                       {selectedVehicleForPrint.netWeightKg ? `${selectedVehicleForPrint.netWeightKg.toLocaleString()} kg` : 'Pending'}
                     </div>
                   </div>
@@ -2738,7 +2738,7 @@ export default function GateSecurityDashboardPage() {
               </div>
 
               {/* Signatures */}
-              <div className="pt-8 border-t border-slate-300 grid grid-cols-3 gap-6 text-center text-xs">
+              <div className="pt-8 border-t border-slate-300 grid grid-cols-3 gap-4 text-center text-xs">
                 <div>
                   <div className="h-12 border-b border-dashed border-slate-400 flex items-end justify-center pb-1 text-slate-400">
                     [Digitally Signed via ERP Auth]
@@ -2766,15 +2766,15 @@ export default function GateSecurityDashboardPage() {
             <div className="mt-6 flex justify-end gap-3">
               <button
                 onClick={() => setSelectedVehicleForPrint(null)}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
               >
                 Close
               </button>
               <button
                 onClick={() => window.print()}
-                className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-2 shadow-md"
+                className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-2 shadow-md"
               >
-                <Printer className="w-5 h-5" />
+                <Printer className="w-4 h-4" />
                 <span>Print Official Slip</span>
               </button>
             </div>

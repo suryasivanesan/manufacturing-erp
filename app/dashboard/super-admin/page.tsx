@@ -1166,18 +1166,18 @@ export default function SuperAdminDashboardPage() {
       {/* Super Admin Top Header */}
       <div className="flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/dashboard"
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 title="Return to Main Dashboard"
               >
-                <ArrowLeft className="w-5 h-5 text-slate-600 dark:text-slate-300" />
+                <ArrowLeft className="w-4 h-4 text-slate-600 dark:text-slate-300" />
               </Link>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                     Super Admin Portal
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 whitespace-nowrap shrink-0">
@@ -1194,10 +1194,10 @@ export default function SuperAdminDashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-sm font-bold shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-bold shadow-sm whitespace-nowrap shrink-0"
               >
                 <Factory className="w-4 h-4 text-blue-600" />
                 <span>Dashboard</span>
@@ -1206,7 +1206,7 @@ export default function SuperAdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('rate_approvals')}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-bold shadow-sm whitespace-nowrap shrink-0 transition-all ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold shadow-sm whitespace-nowrap shrink-0 transition-all ${
                   activeTab === 'rate_approvals'
                     ? 'border-amber-500 bg-amber-600 text-white'
                     : 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300'
@@ -1223,7 +1223,7 @@ export default function SuperAdminDashboardPage() {
 
               <Link
                 href="/dashboard/executive"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-sm font-bold shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-bold shadow-sm whitespace-nowrap shrink-0"
               >
                 <Award className="w-4 h-4 text-indigo-600" />
                 <span>Executive</span>
@@ -1231,7 +1231,7 @@ export default function SuperAdminDashboardPage() {
 
               <Link
                 href="/dashboard/quality"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/40 hover:bg-cyan-100 text-sm font-bold text-cyan-800 dark:text-cyan-300 shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/40 hover:bg-cyan-100 text-xs font-bold text-cyan-800 dark:text-cyan-300 shadow-sm whitespace-nowrap shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-cyan-600" />
                 <span>Quality</span>
@@ -1239,7 +1239,7 @@ export default function SuperAdminDashboardPage() {
 
               <Link
                 href="/dashboard/inventory"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 text-sm font-bold text-indigo-800 dark:text-indigo-300 shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 text-xs font-bold text-indigo-800 dark:text-indigo-300 shadow-sm whitespace-nowrap shrink-0"
               >
                 <Package className="w-4 h-4 text-indigo-600" />
                 <span>Inventory</span>
@@ -1247,7 +1247,7 @@ export default function SuperAdminDashboardPage() {
 
               <Link
                 href="/dashboard/finance"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100 text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-sm whitespace-nowrap shrink-0"
               >
                 <Landmark className="w-4 h-4 text-emerald-600" />
                 <span>Finance</span>
@@ -1255,7 +1255,7 @@ export default function SuperAdminDashboardPage() {
 
               <Link
                 href="/dashboard/users"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-sm font-bold shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-bold shadow-sm whitespace-nowrap shrink-0"
               >
                 <Users className="w-4 h-4 text-purple-600" />
                 <span>Directory</span>
@@ -1265,7 +1265,7 @@ export default function SuperAdminDashboardPage() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
                   title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 >
                   {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
@@ -1276,37 +1276,37 @@ export default function SuperAdminDashboardPage() {
         </header>
 
         {/* Feedback Messages */}
-        <div className="max-w-7xl mx-auto px-6 pt-6 w-full space-y-4">
+        <div className="max-w-7xl mx-auto px-4 pt-6 w-full space-y-4">
           {feedbackSuccess && (
-            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center justify-between text-base">
+            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center justify-between text-sm">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span className="font-semibold">{feedbackSuccess}</span>
               </div>
               <button type="button" onClick={() => setFeedbackSuccess(null)}>
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           )}
 
           {feedbackError && (
-            <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 flex items-center justify-between text-base">
+            <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 flex items-center justify-between text-sm">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span className="font-semibold">{feedbackError}</span>
               </div>
               <button type="button" onClick={() => setFeedbackError(null)}>
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           )}
 
           {/* Module Navigation Tabs */}
-          <div className="flex items-center gap-2 sm:gap-3 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => setActiveTab('analytics')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'analytics'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1319,7 +1319,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('rate_approvals')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'rate_approvals'
                   ? 'bg-amber-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1337,7 +1337,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('raw_materials')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'raw_materials'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1350,7 +1350,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('products')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'products'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1363,7 +1363,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('payroll')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'payroll'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1376,7 +1376,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('export')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'export'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1389,7 +1389,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('rbac')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'rbac'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1402,7 +1402,7 @@ export default function SuperAdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('audit')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'audit'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1418,63 +1418,63 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 1: FINANCIAL & PRODUCTION ANALYTICS (CHARTS)                    */}
         {/* =================================================================== */}
         {activeTab === 'analytics' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             {/* Top Stat Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-                <span className="text-base font-bold text-slate-500">Monthly Revenue / Turnover</span>
-                <div className="text-3xl font-black mt-2 text-slate-900 dark:text-white">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <span className="text-sm font-bold text-slate-500">Monthly Revenue / Turnover</span>
+                <div className="text-2xl font-black mt-2 text-slate-900 dark:text-white">
                   ₹{products.reduce((acc, p) => acc + (p.currentStock * p.sellingPrice || 0), 0).toLocaleString()}
                 </div>
-                <div className="mt-2 flex items-center gap-1.5 text-slate-500 text-sm font-semibold">
+                <div className="mt-2 flex items-center gap-1.5 text-slate-500 text-xs font-semibold">
                   <TrendingUp className="w-4 h-4" />
                   <span>Live Catalogue Valuation</span>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-                <span className="text-base font-bold text-slate-500">Manufacturing Costs</span>
-                <div className="text-3xl font-black mt-2 text-slate-900 dark:text-white">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <span className="text-sm font-bold text-slate-500">Manufacturing Costs</span>
+                <div className="text-2xl font-black mt-2 text-slate-900 dark:text-white">
                   ₹{products.reduce((acc, p) => acc + (p.currentStock * p.costPrice || 0), 0).toLocaleString()}
                 </div>
-                <div className="mt-2 text-sm text-slate-400">
+                <div className="mt-2 text-xs text-slate-400">
                   Total Finished Goods Baseline Cost
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-                <span className="text-base font-bold text-slate-500">Net Gross Profit</span>
-                <div className="text-3xl font-black mt-2 text-emerald-600">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <span className="text-sm font-bold text-slate-500">Net Gross Profit</span>
+                <div className="text-2xl font-black mt-2 text-emerald-600">
                   ₹{Math.max(0, products.reduce((acc, p) => acc + (p.currentStock * (p.sellingPrice - p.costPrice) || 0), 0)).toLocaleString()}
                 </div>
-                <div className="mt-2 flex items-center gap-1.5 text-slate-500 text-sm font-semibold">
+                <div className="mt-2 flex items-center gap-1.5 text-slate-500 text-xs font-semibold">
                   <span>Live Inventory Spread</span>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-                <span className="text-base font-bold text-slate-500">Production Output</span>
-                <div className="text-3xl font-black mt-2 text-blue-600">
-                  {products.reduce((acc, p) => acc + (p.currentStock || 0), 0).toLocaleString()} <span className="text-lg text-slate-400">{defaultUnit}</span>
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <span className="text-sm font-bold text-slate-500">Production Output</span>
+                <div className="text-2xl font-black mt-2 text-blue-600">
+                  {products.reduce((acc, p) => acc + (p.currentStock || 0), 0).toLocaleString()} <span className="text-sm text-slate-400">{defaultUnit}</span>
                 </div>
-                <div className="mt-2 text-sm text-slate-400">
+                <div className="mt-2 text-xs text-slate-400">
                   {products.length} Active Catalogue SKUs
                 </div>
               </div>
             </div>
 
             {/* Visual Interactive Charts */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Chart 1: Profit & Loss Monthly Turnover */}
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Monthly Turnover &amp; Profit Comparison (₹ Lakhs)
                     </h3>
-                    <p className="text-sm text-slate-500">Revenue vs Manufacturing Cost &amp; Gross Margin</p>
+                    <p className="text-xs text-slate-500">Revenue vs Manufacturing Cost &amp; Gross Margin</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700">
                     H2 2026
                   </span>
                 </div>
@@ -1515,7 +1515,7 @@ export default function SuperAdminDashboardPage() {
                   </div>
 
                   {/* Chart Legend */}
-                  <div className="mt-4 flex items-center justify-center gap-6 text-sm">
+                  <div className="mt-4 flex items-center justify-center gap-4 text-xs">
                     <div className="flex items-center gap-2">
                       <span className="w-3.5 h-3.5 rounded-sm bg-blue-600" />
                       <span className="font-semibold text-slate-600 dark:text-slate-300">Turnover</span>
@@ -1533,15 +1533,15 @@ export default function SuperAdminDashboardPage() {
               </div>
 
               {/* Chart 2: Production Volume vs Sales */}
-              <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Production Output Throughput ({defaultUnit})
                     </h3>
-                    <p className="text-sm text-slate-500">Plant floor volume vs shift targets</p>
+                    <p className="text-xs text-slate-500">Plant floor volume vs shift targets</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
                     OEE 88.6%
                   </span>
                 </div>
@@ -1564,7 +1564,7 @@ export default function SuperAdminDashboardPage() {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between text-sm text-slate-500">
+                  <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
                     <span>Average Daily Volume: <strong>183 {defaultUnit}/day</strong></span>
                     <span className="text-emerald-600 font-bold">&uarr; 33.2% 6-Month Increase</span>
                   </div>
@@ -1578,7 +1578,7 @@ export default function SuperAdminDashboardPage() {
         {/* TAB: RATE APPROVALS & DUAL-CONTROL PRICING GOVERNANCE                 */}
         {/* =================================================================== */}
         {activeTab === 'rate_approvals' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-8 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-5 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -1591,10 +1591,10 @@ export default function SuperAdminDashboardPage() {
                     </span>
                   )}
                 </div>
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white">
                   Rate Master &amp; Pricing Governance
                 </h2>
-                <p className="text-base text-slate-500">
+                <p className="text-sm text-slate-500">
                   Dual-track control: Direct Super Admin Rate Overrides alongside Procurement Rate Requests. Any rate adjustment instantly re-evaluates all downstream BOM Cost Prices for {companyName}.
                 </p>
               </div>
@@ -1610,7 +1610,7 @@ export default function SuperAdminDashboardPage() {
                     setDirectRateReason('');
                     setIsDirectRateModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
                 >
                   <Edit3 className="w-4 h-4" />
                   <span>Direct Rate Override</span>
@@ -1620,27 +1620,27 @@ export default function SuperAdminDashboardPage() {
 
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-500">Pending Requests</span>
+                  <span className="text-xs font-bold text-slate-500">Pending Requests</span>
                   <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
                     <Clock className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-black mt-2 text-amber-600">
+                <div className="text-2xl font-black mt-2 text-amber-600">
                   {rateRequests.filter((r) => r.status === 'PENDING').length}
                 </div>
                 <div className="text-xs text-slate-400 mt-1">Awaiting Super Admin review</div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-500">Unread Alerts</span>
+                  <span className="text-xs font-bold text-slate-500">Unread Alerts</span>
                   <div className="p-2 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600">
                     <Bell className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-black mt-2 text-rose-600">{unreadNotifCount}</div>
+                <div className="text-2xl font-black mt-2 text-rose-600">{unreadNotifCount}</div>
                 <div className="text-xs text-slate-400 mt-1 flex items-center justify-between">
                   <span>New notifications</span>
                   {unreadNotifCount > 0 && (
@@ -1655,35 +1655,35 @@ export default function SuperAdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-500">Raw Materials Master</span>
+                  <span className="text-xs font-bold text-slate-500">Raw Materials Master</span>
                   <div className="p-2 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600">
                     <Package className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-black mt-2 text-purple-600">{rawMaterials.length}</div>
+                <div className="text-2xl font-black mt-2 text-purple-600">{rawMaterials.length}</div>
                 <div className="text-xs text-slate-400 mt-1">Direct rate editable materials</div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-500">Products Recalculated</span>
+                  <span className="text-xs font-bold text-slate-500">Products Recalculated</span>
                   <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
                     <Factory className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-black mt-2 text-blue-600">{products.length}</div>
+                <div className="text-2xl font-black mt-2 text-blue-600">{products.length}</div>
                 <div className="text-xs text-slate-400 mt-1">Auto-BOM cost pricing active</div>
               </div>
             </div>
 
             {/* SECTION 1: RAW MATERIALS RATE MASTER (SUPER ADMIN DIRECT OVERRIDE) */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Raw Materials Rate Master
                     </h3>
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">
@@ -1700,22 +1700,22 @@ export default function SuperAdminDashboardPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm border-collapse">
+                <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="p-4">Material Code</th>
-                      <th className="p-4">Material Name</th>
-                      <th className="p-4">Category</th>
-                      <th className="p-4 text-right">Approved Rate (₹)</th>
-                      <th className="p-4">Unit</th>
-                      <th className="p-4 text-right">Current Stock</th>
-                      <th className="p-4 text-right">Fix / Update Rate</th>
+                      <th className="py-2.5 px-3">Material Code</th>
+                      <th className="py-2.5 px-3">Material Name</th>
+                      <th className="py-2.5 px-3">Category</th>
+                      <th className="py-2.5 px-3 text-right">Approved Rate (₹)</th>
+                      <th className="py-2.5 px-3">Unit</th>
+                      <th className="py-2.5 px-3 text-right">Current Stock</th>
+                      <th className="py-2.5 px-3 text-right">Fix / Update Rate</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                     {rawMaterials.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="p-8 text-center text-slate-500">
+                        <td colSpan={7} className="p-5 text-center text-slate-500">
                           No raw materials registered yet.
                         </td>
                       </tr>
@@ -1726,10 +1726,10 @@ export default function SuperAdminDashboardPage() {
 
                         return (
                           <tr key={`rm-rate-${rm.id}`} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                            <td className="p-4 font-mono font-bold text-blue-600">{rm.materialCode}</td>
-                            <td className="p-4 font-bold text-slate-900 dark:text-white">{rm.name}</td>
-                            <td className="p-4 text-slate-500">{rm.category}</td>
-                            <td className="p-4 text-right font-mono">
+                            <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{rm.materialCode}</td>
+                            <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">{rm.name}</td>
+                            <td className="py-2.5 px-3 text-slate-500">{rm.category}</td>
+                            <td className="py-2.5 px-3 text-right font-mono">
                               {isEditingThis ? (
                                 <div className="flex items-center justify-end gap-1.5">
                                   <span className="text-xs font-bold text-slate-400">₹</span>
@@ -1738,7 +1738,7 @@ export default function SuperAdminDashboardPage() {
                                     step="0.01"
                                     value={editingRmRate}
                                     onChange={(e) => setEditingRmRate(e.target.value)}
-                                    className="w-28 p-1.5 rounded-lg border border-amber-500 bg-white dark:bg-slate-800 font-mono text-sm text-right font-bold"
+                                    className="w-28 p-1.5 rounded-lg border border-amber-500 bg-white dark:bg-slate-800 font-mono text-xs text-right font-bold"
                                     autoFocus
                                   />
                                 </div>
@@ -1748,18 +1748,18 @@ export default function SuperAdminDashboardPage() {
                                 </span>
                               )}
                             </td>
-                            <td className="p-4 font-bold text-slate-600 dark:text-slate-400">{rm.unit}</td>
-                            <td className="p-4 text-right font-mono text-slate-600 dark:text-slate-400">
+                            <td className="py-2.5 px-3 font-bold text-slate-600 dark:text-slate-400">{rm.unit}</td>
+                            <td className="py-2.5 px-3 text-right font-mono text-slate-600 dark:text-slate-400">
                               {rm.currentStock.toLocaleString()}
                             </td>
-                            <td className="p-4 text-right">
+                            <td className="py-2.5 px-3 text-right">
                               {isEditingThis ? (
                                 <div className="flex items-center justify-end gap-1.5">
                                   <button
                                     type="button"
                                     disabled={isSavingRmRate}
                                     onClick={() => handleSaveDirectRate(rm.id)}
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+                                    className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
                                     title="Save rate and recalculate product costs"
                                   >
                                     <Check className="w-3.5 h-3.5" />
@@ -1786,7 +1786,7 @@ export default function SuperAdminDashboardPage() {
                                       setEditingRmId(rm.id);
                                       setEditingRmRate(String(currentRate));
                                     }}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 font-bold text-xs transition-all"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 font-bold text-xs transition-all"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
                                     <span>Fix / Update Rate</span>
@@ -1804,12 +1804,12 @@ export default function SuperAdminDashboardPage() {
             </div>
 
             {/* SECTION 2: PROCUREMENT RATE REQUESTS REVIEW PANEL & NOTIFICATIONS */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Rate Change Requests Table (2 cols) */}
-              <div className="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
-                <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="lg:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
+                <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Procurement Rate Requests Review Panel
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -1822,22 +1822,22 @@ export default function SuperAdminDashboardPage() {
                 </div>
 
                 <div className="overflow-x-auto flex-1">
-                  <table className="w-full text-left text-sm border-collapse">
+                  <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                       <tr>
-                        <th className="p-4">Raw Material</th>
-                        <th className="p-4 text-right">Active</th>
-                        <th className="p-4 text-right">Proposed</th>
-                        <th className="p-4 text-right">Variance</th>
-                        <th className="p-4">Reason</th>
-                        <th className="p-4 text-center">Status</th>
-                        <th className="p-4 text-right">Action</th>
+                        <th className="py-2.5 px-3">Raw Material</th>
+                        <th className="py-2.5 px-3 text-right">Active</th>
+                        <th className="py-2.5 px-3 text-right">Proposed</th>
+                        <th className="py-2.5 px-3 text-right">Variance</th>
+                        <th className="py-2.5 px-3">Reason</th>
+                        <th className="py-2.5 px-3 text-center">Status</th>
+                        <th className="py-2.5 px-3 text-right">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                       {rateRequests.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="p-8 text-center text-slate-500">
+                          <td colSpan={7} className="p-5 text-center text-slate-500">
                             No rate change requests submitted yet.
                           </td>
                         </tr>
@@ -1851,7 +1851,7 @@ export default function SuperAdminDashboardPage() {
 
                           return (
                             <tr key={req.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                              <td className="p-4">
+                              <td className="py-2.5 px-3">
                                 <div className="font-bold text-slate-900 dark:text-white">
                                   {req.rawMaterial?.name || 'Raw Material'}
                                 </div>
@@ -1859,13 +1859,13 @@ export default function SuperAdminDashboardPage() {
                                   {req.rawMaterial?.materialCode || req.rawMaterialId}
                                 </div>
                               </td>
-                              <td className="p-4 text-right font-mono text-slate-600 dark:text-slate-400">
+                              <td className="py-2.5 px-3 text-right font-mono text-slate-600 dark:text-slate-400">
                                 ₹{cur.toFixed(2)}
                               </td>
-                              <td className="p-4 text-right font-mono font-black text-slate-900 dark:text-white">
+                              <td className="py-2.5 px-3 text-right font-mono font-black text-slate-900 dark:text-white">
                                 ₹{prop.toFixed(2)}
                               </td>
-                              <td className="p-4 text-right font-mono">
+                              <td className="py-2.5 px-3 text-right font-mono">
                                 <span
                                   className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-xs font-bold ${
                                     diff === 0
@@ -1880,7 +1880,7 @@ export default function SuperAdminDashboardPage() {
                                   {pct.toFixed(1)}%)
                                 </span>
                               </td>
-                              <td className="p-4 max-w-xs text-xs text-slate-600 dark:text-slate-300">
+                              <td className="py-2.5 px-3 max-w-xs text-xs text-slate-600 dark:text-slate-300">
                                 <p className="line-clamp-2">{req.reason || 'Procurement rate change'}</p>
                                 {req.rejectionReason && (
                                   <p className="text-xs text-red-600 font-bold mt-1">
@@ -1888,7 +1888,7 @@ export default function SuperAdminDashboardPage() {
                                   </p>
                                 )}
                               </td>
-                              <td className="p-4 text-center">
+                              <td className="py-2.5 px-3 text-center">
                                 {req.status === 'PENDING' && (
                                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 whitespace-nowrap">
                                     <Clock className="w-3 h-3" />
@@ -1908,7 +1908,7 @@ export default function SuperAdminDashboardPage() {
                                   </span>
                                 )}
                               </td>
-                              <td className="p-4 text-right">
+                              <td className="py-2.5 px-3 text-right">
                                 {req.status === 'PENDING' ? (
                                   <div className="flex items-center justify-end gap-1.5">
                                     <button
@@ -1948,11 +1948,11 @@ export default function SuperAdminDashboardPage() {
               </div>
 
               {/* Notifications Feed (1 col) */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
-                <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
+                <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Bell className="w-4 h-4 text-amber-600" />
-                    <h3 className="text-base font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Notifications
                     </h3>
                   </div>
@@ -1969,14 +1969,14 @@ export default function SuperAdminDashboardPage() {
 
                 <div className="divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto max-h-[380px]">
                   {notifications.length === 0 ? (
-                    <div className="p-6 text-center text-slate-500 text-sm">
+                    <div className="p-4 text-center text-slate-500 text-xs">
                       No notifications recorded for this facility yet.
                     </div>
                   ) : (
                     notifications.map((n) => (
                       <div
                         key={n.id}
-                        className={`p-3.5 flex items-start justify-between gap-3 transition-colors ${
+                        className={`p-2.5.5 flex items-start justify-between gap-3 transition-colors ${
                           !n.isRead ? 'bg-amber-50/60 dark:bg-amber-950/20' : 'hover:bg-slate-50/50 dark:hover:bg-slate-800/40'
                         }`}
                       >
@@ -2017,11 +2017,11 @@ export default function SuperAdminDashboardPage() {
             </div>
 
             {/* SECTION 3: PRODUCT COST PRICE (AUTO-BOM) & SELLING PRICE GOVERNANCE */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       Product Cost Price (Auto-BOM) &amp; Selling Price Governance
                     </h3>
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300">
@@ -2042,7 +2042,7 @@ export default function SuperAdminDashboardPage() {
                       handleResetProductForm();
                       setIsProductModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Product SKU</span>
@@ -2051,23 +2051,23 @@ export default function SuperAdminDashboardPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm border-collapse">
+                <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="p-4">SKU Code</th>
-                      <th className="p-4">Product Name</th>
-                      <th className="p-4">Category</th>
-                      <th className="p-4 text-right">Cost Price (Auto-BOM)</th>
-                      <th className="p-4 text-right">Selling Price</th>
-                      <th className="p-4 text-right">Profit Margin</th>
-                      <th className="p-4">Unit &amp; Stock</th>
-                      <th className="p-4 text-right">Quick Price Action</th>
+                      <th className="py-2.5 px-3">SKU Code</th>
+                      <th className="py-2.5 px-3">Product Name</th>
+                      <th className="py-2.5 px-3">Category</th>
+                      <th className="py-2.5 px-3 text-right">Cost Price (Auto-BOM)</th>
+                      <th className="py-2.5 px-3 text-right">Selling Price</th>
+                      <th className="py-2.5 px-3 text-right">Profit Margin</th>
+                      <th className="py-2.5 px-3">Unit &amp; Stock</th>
+                      <th className="py-2.5 px-3 text-right">Quick Price Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                     {products.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="p-8 text-center text-slate-500">
+                        <td colSpan={8} className="p-5 text-center text-slate-500">
                           No finished products registered.
                         </td>
                       </tr>
@@ -2090,8 +2090,8 @@ export default function SuperAdminDashboardPage() {
                         return (
                           <React.Fragment key={`pricing-gov-${p.id}`}>
                             <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                              <td className="p-4 font-mono font-bold text-blue-600">{p.sku}</td>
-                              <td className="p-4">
+                              <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{p.sku}</td>
+                              <td className="py-2.5 px-3">
                                 <div className="font-bold text-slate-900 dark:text-white">{p.name}</div>
                                 {hasBom && (
                                   <button
@@ -2104,8 +2104,8 @@ export default function SuperAdminDashboardPage() {
                                   </button>
                                 )}
                               </td>
-                              <td className="p-4 text-slate-500">{p.category}</td>
-                              <td className="p-4 text-right font-mono">
+                              <td className="py-2.5 px-3 text-slate-500">{p.category}</td>
+                              <td className="py-2.5 px-3 text-right font-mono">
                                 <div className="font-bold text-slate-900 dark:text-white">
                                   ₹{cost.toFixed(2)}
                                 </div>
@@ -2113,7 +2113,7 @@ export default function SuperAdminDashboardPage() {
                                   Auto-Calculated
                                 </span>
                               </td>
-                              <td className="p-4 text-right font-mono">
+                              <td className="py-2.5 px-3 text-right font-mono">
                                 {isEditingThis ? (
                                   <div className="flex items-center justify-end gap-1.5">
                                     <span className="text-xs font-bold text-slate-400">₹</span>
@@ -2122,7 +2122,7 @@ export default function SuperAdminDashboardPage() {
                                       step="0.01"
                                       value={editingSellingPrice}
                                       onChange={(e) => setEditingSellingPrice(e.target.value)}
-                                      className="w-28 p-1.5 rounded-lg border border-blue-500 bg-white dark:bg-slate-800 font-mono text-sm text-right font-bold"
+                                      className="w-28 p-1.5 rounded-lg border border-blue-500 bg-white dark:bg-slate-800 font-mono text-xs text-right font-bold"
                                       autoFocus
                                     />
                                   </div>
@@ -2132,7 +2132,7 @@ export default function SuperAdminDashboardPage() {
                                   </span>
                                 )}
                               </td>
-                              <td className="p-4 text-right font-mono">
+                              <td className="py-2.5 px-3 text-right font-mono">
                                 <div
                                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                     isProfitable
@@ -2151,11 +2151,11 @@ export default function SuperAdminDashboardPage() {
                                   </span>
                                 </div>
                               </td>
-                              <td className="p-4 text-xs font-medium text-slate-600 dark:text-slate-400">
+                              <td className="py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">
                                 <div>{p.unit}</div>
                                 <div className="font-mono">{p.currentStock.toLocaleString()} in stock</div>
                               </td>
-                              <td className="p-4 text-right">
+                              <td className="py-2.5 px-3 text-right">
                                 {isEditingThis ? (
                                   <div className="flex items-center justify-end gap-1.5">
                                     <button
@@ -2209,7 +2209,7 @@ export default function SuperAdminDashboardPage() {
                             </tr>
                             {isExpanded && hasBom && (
                               <tr className="bg-slate-50/70 dark:bg-slate-800/30">
-                                <td colSpan={8} className="p-4 pl-12 border-t border-slate-100 dark:border-slate-800">
+                                <td colSpan={8} className="py-2.5 px-3 pl-12 border-t border-slate-100 dark:border-slate-800">
                                   <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-3">
                                     <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                                       <div className="flex items-center gap-2">
@@ -2275,13 +2275,13 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 2: RAW MATERIALS MANAGEMENT                                     */}
         {/* =================================================================== */}
         {activeTab === 'raw_materials' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white">
                   Raw Materials Master Inventory
                 </h2>
-                <p className="text-base text-slate-500">
+                <p className="text-sm text-slate-500">
                   Manage unit purchase costs, standard resale valuations, and reorder levels strictly for {companyName}.
                 </p>
               </div>
@@ -2289,26 +2289,26 @@ export default function SuperAdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsRawMaterialModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Add Raw Material</span>
               </button>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-base border-collapse">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <table className="w-full text-left text-sm border-collapse">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="p-4">Material Code</th>
-                    <th className="p-4">Material Name</th>
-                    <th className="p-4">Category</th>
-                    <th className="p-4">Approved Rate (₹)</th>
-                    <th className="p-4">Valuation Price</th>
-                    <th className="p-4">Unit</th>
-                    <th className="p-4">Current Stock</th>
-                    <th className="p-4">Status</th>
-                    <th className="p-4 text-right">Actions</th>
+                    <th className="py-2.5 px-3">Material Code</th>
+                    <th className="py-2.5 px-3">Material Name</th>
+                    <th className="py-2.5 px-3">Category</th>
+                    <th className="py-2.5 px-3">Approved Rate (₹)</th>
+                    <th className="py-2.5 px-3">Valuation Price</th>
+                    <th className="py-2.5 px-3">Unit</th>
+                    <th className="py-2.5 px-3">Current Stock</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -2316,18 +2316,18 @@ export default function SuperAdminDashboardPage() {
                     const activeRate = rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0;
                     return (
                       <tr key={rm.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                        <td className="p-4 font-mono font-bold text-blue-600">{rm.materialCode}</td>
-                        <td className="p-4 font-bold text-slate-900 dark:text-white">{rm.name}</td>
-                        <td className="p-4 text-slate-500">{rm.category}</td>
-                        <td className="p-4 font-mono font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{rm.materialCode}</td>
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">{rm.name}</td>
+                        <td className="py-2.5 px-3 text-slate-500">{rm.category}</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white">
                           ₹{Number(activeRate).toFixed(2)}
                         </td>
-                        <td className="p-4 font-mono font-semibold text-emerald-600">
+                        <td className="py-2.5 px-3 font-mono font-semibold text-emerald-600">
                           ₹{rm.sellingPrice ? rm.sellingPrice.toLocaleString() : Number(activeRate).toFixed(2)}
                         </td>
-                        <td className="p-4 font-bold">{rm.unit}</td>
-                        <td className="p-4 font-mono font-bold">{rm.currentStock.toLocaleString()}</td>
-                        <td className="p-4">
+                        <td className="py-2.5 px-3 font-bold">{rm.unit}</td>
+                        <td className="py-2.5 px-3 font-mono font-bold">{rm.currentStock.toLocaleString()}</td>
+                        <td className="py-2.5 px-3">
                           <span
                             className={`px-2.5 py-1 rounded-full text-xs font-bold ${
                               rm.currentStock >= rm.reorderLevel
@@ -2338,7 +2338,7 @@ export default function SuperAdminDashboardPage() {
                             {rm.currentStock >= rm.reorderLevel ? 'IN_STOCK' : 'REORDER_ALERT'}
                           </span>
                         </td>
-                        <td className="p-4 text-right">
+                        <td className="py-2.5 px-3 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               type="button"
@@ -2348,7 +2348,7 @@ export default function SuperAdminDashboardPage() {
                                 setDirectRateReason('');
                                 setIsDirectRateModalOpen(true);
                               }}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-xs font-bold transition-all"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-xs font-bold transition-all"
                               title="Direct Rate Override (Auto-recalculates products)"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -2360,7 +2360,7 @@ export default function SuperAdminDashboardPage() {
                               className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
                               title="Remove Material"
                             >
-                              <Trash2 className="w-5 h-5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </td>
@@ -2377,13 +2377,13 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 3: FINISHED PRODUCTS & PROFIT MARGIN CONFIGURATION              */}
         {/* =================================================================== */}
         {activeTab === 'products' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white">
                   Finished Products &amp; Profit Margin Architecture
                 </h2>
-                <p className="text-base text-slate-500">
+                <p className="text-sm text-slate-500">
                   Dual-governance pricing: Cost Price is automatically derived from procurement raw material BOM rates. Super Admin configures Selling Price to lock in target margins.
                 </p>
               </div>
@@ -2394,31 +2394,31 @@ export default function SuperAdminDashboardPage() {
                   handleResetProductForm();
                   setIsProductModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Add Product SKU</span>
               </button>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-base border-collapse">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <table className="w-full text-left text-sm border-collapse">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="p-4">SKU Code</th>
-                    <th className="p-4">Product Name</th>
-                    <th className="p-4">Category</th>
-                    <th className="p-4 text-right">Cost Price (Auto-BOM)</th>
-                    <th className="p-4 text-right">Selling Price (Configurable)</th>
-                    <th className="p-4 text-right">Profit Margin</th>
-                    <th className="p-4">Unit &amp; Stock</th>
-                    <th className="p-4 text-right">Actions</th>
+                    <th className="py-2.5 px-3">SKU Code</th>
+                    <th className="py-2.5 px-3">Product Name</th>
+                    <th className="py-2.5 px-3">Category</th>
+                    <th className="py-2.5 px-3 text-right">Cost Price (Auto-BOM)</th>
+                    <th className="py-2.5 px-3 text-right">Selling Price (Configurable)</th>
+                    <th className="py-2.5 px-3 text-right">Profit Margin</th>
+                    <th className="py-2.5 px-3">Unit &amp; Stock</th>
+                    <th className="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                   {products.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="p-8 text-center text-slate-500">
+                      <td colSpan={8} className="p-5 text-center text-slate-500">
                         No finished products registered. Click "Register Product SKU" to add products to your catalog.
                       </td>
                     </tr>
@@ -2441,8 +2441,8 @@ export default function SuperAdminDashboardPage() {
                       return (
                         <React.Fragment key={p.id}>
                           <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="p-4 font-mono font-bold text-blue-600">{p.sku}</td>
-                            <td className="p-4">
+                            <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{p.sku}</td>
+                            <td className="py-2.5 px-3">
                               <div className="font-bold text-slate-900 dark:text-white">{p.name}</div>
                               {hasBom && (
                                 <button
@@ -2455,8 +2455,8 @@ export default function SuperAdminDashboardPage() {
                                 </button>
                               )}
                             </td>
-                            <td className="p-4 text-slate-500">{p.category}</td>
-                            <td className="p-4 text-right font-mono">
+                            <td className="py-2.5 px-3 text-slate-500">{p.category}</td>
+                            <td className="py-2.5 px-3 text-right font-mono">
                               <div className="font-bold text-slate-900 dark:text-white">
                                 ₹{cost.toFixed(2)}
                               </div>
@@ -2464,7 +2464,7 @@ export default function SuperAdminDashboardPage() {
                                 Auto-Calculated
                               </span>
                             </td>
-                            <td className="p-4 text-right font-mono">
+                            <td className="py-2.5 px-3 text-right font-mono">
                               {isEditingThis ? (
                                 <div className="flex items-center justify-end gap-1.5">
                                   <input
@@ -2472,7 +2472,7 @@ export default function SuperAdminDashboardPage() {
                                     step="0.01"
                                     value={editingSellingPrice}
                                     onChange={(e) => setEditingSellingPrice(e.target.value)}
-                                    className="w-28 p-1.5 rounded-lg border border-blue-500 bg-white dark:bg-slate-800 font-mono text-sm text-right"
+                                    className="w-28 p-1.5 rounded-lg border border-blue-500 bg-white dark:bg-slate-800 font-mono text-xs text-right"
                                     autoFocus
                                   />
                                   <button
@@ -2495,7 +2495,7 @@ export default function SuperAdminDashboardPage() {
                                 </div>
                               ) : (
                                 <div className="flex items-center justify-end gap-1.5 group">
-                                  <span className="font-black text-emerald-600 text-base">
+                                  <span className="font-black text-emerald-600 text-sm">
                                     ₹{selling.toFixed(2)}
                                   </span>
                                   <button
@@ -2512,7 +2512,7 @@ export default function SuperAdminDashboardPage() {
                                 </div>
                               )}
                             </td>
-                            <td className="p-4 text-right font-mono">
+                            <td className="py-2.5 px-3 text-right font-mono">
                               <div className={`font-bold ${isProfitable ? 'text-emerald-600' : 'text-red-500'}`}>
                                 {isProfitable ? '+' : ''}₹{marginAmt.toFixed(2)}
                               </div>
@@ -2527,11 +2527,11 @@ export default function SuperAdminDashboardPage() {
                                 {marginPct}%
                               </span>
                             </td>
-                            <td className="p-4 text-sm font-semibold">
+                            <td className="py-2.5 px-3 text-xs font-semibold">
                               <div>{p.currentStock.toLocaleString()} {p.unit}</div>
                               <span className="text-xs text-slate-400 font-normal">Catalog Stock</span>
                             </td>
-                            <td className="p-4 text-right">
+                            <td className="py-2.5 px-3 text-right">
                               <div className="flex items-center justify-end gap-1">
                                 <button
                                   type="button"
@@ -2555,7 +2555,7 @@ export default function SuperAdminDashboardPage() {
                           {/* Expandable Bill-of-Materials Breakdown */}
                           {isExpanded && hasBom && (
                             <tr className="bg-slate-50/80 dark:bg-slate-800/60 border-y border-slate-200 dark:border-slate-700">
-                              <td colSpan={8} className="p-5">
+                              <td colSpan={8} className="py-2.5 px-3">
                                 <div className="space-y-3">
                                   <div className="flex items-center justify-between">
                                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
@@ -2571,27 +2571,27 @@ export default function SuperAdminDashboardPage() {
                                     <table className="w-full text-xs text-left">
                                       <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
                                         <tr>
-                                          <th className="p-3">Raw Material</th>
-                                          <th className="p-3">Material SKU</th>
-                                          <th className="p-3 text-right">Required Qty</th>
-                                          <th className="p-3 text-right">Scrap Factor</th>
-                                          <th className="p-3 text-right">Active Approved Rate</th>
-                                          <th className="p-3 text-right">Effective Line Cost</th>
+                                          <th className="p-2.5">Raw Material</th>
+                                          <th className="p-2.5">Material SKU</th>
+                                          <th className="p-2.5 text-right">Required Qty</th>
+                                          <th className="p-2.5 text-right">Scrap Factor</th>
+                                          <th className="p-2.5 text-right">Active Approved Rate</th>
+                                          <th className="p-2.5 text-right">Effective Line Cost</th>
                                         </tr>
                                       </thead>
                                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
                                         {p.bomComponents?.map((comp) => (
                                           <tr key={comp.id || comp.rawMaterialId}>
-                                            <td className="p-3 font-sans font-bold text-slate-900 dark:text-white">
+                                            <td className="p-2.5 font-sans font-bold text-slate-900 dark:text-white">
                                               {comp.name || 'Raw Material'}
                                             </td>
-                                            <td className="p-3 text-slate-500">{comp.materialCode}</td>
-                                            <td className="p-3 text-right">{comp.quantity} {comp.unit}</td>
-                                            <td className="p-3 text-right">{(comp.scrapFactor * 100).toFixed(0)}%</td>
-                                            <td className="p-3 text-right font-bold text-amber-600">
+                                            <td className="p-2.5 text-slate-500">{comp.materialCode}</td>
+                                            <td className="p-2.5 text-right">{comp.quantity} {comp.unit}</td>
+                                            <td className="p-2.5 text-right">{(comp.scrapFactor * 100).toFixed(0)}%</td>
+                                            <td className="p-2.5 text-right font-bold text-amber-600">
                                               ₹{Number(comp.rate).toFixed(2)}
                                             </td>
-                                            <td className="p-3 text-right font-bold text-slate-900 dark:text-white">
+                                            <td className="p-2.5 text-right font-bold text-slate-900 dark:text-white">
                                               ₹{Number(comp.lineCost).toFixed(2)}
                                             </td>
                                           </tr>
@@ -2617,37 +2617,37 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 4: PAYROLL & ATTENDANCE MANAGEMENT                              */}
         {/* =================================================================== */}
         {activeTab === 'payroll' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white">
                   Employee Attendance &amp; Payroll Governance
                 </h2>
-                <p className="text-base text-slate-500">
+                <p className="text-sm text-slate-500">
                   Track monthly attendance, authorize increments/deductions, and enforce <strong>Hire / Terminate</strong> status flags.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-bold">
+                <span className="px-2.5 py-0.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold">
                   Period: November 2026
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-base border-collapse">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <table className="w-full text-left text-sm border-collapse">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="p-4">Employee</th>
-                    <th className="p-4">Department</th>
-                    <th className="p-4">Attendance</th>
-                    <th className="p-4">Base Salary</th>
-                    <th className="p-4">Increments</th>
-                    <th className="p-4">Deductions</th>
-                    <th className="p-4">Net Payout</th>
-                    <th className="p-4">Status</th>
-                    <th className="p-4 text-right">Super Admin Governance</th>
+                    <th className="py-2.5 px-3">Employee</th>
+                    <th className="py-2.5 px-3">Department</th>
+                    <th className="py-2.5 px-3">Attendance</th>
+                    <th className="py-2.5 px-3">Base Salary</th>
+                    <th className="py-2.5 px-3">Increments</th>
+                    <th className="py-2.5 px-3">Deductions</th>
+                    <th className="py-2.5 px-3">Net Payout</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3 text-right">Super Admin Governance</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -2655,7 +2655,7 @@ export default function SuperAdminDashboardPage() {
                     const isTerminated = p.status === 'TERMINATED';
                     return (
                       <tr key={p.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                        <td className="p-4">
+                        <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900 dark:text-white">
                             {p.employeeName || 'Plant Personnel'}
                           </div>
@@ -2663,19 +2663,19 @@ export default function SuperAdminDashboardPage() {
                             {p.employeeCode || p.userId}
                           </div>
                         </td>
-                        <td className="p-4 text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
                           {p.department || 'OPERATIONS'}
                         </td>
-                        <td className="p-4">
+                        <td className="py-2.5 px-3">
                           <span className="font-bold">{p.attendanceDays}</span> / {p.totalWorkingDays} days
                         </td>
-                        <td className="p-4 font-mono">₹{p.baseSalary.toLocaleString()}</td>
-                        <td className="p-4 font-mono text-emerald-600 font-bold">+₹{p.increments.toLocaleString()}</td>
-                        <td className="p-4 font-mono text-red-500 font-bold">-₹{p.deductions.toLocaleString()}</td>
-                        <td className="p-4 font-mono font-black text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-mono">₹{p.baseSalary.toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-mono text-emerald-600 font-bold">+₹{p.increments.toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-mono text-red-500 font-bold">-₹{p.deductions.toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-mono font-black text-slate-900 dark:text-white">
                           ₹{p.netSalary.toLocaleString()}
                         </td>
-                        <td className="p-4">
+                        <td className="py-2.5 px-3">
                           <span
                             className={`px-2.5 py-1 rounded-full text-xs font-black ${
                               isTerminated
@@ -2686,7 +2686,7 @@ export default function SuperAdminDashboardPage() {
                             {p.status}
                           </span>
                         </td>
-                        <td className="p-4 text-right space-x-2">
+                        <td className="py-2.5 px-3 text-right space-x-2">
                           {/* Adjust Increment / Salary button */}
                           <button
                             type="button"
@@ -2697,7 +2697,7 @@ export default function SuperAdminDashboardPage() {
                               setAdjAttendance(String(p.attendanceDays));
                               setIsAdjustmentModalOpen(true);
                             }}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-bold transition-all"
+                            className="px-2.5 py-0.5.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-bold transition-all"
                           >
                             Adjust
                           </button>
@@ -2706,7 +2706,7 @@ export default function SuperAdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleToggleHireTerminate(p.userId, p.status)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${
+                            className={`px-2.5 py-0.5.5 rounded-lg text-xs font-black transition-all ${
                               isTerminated
                                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                                 : 'bg-red-600 hover:bg-red-700 text-white'
@@ -2728,25 +2728,25 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 5: DEPARTMENT EXCEL EXPORT                                      */}
         {/* =================================================================== */}
         {activeTab === 'export' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white">
                 Department-wise Excel Spreadsheet Export
               </h2>
-              <p className="text-base text-slate-500">
+              <p className="text-sm text-slate-500">
                 Generate and download comprehensive personnel records formatted for Microsoft Excel with verified timestamps and tenant isolation checks.
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm max-w-2xl space-y-6">
+            <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm max-w-2xl space-y-4">
               <div>
-                <label className="block text-base font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
                   Select Target Department
                 </label>
                 <select
                   value={exportDepartment}
                   onChange={(e) => setExportDepartment(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="ALL">All Departments (Plant-Wide Workforce)</option>
                   <option value="PRODUCTION">Production Line Personnel</option>
@@ -2762,7 +2762,7 @@ export default function SuperAdminDashboardPage() {
                 </select>
               </div>
 
-              <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/30 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+              <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/30 text-xs text-slate-600 dark:text-slate-300 space-y-1">
                 <div className="font-bold text-blue-700 dark:text-blue-300">
                   Export Format Specification:
                 </div>
@@ -2774,9 +2774,9 @@ export default function SuperAdminDashboardPage() {
               <button
                 type="button"
                 onClick={handleDownloadExcel}
-                className="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg flex items-center justify-center gap-3 shadow-lg shadow-emerald-600/20 transition-all hover:scale-[1.01]"
+                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-3 shadow-lg shadow-emerald-600/20 transition-all hover:scale-[1.01]"
               >
-                <Download className="w-6 h-6" />
+                <Download className="w-5 h-5" />
                 <span>Download Department Excel Spreadsheet</span>
               </button>
             </div>
@@ -2787,33 +2787,33 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 6: RBAC PORTAL ACCESS GOVERNANCE                                */}
         {/* =================================================================== */}
         {activeTab === 'rbac' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white">
                 RBAC Permission &amp; Portal Access Rights
               </h2>
-              <p className="text-base text-slate-500">
+              <p className="text-sm text-slate-500">
                 Grant or revoke system portal access for managers and shop-floor operators with immediate session enforcement.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-base border-collapse">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <table className="w-full text-left text-sm border-collapse">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="p-4">Employee</th>
-                    <th className="p-4">Corporate Email</th>
-                    <th className="p-4">Department</th>
-                    <th className="p-4">Designation</th>
-                    <th className="p-4">RBAC Role</th>
-                    <th className="p-4">Portal Status</th>
-                    <th className="p-4 text-right">Access Action</th>
+                    <th className="py-2.5 px-3">Employee</th>
+                    <th className="py-2.5 px-3">Corporate Email</th>
+                    <th className="py-2.5 px-3">Department</th>
+                    <th className="py-2.5 px-3">Designation</th>
+                    <th className="py-2.5 px-3">RBAC Role</th>
+                    <th className="py-2.5 px-3">Portal Status</th>
+                    <th className="py-2.5 px-3 text-right">Access Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                   {employees.map((emp) => (
                     <tr key={emp.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                      <td className="p-4">
+                      <td className="py-2.5 px-3">
                         <div className="font-bold text-slate-900 dark:text-white">
                           {emp.firstName} {emp.lastName || ''}
                         </div>
@@ -2821,13 +2821,13 @@ export default function SuperAdminDashboardPage() {
                           {emp.employeeCode || emp.id}
                         </div>
                       </td>
-                      <td className="p-4 font-mono text-slate-600 dark:text-slate-300">{emp.email}</td>
-                      <td className="p-4 font-bold">{emp.department}</td>
-                      <td className="p-4">{emp.designation}</td>
-                      <td className="p-4 font-mono font-bold text-blue-600">{emp.role}</td>
-                      <td className="p-4">
+                      <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300">{emp.email}</td>
+                      <td className="py-2.5 px-3 font-bold">{emp.department}</td>
+                      <td className="py-2.5 px-3">{emp.designation}</td>
+                      <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{emp.role}</td>
+                      <td className="py-2.5 px-3">
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-black ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-black ${
                             emp.isActive
                               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
                               : 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'
@@ -2836,11 +2836,11 @@ export default function SuperAdminDashboardPage() {
                           {emp.isActive ? 'ACCESS_GRANTED' : 'REVOKED_LOCKED'}
                         </span>
                       </td>
-                      <td className="p-4 text-right">
+                      <td className="py-2.5 px-3 text-right">
                         <button
                           type="button"
                           onClick={() => handleTogglePortalAccess(emp)}
-                          className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
+                          className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all ${
                             emp.isActive
                               ? 'bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-950/60 dark:text-red-300'
                               : 'bg-emerald-600 hover:bg-emerald-700 text-white'
@@ -2861,34 +2861,34 @@ export default function SuperAdminDashboardPage() {
         {/* TAB 7: COMPANY MOVEMENTS & AUDIT LOG                                */}
         {/* =================================================================== */}
         {activeTab === 'audit' && (
-          <main className="max-w-7xl mx-auto px-6 py-6 space-y-6 w-full">
+          <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
             <div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white">
                 Company Movement &amp; Audit Logs
               </h2>
-              <p className="text-base text-slate-500">
+              <p className="text-sm text-slate-500">
                 Cryptographically logged movement trail of raw materials, personnel status changes, and RBAC security modifications.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {auditLogs.map((log) => (
-                  <div key={log.id} className="p-5 flex items-start justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                  <div key={log.id} className="p-4 flex items-start justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                     <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center font-bold text-xs mt-0.5">
+                      <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center font-bold text-xs mt-0.5">
                         {log.movementType?.substring(0, 3) || 'AUD'}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-base text-slate-900 dark:text-white">
+                          <span className="font-bold text-sm text-slate-900 dark:text-white">
                             {log.action.replace(/_/g, ' ')}
                           </span>
                           <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">
                             {log.module}
                           </span>
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                           {log.details}
                         </p>
                       </div>
@@ -2915,69 +2915,69 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isRawMaterialModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h3 className="text-xl font-bold">Add Raw Material</h3>
+              <h3 className="text-base font-bold">Add Raw Material</h3>
               <button type="button" onClick={() => setIsRawMaterialModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
             <form onSubmit={handleCreateRawMaterial} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold mb-1">Material Name</label>
+                <label className="block text-xs font-bold mb-1">Material Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. DRI Iron Sponge Ore"
                   value={rmName}
                   onChange={(e) => setRmName(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-semibold"
+                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold mb-1">Cost Price (₹)</label>
+                  <label className="block text-xs font-bold mb-1">Cost Price (₹)</label>
                   <input
                     type="number"
                     required
                     value={rmCost}
                     onChange={(e) => setRmCost(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-semibold font-mono"
+                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold mb-1">Valuation Price (₹)</label>
+                  <label className="block text-xs font-bold mb-1">Valuation Price (₹)</label>
                   <input
                     type="number"
                     required
                     value={rmSelling}
                     onChange={(e) => setRmSelling(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-semibold font-mono"
+                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold mb-1">Unit</label>
+                  <label className="block text-xs font-bold mb-1">Unit</label>
                   <input
                     type="text"
                     required
                     value={rmUnit}
                     onChange={(e) => setRmUnit(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-semibold"
+                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold mb-1">Initial Stock</label>
+                  <label className="block text-xs font-bold mb-1">Initial Stock</label>
                   <input
                     type="number"
                     required
                     value={rmStock}
                     onChange={(e) => setRmStock(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-semibold font-mono"
+                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
                   />
                 </div>
               </div>
@@ -2986,13 +2986,13 @@ export default function SuperAdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsRawMaterialModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border text-sm font-bold"
+                  className="px-3 py-2 rounded-xl border text-xs font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold shadow"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow"
                 >
                   Save Material
                 </button>
@@ -3007,15 +3007,15 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isProductModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 border border-blue-200 dark:border-blue-800">
-                  <Factory className="w-6 h-6" />
+                <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 border border-blue-200 dark:border-blue-800">
+                  <Factory className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                  <h3 className="text-base font-black text-slate-900 dark:text-white">
                     Add New Product SKU
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -3031,11 +3031,11 @@ export default function SuperAdminDashboardPage() {
                 }}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateProduct} className="space-y-6">
+            <form onSubmit={handleCreateProduct} className="space-y-4">
               {/* SECTION 1: CORE IDENTIFICATION & CLASSIFICATION */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-2">
@@ -3055,7 +3055,7 @@ export default function SuperAdminDashboardPage() {
                     placeholder="e.g. 110mm PVC Pressure Pipe PN10 or Radial Steel Sheet 2mm"
                     value={prdName}
                     onChange={(e) => setPrdName(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                   />
                 </div>
 
@@ -3067,7 +3067,7 @@ export default function SuperAdminDashboardPage() {
                     <select
                       value={prdCategory}
                       onChange={(e) => setPrdCategory(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold"
                     >
                       <option value="Finished Goods">Finished Goods</option>
                       <option value="Sub-Assemblies">Sub-Assemblies</option>
@@ -3107,7 +3107,7 @@ export default function SuperAdminDashboardPage() {
                       placeholder="e.g. PRD-FIN-101 (auto if blank)"
                       value={prdSku}
                       onChange={(e) => setPrdSku(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
                     />
                   </div>
                 </div>
@@ -3120,7 +3120,7 @@ export default function SuperAdminDashboardPage() {
                     <select
                       value={prdUnit}
                       onChange={(e) => setPrdUnit(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold"
                     >
                       <option value="Piece">Piece (Pcs)</option>
                       <option value="Unit">Unit (Units)</option>
@@ -3152,7 +3152,7 @@ export default function SuperAdminDashboardPage() {
                       placeholder="e.g. HSN-7204-10"
                       value={prdHsn}
                       onChange={(e) => setPrdHsn(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -3189,7 +3189,7 @@ export default function SuperAdminDashboardPage() {
                         setIsAutoCalcCost(false);
                         setPrdCost(e.target.value);
                       }}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-mono font-bold"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold"
                     />
                     <span className="text-[11px] text-slate-400 mt-0.5 block">
                       Direct conversion cost or auto-derived from raw materials.
@@ -3207,7 +3207,7 @@ export default function SuperAdminDashboardPage() {
                       required
                       value={prdSelling}
                       onChange={(e) => setPrdSelling(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-emerald-500 bg-transparent text-base font-mono font-bold text-emerald-600 dark:text-emerald-400"
+                      className="w-full p-2 rounded-xl border border-emerald-500 bg-transparent text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400"
                     />
                     <span className="text-[11px] text-slate-400 mt-0.5 block">
                       Customer catalog price configured by Super Admin.
@@ -3225,7 +3225,7 @@ export default function SuperAdminDashboardPage() {
 
                   return (
                     <div
-                      className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold ${
+                      className={`p-2.5.5 rounded-xl border flex items-center justify-between text-xs font-semibold ${
                         isPositive
                           ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                           : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
@@ -3235,7 +3235,7 @@ export default function SuperAdminDashboardPage() {
                         {isPositive ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                         <span>Live Gross Margin:</span>
                       </div>
-                      <div className="font-mono text-sm font-black">
+                      <div className="font-mono text-xs font-black">
                         {isPositive ? '+' : ''}₹{marginAmt.toFixed(2)} ({isPositive ? '+' : ''}
                         {marginPct.toFixed(1)}%)
                       </div>
@@ -3264,7 +3264,7 @@ export default function SuperAdminDashboardPage() {
                 </div>
 
                 {showBomBuilder && (
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                     {rawMaterials.length === 0 ? (
                       <div className="text-xs text-slate-500 py-2">
                         No raw materials recorded in active inventory yet. Cost Price can be specified directly above.
@@ -3431,7 +3431,7 @@ export default function SuperAdminDashboardPage() {
                       required
                       value={prdStock}
                       onChange={(e) => setPrdStock(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
                     />
                     <span className="text-[11px] text-slate-400 mt-0.5 block">
                       Initial inventory balance on hand in {prdUnit === 'OTHER' ? prdCustomUnit || 'unit' : prdUnit}.
@@ -3449,7 +3449,7 @@ export default function SuperAdminDashboardPage() {
                       required
                       value={prdMinStock}
                       onChange={(e) => setPrdMinStock(e.target.value)}
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold text-amber-600"
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold text-amber-600"
                     />
                     <span className="text-[11px] text-slate-400 mt-0.5 block">
                       Alert triggers when inventory drops to or below this level.
@@ -3466,7 +3466,7 @@ export default function SuperAdminDashboardPage() {
                     value={prdDescription}
                     onChange={(e) => setPrdDescription(e.target.value)}
                     placeholder="Enter dimensional specifications, tolerances, pressure ratings, or packaging notes..."
-                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
                   />
                 </div>
               </div>
@@ -3487,14 +3487,14 @@ export default function SuperAdminDashboardPage() {
                       handleResetProductForm();
                       setIsProductModalOpen(false);
                     }}
-                    className="px-4 py-2.5 rounded-xl border text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCreatingProduct}
-                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition-all flex items-center gap-2"
+                    className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition-all flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isCreatingProduct ? 'Registering SKU...' : 'Register Product SKU'}</span>
@@ -3511,18 +3511,18 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isApprovalModalOpen && selectedRateRequest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                <h3 className="text-xl font-bold">Approve Procurement Rate Request</h3>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <h3 className="text-base font-bold">Approve Procurement Rate Request</h3>
               </div>
               <button type="button" onClick={() => setIsApprovalModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Raw Material:</span>
                 <span className="font-bold text-slate-900 dark:text-white">
@@ -3544,21 +3544,21 @@ export default function SuperAdminDashboardPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-1">Approved Final Rate (₹ per unit)</label>
+              <label className="block text-xs font-bold mb-1">Approved Final Rate (₹ per unit)</label>
               <input
                 type="number"
                 step="0.01"
                 required
                 value={customApprovedRate}
                 onChange={(e) => setCustomApprovedRate(e.target.value)}
-                className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-lg font-mono font-bold text-emerald-600"
+                className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold text-emerald-600"
               />
               <span className="text-xs text-slate-400 mt-1 block">
                 You can accept the proposed rate or specify a negotiated final rate.
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
+            <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
               <strong>Automatic Recalculation Notice:</strong> Approving will instantly update the raw material active rate and trigger automatic recalculation of the Cost Price across all finished products in your catalog using this material.
             </div>
 
@@ -3566,14 +3566,14 @@ export default function SuperAdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsApprovalModalOpen(false)}
-                className="px-4 py-2.5 rounded-xl border text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => handleApproveRateRequest(selectedRateRequest, parseFloat(customApprovedRate))}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition-all"
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition-all"
               >
                 Confirm Approval &amp; Recalculate
               </button>
@@ -3587,18 +3587,18 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isRejectModalOpen && selectedRateRequest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-red-600" />
-                <h3 className="text-xl font-bold">Reject Procurement Rate Request</h3>
+                <XCircle className="w-4 h-4 text-red-600" />
+                <h3 className="text-base font-bold">Reject Procurement Rate Request</h3>
               </div>
               <button type="button" onClick={() => setIsRejectModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5 text-sm">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs">
               <div className="font-bold text-slate-900 dark:text-white">
                 {selectedRateRequest.rawMaterial?.name} ({selectedRateRequest.rawMaterial?.materialCode})
               </div>
@@ -3611,14 +3611,14 @@ export default function SuperAdminDashboardPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-1">Rejection Reason / Executive Feedback *</label>
+              <label className="block text-xs font-bold mb-1">Rejection Reason / Executive Feedback *</label>
               <textarea
                 required
                 rows={3}
                 value={rejectionReasonInput}
                 onChange={(e) => setRejectionReasonInput(e.target.value)}
                 placeholder="State reason e.g. 'Rate exceeds approved supplier contract parameters; renegotiate with secondary vendor.'"
-                className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"
+                className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
               />
             </div>
 
@@ -3626,14 +3626,14 @@ export default function SuperAdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsRejectModalOpen(false)}
-                className="px-4 py-2.5 rounded-xl border text-sm font-bold text-slate-600 dark:text-slate-300"
+                className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-600 dark:text-slate-300"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => handleRejectRateRequest(selectedRateRequest, rejectionReasonInput)}
-                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow transition-all"
+                className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow transition-all"
               >
                 Confirm Rejection
               </button>
@@ -3647,20 +3647,20 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isDirectRateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-5 h-5 text-amber-600" />
-                <h3 className="text-xl font-bold">Direct Raw Material Rate Override</h3>
+                <Edit3 className="w-4 h-4 text-amber-600" />
+                <h3 className="text-base font-bold">Direct Raw Material Rate Override</h3>
               </div>
               <button type="button" onClick={() => setIsDirectRateModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
             <form onSubmit={handleDirectRateOverride} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold mb-1">Select Raw Material *</label>
+                <label className="block text-xs font-bold mb-1">Select Raw Material *</label>
                 <select
                   value={selectedRmForRateEdit?.id || ''}
                   onChange={(e) => {
@@ -3671,7 +3671,7 @@ export default function SuperAdminDashboardPage() {
                     }
                   }}
                   required
-                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold"
+                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
                 >
                   {rawMaterials.map((rm) => (
                     <option key={rm.id} value={rm.id}>
@@ -3682,7 +3682,7 @@ export default function SuperAdminDashboardPage() {
               </div>
 
               {selectedRmForRateEdit && (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs flex justify-between">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs flex justify-between">
                   <span className="text-slate-500">Current Rate:</span>
                   <span className="font-mono font-bold text-slate-900 dark:text-white">
                     ₹{Number(selectedRmForRateEdit.rate ?? selectedRmForRateEdit.costPrice ?? 0).toFixed(2)} / {selectedRmForRateEdit.unit}
@@ -3691,7 +3691,7 @@ export default function SuperAdminDashboardPage() {
               )}
 
               <div>
-                <label className="block text-sm font-bold mb-1">New Active Rate (₹ per unit) *</label>
+                <label className="block text-xs font-bold mb-1">New Active Rate (₹ per unit) *</label>
                 <input
                   type="number"
                   step="0.01"
@@ -3699,22 +3699,22 @@ export default function SuperAdminDashboardPage() {
                   value={directRateInput}
                   onChange={(e) => setDirectRateInput(e.target.value)}
                   placeholder="e.g. 34500.00"
-                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-base font-mono font-bold"
+                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-bold mb-1">Adjustment Reason / Audit Note</label>
+                <label className="block text-xs font-bold mb-1">Adjustment Reason / Audit Note</label>
                 <input
                   type="text"
                   value={directRateReason}
                   onChange={(e) => setDirectRateReason(e.target.value)}
                   placeholder="e.g. Q4 Executive contract adjustment / Bulk index revision"
-                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"
+                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
                 />
               </div>
 
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-200">
+              <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-200">
                 Direct rate updates will immediately trigger automated recalculation of BOM Cost Prices across all products in {companyName}.
               </div>
 
@@ -3722,13 +3722,13 @@ export default function SuperAdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsDirectRateModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border text-sm font-bold text-slate-600 dark:text-slate-300"
+                  className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-600 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow"
                 >
                   Override &amp; Recalculate
                 </button>
@@ -3743,11 +3743,11 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isSellingPriceModalOpen && selectedProductForPriceEdit && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-blue-600" />
-                <h3 className="text-xl font-bold">Configure Selling Price</h3>
+                <DollarSign className="w-4 h-4 text-blue-600" />
+                <h3 className="text-base font-bold">Configure Selling Price</h3>
               </div>
               <button
                 type="button"
@@ -3756,11 +3756,11 @@ export default function SuperAdminDashboardPage() {
                   setSelectedProductForPriceEdit(null);
                 }}
               >
-                <X className="w-5 h-5 text-slate-400" />
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-slate-500 font-medium">Finished Product:</span>
                 <span className="font-bold text-slate-900 dark:text-white">
@@ -3797,7 +3797,7 @@ export default function SuperAdminDashboardPage() {
               className="space-y-4"
             >
               <div>
-                <label className="block text-sm font-bold mb-1">
+                <label className="block text-xs font-bold mb-1">
                   Customer Catalog Selling Price (₹ per {selectedProductForPriceEdit.unit}) *
                 </label>
                 <input
@@ -3809,7 +3809,7 @@ export default function SuperAdminDashboardPage() {
                   value={modalSellingPriceInput}
                   onChange={(e) => setModalSellingPriceInput(e.target.value)}
                   placeholder="e.g. 52000.00"
-                  className="w-full p-3 rounded-xl border border-blue-500 bg-transparent text-lg font-mono font-bold text-slate-900 dark:text-white"
+                  className="w-full p-2.5 rounded-xl border border-blue-500 bg-transparent text-sm font-mono font-bold text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -3823,7 +3823,7 @@ export default function SuperAdminDashboardPage() {
 
                 return (
                   <div
-                    className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold ${
+                    className={`p-2.5.5 rounded-xl border flex items-center justify-between text-xs font-semibold ${
                       isPositive
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                         : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
@@ -3833,7 +3833,7 @@ export default function SuperAdminDashboardPage() {
                       {isPositive ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                       <span>Projected Gross Margin:</span>
                     </div>
-                    <div className="font-mono text-sm font-black">
+                    <div className="font-mono text-xs font-black">
                       {isPositive ? '+' : ''}₹{marginAmt.toFixed(2)} ({isPositive ? '+' : ''}
                       {marginPct.toFixed(1)}%)
                     </div>
@@ -3841,7 +3841,7 @@ export default function SuperAdminDashboardPage() {
                 );
               })()}
 
-              <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs text-slate-500">
+              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs text-slate-500">
                 Saving this selling price establishes the active pricing for quotation, catalog order booking, and financial reporting across {companyName}.
               </div>
 
@@ -3852,14 +3852,14 @@ export default function SuperAdminDashboardPage() {
                     setIsSellingPriceModalOpen(false);
                     setSelectedProductForPriceEdit(null);
                   }}
-                  className="px-4 py-2.5 rounded-xl border text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdatingPrice}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition-all flex items-center gap-2"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition-all flex items-center gap-2"
                 >
                   <Check className="w-4 h-4" />
                   <span>{isUpdatingPrice ? 'Saving...' : 'Save Selling Price'}</span>

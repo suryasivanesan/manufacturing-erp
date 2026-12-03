@@ -887,37 +887,37 @@ export default function InventoryDashboardPage() {
     <div className={`flex-1 flex flex-col min-w-0 ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'}`}>
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Link
               href="/dashboard"
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 text-base font-semibold whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 text-sm font-semibold whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Dashboard</span>
             </Link>
             <div className="hidden sm:block h-8 w-px bg-slate-200 dark:bg-slate-800" />
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
-                <Warehouse className="w-7 h-7" />
+              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+                <Warehouse className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+                  <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                     Inventory &amp; Warehousing Department
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800 whitespace-nowrap shrink-0">
                     INVENTORY CONTROL
                   </span>
                 </div>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Dual Storage &bull; Production Transfers &bull; Material Reports &bull; Labor Attendance
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Hierarchical Role Switcher Indicator */}
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
               <button
@@ -955,54 +955,54 @@ export default function InventoryDashboardPage() {
             {/* Date-Time Stamped Excel Export Button */}
             <button
               onClick={handleExportInventoryExcel}
-              className="px-4 py-2.5 rounded-xl text-base font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-3 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
               title="Download Excel spreadsheet with precise date-time stamps"
             >
-              <Download className="w-5 h-5 shrink-0" />
+              <Download className="w-4 h-4 shrink-0" />
               <span>Export Audit (.xlsx)</span>
             </button>
 
             {/* Quick Cross-Department Navigation */}
             <Link
               href="/dashboard/finance"
-              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 transition-all whitespace-nowrap shrink-0"
+              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 transition-all whitespace-nowrap shrink-0"
               title="Navigate to Finance Department"
             >
-              <Landmark className="w-5 h-5 shrink-0" />
+              <Landmark className="w-4 h-4 shrink-0" />
               <span>Finance</span>
             </Link>
 
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap shrink-0"
               title="Toggle Theme"
             >
-              {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Department Structure Banner */}
-        <div className="rounded-2xl p-5 bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-blue-950/20 border-2 border-indigo-200 dark:border-indigo-900/60 shadow-sm flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
-            <Warehouse className="w-6 h-6" />
+        <div className="rounded-xl p-4 bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-blue-950/20 border-2 border-indigo-200 dark:border-indigo-900/60 shadow-sm flex items-start gap-4">
+          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+            <Warehouse className="w-5 h-5" />
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between gap-4 flex-wrap">
-              <h3 className="text-lg font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-2">
                 <span>Inventory Hierarchy &amp; Multi-Tenant Material Control</span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-200 dark:bg-indigo-800 text-indigo-900 dark:text-indigo-100 font-extrabold uppercase">
                   Active Mode: {activeInventoryRole}
                 </span>
               </h3>
-              <span className="text-sm font-semibold text-indigo-800 dark:text-indigo-300">
+              <span className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">
                 Main Manager: <strong>{currentUser?.firstName ? `${currentUser.firstName} ${currentUser.lastName || ''}`.trim() : 'Lead Inventory Manager'}</strong> &bull; Assistant: <strong>Deepak Verma (Raw Storage)</strong> &bull; Associate: <strong>Kavita Rao (FG Dispatch)</strong>
               </span>
             </div>
-            <p className="mt-1.5 text-base text-indigo-900/90 dark:text-indigo-300/90 leading-relaxed font-medium">
+            <p className="mt-1.5 text-sm text-indigo-900/90 dark:text-indigo-300/90 leading-relaxed font-medium">
               The Main Inventory Manager governs overall stock valuations and delegates warehouse transfers.
               Dual storage covers raw material yards and finished goods racks, with automated ledger deductions on line issuance.
             </p>
@@ -1011,103 +1011,103 @@ export default function InventoryDashboardPage() {
 
         {/* Feedback Messages */}
         {feedbackSuccess && (
-          <div className="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 flex items-center justify-between text-base font-semibold animate-fadeIn">
+          <div className="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 flex items-center justify-between text-sm font-semibold animate-fadeIn">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-emerald-500 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
               <span>{feedbackSuccess}</span>
             </div>
             <button onClick={() => setFeedbackSuccess(null)} className="p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900 rounded-lg">
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {feedbackError && (
-          <div className="rounded-xl p-4 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-center justify-between text-base font-semibold animate-fadeIn">
+          <div className="rounded-xl p-4 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-center justify-between text-sm font-semibold animate-fadeIn">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="w-6 h-6 text-rose-500 flex-shrink-0" />
+              <AlertTriangle className="w-5 h-5 text-rose-500 flex-shrink-0" />
               <span>{feedbackError}</span>
             </div>
             <button onClick={() => setFeedbackError(null)} className="p-1 hover:bg-rose-100 dark:hover:bg-rose-900 rounded-lg">
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Top KPI Metrics Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Total Inventory Valuation
               </span>
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center">
-                <DollarSign className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center">
+                <DollarSign className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                 ₹{(stats.totalValuation / 100000).toFixed(2)} Lakhs
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                 <TrendingUp className="w-4 h-4" />
                 <span>Raw Materials &amp; Finished Goods</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Active Warehouse Bays &amp; Silos
               </span>
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center">
-                <Boxes className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center">
+                <Boxes className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                 {storages.length} Locations
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Dual Storage Tracking Active</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Low Stock Threshold Alerts
               </span>
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
+                <AlertTriangle className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+              <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">
                 {stats.lowStockCount} Items
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Below buffer threshold</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Warehouse Workforce
               </span>
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center">
-                <Users className="w-5 h-5 shrink-0" />
+              <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center">
+                <Users className="w-4 h-4 shrink-0" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                 {stats.activeLaborCount} Staff
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Forklift operators &amp; store clerks</span>
               </div>
             </div>
@@ -1115,88 +1115,88 @@ export default function InventoryDashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('storage')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'storage'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Boxes className="w-5 h-5 shrink-0" />
+            <Boxes className="w-4 h-4 shrink-0" />
             <span>Warehouse Storage (Raw &amp; FG)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('transfers')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'transfers'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Truck className="w-5 h-5 shrink-0" />
+            <Truck className="w-4 h-4 shrink-0" />
             <span>Production Material Transfers</span>
           </button>
 
           <button
             onClick={() => setActiveTab('tasks')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'tasks'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <ClipboardList className="w-5 h-5 shrink-0" />
+            <ClipboardList className="w-4 h-4 shrink-0" />
             <span>Task Management &amp; Delegation</span>
           </button>
 
           <button
             onClick={() => setActiveTab('reports')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'reports'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Package className="w-5 h-5 shrink-0" />
+            <Package className="w-4 h-4 shrink-0" />
             <span>Operations Reports (In/Used/Out)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('labor')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'labor'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Users className="w-5 h-5 shrink-0" />
+            <Users className="w-4 h-4 shrink-0" />
             <span>Department Labor &amp; Wages</span>
           </button>
         </div>
 
         {/* TAB 1: DUAL WAREHOUSE STORAGE (RAW & FG) */}
         {activeTab === 'storage' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Boxes className="w-5 h-5 text-indigo-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Boxes className="w-4 h-4 text-indigo-600" />
                     <span>Dual Warehouse Storage Tracking with Financial Unit Valuations</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Real-time stock quantities across Heavy Yards, Chemical Silos, and Finished Goods Distribution Racks.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 flex-wrap">
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setStorageTypeFilter('ALL')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         storageTypeFilter === 'ALL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1206,7 +1206,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setStorageTypeFilter('RAW_MATERIAL')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         storageTypeFilter === 'RAW_MATERIAL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1216,7 +1216,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setStorageTypeFilter('FINISHED_GOODS')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         storageTypeFilter === 'FINISHED_GOODS'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1228,9 +1228,9 @@ export default function InventoryDashboardPage() {
 
                   <button
                     onClick={() => setIsStorageModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl font-bold text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4" />
                     <span>Register Storage Location</span>
                   </button>
                 </div>
@@ -1241,22 +1241,22 @@ export default function InventoryDashboardPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase text-slate-400 tracking-wider">
-                      <th className="py-3 px-4">Storage Code</th>
-                      <th className="py-3 px-4">Type</th>
-                      <th className="py-3 px-4">Item &amp; Location</th>
-                      <th className="py-3 px-4">Current Stock</th>
-                      <th className="py-3 px-4">Unit Value (INR)</th>
-                      <th className="py-3 px-4">Total Financial Value</th>
-                      <th className="py-3 px-4">Status</th>
+                      <th className="py-2 px-3">Storage Code</th>
+                      <th className="py-2 px-3">Type</th>
+                      <th className="py-2 px-3">Item &amp; Location</th>
+                      <th className="py-2 px-3">Current Stock</th>
+                      <th className="py-2 px-3">Unit Value (INR)</th>
+                      <th className="py-2 px-3">Total Financial Value</th>
+                      <th className="py-2 px-3">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-base">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
                     {filteredStorages.map((s) => (
                       <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-xs text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-mono font-bold text-xs text-slate-900 dark:text-white">
                           {s.storageCode}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span
                             className={`px-2.5 py-1 rounded-md text-xs font-extrabold uppercase ${
                               s.type === 'RAW_MATERIAL'
@@ -1267,24 +1267,24 @@ export default function InventoryDashboardPage() {
                             {s.type === 'RAW_MATERIAL' ? 'Raw Material' : 'Finished Goods'}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900 dark:text-white">{s.itemName}</div>
                           <div className="text-xs text-slate-400 font-medium">
                             {s.location} &bull; SKU: {s.itemCode}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-800 dark:text-slate-200">
                           {s.quantity.toLocaleString()} {s.unit}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-semibold text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-3 font-mono font-semibold text-slate-600 dark:text-slate-400">
                           ₹{s.unitValue.toLocaleString()} / {s.unit}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
                           ₹{s.totalValue.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase ${
                               s.status === 'LOW_STOCK'
                                 ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300'
                                 : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300'
@@ -1304,24 +1304,24 @@ export default function InventoryDashboardPage() {
 
         {/* TAB 2: PRODUCTION MATERIAL TRANSFERS WITH UNIT VALUES */}
         {activeTab === 'transfers' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Truck className="w-5 h-5 text-indigo-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-indigo-600" />
                     <span>Production Material Transfers with Unit Values</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Track Raw Materials issued to production stations and Finished Goods received into inventory with financial cost accounting.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 flex-wrap">
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setTransferTypeFilter('ALL')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         transferTypeFilter === 'ALL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1331,7 +1331,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setTransferTypeFilter('ISSUE_TO_PRODUCTION')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         transferTypeFilter === 'ISSUE_TO_PRODUCTION'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1341,7 +1341,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setTransferTypeFilter('RECEIPT_FROM_PRODUCTION')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         transferTypeFilter === 'RECEIPT_FROM_PRODUCTION'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1353,9 +1353,9 @@ export default function InventoryDashboardPage() {
 
                   <button
                     onClick={() => setIsTransferModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl font-bold text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4" />
                     <span>Record Production Transfer</span>
                   </button>
                 </div>
@@ -1366,22 +1366,22 @@ export default function InventoryDashboardPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase text-slate-400 tracking-wider">
-                      <th className="py-3 px-4">Transfer Number</th>
-                      <th className="py-3 px-4">Direction &amp; Line</th>
-                      <th className="py-3 px-4">Item &amp; Batch</th>
-                      <th className="py-3 px-4">Quantity</th>
-                      <th className="py-3 px-4">Unit Value (INR)</th>
-                      <th className="py-3 px-4">Total Financial Value</th>
-                      <th className="py-3 px-4">Handler &amp; Time</th>
+                      <th className="py-2 px-3">Transfer Number</th>
+                      <th className="py-2 px-3">Direction &amp; Line</th>
+                      <th className="py-2 px-3">Item &amp; Batch</th>
+                      <th className="py-2 px-3">Quantity</th>
+                      <th className="py-2 px-3">Unit Value (INR)</th>
+                      <th className="py-2 px-3">Total Financial Value</th>
+                      <th className="py-2 px-3">Handler &amp; Time</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-base">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
                     {filteredTransfers.map((trf) => (
                       <tr key={trf.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-xs text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-mono font-bold text-xs text-slate-900 dark:text-white">
                           {trf.transferNumber}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <div className="flex items-center gap-1.5">
                             {trf.transferType === 'ISSUE_TO_PRODUCTION' ? (
                               <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center gap-1">
@@ -1399,24 +1399,24 @@ export default function InventoryDashboardPage() {
                             Line: {trf.lineId}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900 dark:text-white">{trf.itemName}</div>
                           <div className="text-xs text-slate-400 font-mono">
                             Batch: {trf.batchNumber || 'N/A'} ({trf.itemCode})
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-800 dark:text-slate-200">
                           {trf.transferType === 'ISSUE_TO_PRODUCTION'
                             ? `${trf.rawMaterialIssuedQty} ${trf.unit}`
                             : `${trf.finishedGoodsReceivedQty} ${trf.unit}`}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-slate-600 dark:text-slate-400 font-semibold">
+                        <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-400 font-semibold">
                           ₹{trf.unitValue.toLocaleString()} / {trf.unit}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
+                        <td className="py-2.5 px-3 font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
                           ₹{trf.totalValue.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 text-xs">
+                        <td className="py-2.5 px-3 text-xs">
                           <div className="font-semibold text-slate-800 dark:text-slate-200">{trf.handlerName || 'Operator'}</div>
                           <div className="text-slate-400">{new Date(trf.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
                         </td>
@@ -1431,26 +1431,26 @@ export default function InventoryDashboardPage() {
 
         {/* TAB 3: TASK DELEGATION */}
         {activeTab === 'tasks' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <ClipboardList className="w-5 h-5 text-indigo-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <ClipboardList className="w-4 h-4 text-indigo-600" />
                     <span>Main Inventory Manager Task Delegation</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Main Inventory Manager delegates warehouse cycle counts and staging tasks to Assistant and Associate Managers.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     {['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'].map((st) => (
                       <button
                         key={st}
                         onClick={() => setTaskStatusFilter(st)}
-                        className={`px-3 py-1.5 rounded-lg transition-all ${
+                        className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                           taskStatusFilter === st
                             ? 'bg-indigo-600 text-white shadow-sm font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1463,20 +1463,20 @@ export default function InventoryDashboardPage() {
 
                   <button
                     onClick={() => setIsTaskModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl font-bold text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4" />
                     <span>Assign Inventory Task</span>
                   </button>
                 </div>
               </div>
 
               {/* Task Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {filteredTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 hover:border-indigo-400/60 dark:hover:border-indigo-500/40 transition-all shadow-sm"
+                    className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 hover:border-indigo-400/60 dark:hover:border-indigo-500/40 transition-all shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -1496,17 +1496,17 @@ export default function InventoryDashboardPage() {
                     </div>
 
                     <div>
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
                         {t.title}
                       </h4>
                       {t.description && (
-                        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 font-medium line-clamp-2">
+                        <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium line-clamp-2">
                           {t.description}
                         </p>
                       )}
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
                       <div className="flex justify-between">
                         <span className="text-slate-400">Assigned To:</span>
                         <strong className="text-slate-800 dark:text-slate-200">{t.assigneeName}</strong>
@@ -1566,24 +1566,24 @@ export default function InventoryDashboardPage() {
 
         {/* TAB 4: OPERATIONS REPORTS (RM IN/USED, FG OUT) */}
         {activeTab === 'reports' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Package className="w-5 h-5 text-indigo-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Package className="w-4 h-4 text-indigo-600" />
                     <span>Daily &amp; Shift Inventory Operations Reports</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Reconciliation of Raw Materials Inward/Used, Finished Goods Dispatched Out, and Total Warehouse Valuations.
                   </p>
                 </div>
 
                 <button
                   onClick={() => setIsReportModalOpen(true)}
-                  className="px-4 py-2.5 rounded-xl font-bold text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
+                  className="px-3 py-2 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
                 >
-                  <Plus className="w-5 h-5" />
+                  <Plus className="w-4 h-4" />
                   <span>Generate Inventory Report</span>
                 </button>
               </div>
@@ -1593,7 +1593,7 @@ export default function InventoryDashboardPage() {
                 {reports.map((rep) => (
                   <div
                     key={rep.id}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 shadow-sm"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 shadow-sm"
                   >
                     <div className="flex items-center justify-between flex-wrap gap-3">
                       <div className="flex items-center gap-3">
@@ -1603,11 +1603,11 @@ export default function InventoryDashboardPage() {
                         <span className="text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
                           {rep.period}
                         </span>
-                        <span className="text-sm text-slate-500">
+                        <span className="text-xs text-slate-500">
                           Date: {new Date(rep.date).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="font-mono font-extrabold text-sm text-emerald-600 dark:text-emerald-400">
+                      <div className="font-mono font-extrabold text-xs text-emerald-600 dark:text-emerald-400">
                         Total Stock Valuation: ₹{(rep.totalInventoryValue / 100000).toFixed(2)}L
                       </div>
                     </div>
@@ -1617,7 +1617,7 @@ export default function InventoryDashboardPage() {
                         <span className="text-xs font-bold uppercase text-slate-400 block">
                           1. Raw Materials Inward
                         </span>
-                        <div className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <div className="text-base font-extrabold text-slate-900 dark:text-white">
                           {rep.rawMaterialsIn} MT / Units
                         </div>
                         <span className="text-xs text-slate-500">Supplier gate receipt</span>
@@ -1627,7 +1627,7 @@ export default function InventoryDashboardPage() {
                         <span className="text-xs font-bold uppercase text-slate-400 block">
                           2. Raw Materials Used (Lines)
                         </span>
-                        <div className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                        <div className="text-base font-extrabold text-indigo-600 dark:text-indigo-400">
                           {rep.rawMaterialsUsed} MT / Units
                         </div>
                         <span className="text-xs text-slate-500">Issued to shop floor lines</span>
@@ -1637,7 +1637,7 @@ export default function InventoryDashboardPage() {
                         <span className="text-xs font-bold uppercase text-slate-400 block">
                           3. Finished Goods Outward
                         </span>
-                        <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                        <div className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
                           {rep.finishedGoodsOut} Units
                         </div>
                         <span className="text-xs text-slate-500">Cleared for customer dispatch</span>
@@ -1645,7 +1645,7 @@ export default function InventoryDashboardPage() {
                     </div>
 
                     {rep.summary && (
-                      <p className="text-sm text-slate-600 dark:text-slate-400 italic bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 italic bg-white/70 dark:bg-slate-900/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                         &quot;{rep.summary}&quot;
                       </p>
                     )}
@@ -1658,15 +1658,15 @@ export default function InventoryDashboardPage() {
 
         {/* TAB 5: INVENTORY LABOR & SALARY */}
         {activeTab === 'labor' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Users className="w-5 h-5 text-indigo-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Users className="w-4 h-4 text-indigo-600" />
                     <span>Inventory Department Labor Attendance &amp; Wage Management</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Track warehouse supervisors, forklift operators, material handlers, attendance days, overtime hours, and monthly wage disbursements.
                   </p>
                 </div>
@@ -1677,43 +1677,43 @@ export default function InventoryDashboardPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase text-slate-400 tracking-wider">
-                      <th className="py-3 px-4">Code / Worker</th>
-                      <th className="py-3 px-4">Designation</th>
-                      <th className="py-3 px-4">Shift</th>
-                      <th className="py-3 px-4">Attendance</th>
-                      <th className="py-3 px-4">Daily Wage</th>
-                      <th className="py-3 px-4">Overtime (Hrs)</th>
-                      <th className="py-3 px-4">Net Payable</th>
-                      <th className="py-3 px-4">Payment</th>
-                      <th className="py-3 px-4 text-right">Actions</th>
+                      <th className="py-2 px-3">Code / Worker</th>
+                      <th className="py-2 px-3">Designation</th>
+                      <th className="py-2 px-3">Shift</th>
+                      <th className="py-2 px-3">Attendance</th>
+                      <th className="py-2 px-3">Daily Wage</th>
+                      <th className="py-2 px-3">Overtime (Hrs)</th>
+                      <th className="py-2 px-3">Net Payable</th>
+                      <th className="py-2 px-3">Payment</th>
+                      <th className="py-2 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-base">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
                     {labor.map((lab) => (
                       <tr key={lab.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900 dark:text-white">{lab.workerName}</div>
                           <div className="text-xs text-slate-400 font-mono">{lab.laborCode}</div>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 font-medium">
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-medium">
                           {lab.designation}
                         </td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-semibold text-slate-700 dark:text-slate-300">
                           {lab.shift}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-800 dark:text-slate-200">
                           {lab.daysPresent} / {lab.totalDays} Days
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-700 dark:text-slate-300">
                           ₹{lab.dailyWage}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-purple-600 font-semibold">
+                        <td className="py-2.5 px-3 font-mono text-purple-600 font-semibold">
                           +{lab.overtimeHours} hrs
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                           ₹{lab.netPayable.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span
                             className={`px-2.5 py-1 rounded-md text-xs font-extrabold uppercase ${
                               lab.paymentStatus === 'PAID'
@@ -1726,10 +1726,10 @@ export default function InventoryDashboardPage() {
                             {lab.paymentStatus}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-2.5 px-3 text-right">
                           <button
                             onClick={() => openLaborEditModal(lab)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                            className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                           >
                             Edit Wages
                           </button>
@@ -1747,20 +1747,20 @@ export default function InventoryDashboardPage() {
       {/* MODAL 1: ASSIGN INVENTORY TASK */}
       {isTaskModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ClipboardList className="w-6 h-6 text-indigo-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <ClipboardList className="w-5 h-5 text-indigo-600" />
                 <span>Assign Inventory Protocol Task</span>
               </h3>
               <button onClick={() => setIsTaskModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateTask} className="space-y-4 text-base">
+            <form onSubmit={handleCreateTask} className="space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Task Title
                 </label>
                 <input
@@ -1769,12 +1769,12 @@ export default function InventoryDashboardPage() {
                   onChange={(e) => setTaskTitle(e.target.value)}
                   placeholder="e.g. Physical Count Verification of Cold-Rolled Coils"
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Task Description
                 </label>
                 <textarea
@@ -1782,19 +1782,19 @@ export default function InventoryDashboardPage() {
                   value={taskDesc}
                   onChange={(e) => setTaskDesc(e.target.value)}
                   placeholder="Specify location bays, safety gear, forklift requirement..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Assignee (Hierarchy)
                   </label>
                   <select
                     value={taskAssignee}
                     onChange={(e) => setTaskAssignee(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
                   >
                     <option value="usr-iasst-02">Deepak Verma (Assistant Manager - Raw Storage)</option>
                     <option value="usr-iassoc-03">Kavita Rao (Associate Manager - Finished Goods)</option>
@@ -1802,13 +1802,13 @@ export default function InventoryDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Priority
                   </label>
                   <select
                     value={taskPriority}
                     onChange={(e) => setTaskPriority(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
                   >
                     <option value="MEDIUM">Medium</option>
                     <option value="HIGH">High</option>
@@ -1819,14 +1819,14 @@ export default function InventoryDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Due Date
                 </label>
                 <input
                   type="date"
                   value={taskDueDate}
                   onChange={(e) => setTaskDueDate(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
@@ -1834,13 +1834,13 @@ export default function InventoryDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTaskModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                 >
                   Assign Task
                 </button>
@@ -1853,27 +1853,27 @@ export default function InventoryDashboardPage() {
       {/* MODAL 2: REGISTER WAREHOUSE STORAGE */}
       {isStorageModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Boxes className="w-6 h-6 text-indigo-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Boxes className="w-5 h-5 text-indigo-600" />
                 <span>Register Warehouse Storage Location</span>
               </h3>
               <button onClick={() => setIsStorageModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateStorage} className="space-y-4 text-base">
+            <form onSubmit={handleCreateStorage} className="space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Storage Classification
                   </label>
                   <select
                     value={stgType}
                     onChange={(e) => setStgType(e.target.value as any)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   >
                     <option value="RAW_MATERIAL">Raw Material Storage</option>
                     <option value="FINISHED_GOODS">Finished Goods Storage</option>
@@ -1881,7 +1881,7 @@ export default function InventoryDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Storage Location / Bay
                   </label>
                   <input
@@ -1890,14 +1890,14 @@ export default function InventoryDashboardPage() {
                     onChange={(e) => setStgLocation(e.target.value)}
                     placeholder="e.g. Bay A-14, Silo 05"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Item SKU / Code
                   </label>
                   <input
@@ -1905,12 +1905,12 @@ export default function InventoryDashboardPage() {
                     value={stgItemCode}
                     onChange={(e) => setStgItemCode(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Item Name
                   </label>
                   <input
@@ -1918,14 +1918,14 @@ export default function InventoryDashboardPage() {
                     value={stgItemName}
                     onChange={(e) => setStgItemName(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Stock Quantity
                   </label>
                   <input
@@ -1933,12 +1933,12 @@ export default function InventoryDashboardPage() {
                     value={stgQty}
                     onChange={(e) => setStgQty(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Unit
                   </label>
                   <input
@@ -1946,12 +1946,12 @@ export default function InventoryDashboardPage() {
                     value={stgUnit}
                     onChange={(e) => setStgUnit(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Unit Value (₹)
                   </label>
                   <input
@@ -1959,14 +1959,14 @@ export default function InventoryDashboardPage() {
                     value={stgUnitValue}
                     onChange={(e) => setStgUnitValue(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
+              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
                 <span>Total Calculated Valuation:</span>
-                <span className="font-mono text-base text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-sm text-emerald-600 dark:text-emerald-400">
                   ₹{((parseFloat(stgQty) || 0) * (parseFloat(stgUnitValue) || 0)).toLocaleString()}
                 </span>
               </div>
@@ -1975,13 +1975,13 @@ export default function InventoryDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsStorageModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                 >
                   Register Location
                 </button>
@@ -1994,27 +1994,27 @@ export default function InventoryDashboardPage() {
       {/* MODAL 3: PRODUCTION MATERIAL TRANSFER WITH UNIT VALUES */}
       {isTransferModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Truck className="w-6 h-6 text-indigo-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Truck className="w-5 h-5 text-indigo-600" />
                 <span>Record Production Material Transfer</span>
               </h3>
               <button onClick={() => setIsTransferModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateTransfer} className="space-y-4 text-base">
+            <form onSubmit={handleCreateTransfer} className="space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Transfer Direction
                   </label>
                   <select
                     value={trfType}
                     onChange={(e) => setTrfType(e.target.value as any)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   >
                     <option value="ISSUE_TO_PRODUCTION">Issue to Line (Raw Material)</option>
                     <option value="RECEIPT_FROM_PRODUCTION">Receipt from Line (Finished Good)</option>
@@ -2022,7 +2022,7 @@ export default function InventoryDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Production Line / Station
                   </label>
                   <input
@@ -2030,14 +2030,14 @@ export default function InventoryDashboardPage() {
                     value={trfLine}
                     onChange={(e) => setTrfLine(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Item Code / SKU
                   </label>
                   <input
@@ -2045,12 +2045,12 @@ export default function InventoryDashboardPage() {
                     value={trfItemCode}
                     onChange={(e) => setTrfItemCode(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Item Name
                   </label>
                   <input
@@ -2058,14 +2058,14 @@ export default function InventoryDashboardPage() {
                     value={trfItemName}
                     onChange={(e) => setTrfItemName(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Transfer Qty
                   </label>
                   <input
@@ -2073,12 +2073,12 @@ export default function InventoryDashboardPage() {
                     value={trfQty}
                     onChange={(e) => setTrfQty(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Unit
                   </label>
                   <input
@@ -2086,12 +2086,12 @@ export default function InventoryDashboardPage() {
                     value={trfUnit}
                     onChange={(e) => setTrfUnit(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Unit Value (₹)
                   </label>
                   <input
@@ -2099,40 +2099,40 @@ export default function InventoryDashboardPage() {
                     value={trfUnitValue}
                     onChange={(e) => setTrfUnitValue(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Batch Number
                   </label>
                   <input
                     type="text"
                     value={trfBatch}
                     onChange={(e) => setTrfBatch(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Transfer Handler
                   </label>
                   <input
                     type="text"
                     value={trfHandler}
                     onChange={(e) => setTrfHandler(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-medium"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-medium"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
+              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
                 <span>Total Financial Valuation:</span>
-                <span className="font-mono text-base text-indigo-600 dark:text-indigo-400 font-extrabold">
+                <span className="font-mono text-sm text-indigo-600 dark:text-indigo-400 font-extrabold">
                   ₹{((parseFloat(trfQty) || 0) * (parseFloat(trfUnitValue) || 0)).toLocaleString()}
                 </span>
               </div>
@@ -2141,13 +2141,13 @@ export default function InventoryDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTransferModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                 >
                   Commit Transfer Log
                 </button>
@@ -2160,26 +2160,26 @@ export default function InventoryDashboardPage() {
       {/* MODAL 4: INVENTORY REPORT */}
       {isReportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Package className="w-6 h-6 text-indigo-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Package className="w-5 h-5 text-indigo-600" />
                 <span>Generate Inventory Operations Report</span>
               </h3>
               <button onClick={() => setIsReportModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateReport} className="space-y-4 text-base">
+            <form onSubmit={handleCreateReport} className="space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Reconciliation Period
                 </label>
                 <select
                   value={repPeriod}
                   onChange={(e) => setRepPeriod(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                 >
                   <option value="DAILY">Daily Reconciliation</option>
                   <option value="SHIFT_MORNING">Morning Shift</option>
@@ -2226,14 +2226,14 @@ export default function InventoryDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Summary / Warehouse Observations
                 </label>
                 <textarea
                   rows={2}
                   value={repSummary}
                   onChange={(e) => setRepSummary(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                 />
               </div>
 
@@ -2241,13 +2241,13 @@ export default function InventoryDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsReportModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                 >
                   Save Inventory Report
                 </button>
@@ -2260,24 +2260,24 @@ export default function InventoryDashboardPage() {
       {/* MODAL 5: EDIT INVENTORY LABOR */}
       {isLaborModalOpen && selectedLabor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Users className="w-6 h-6 text-indigo-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Users className="w-5 h-5 text-indigo-600" />
                   <span>Edit Labor: {selectedLabor.workerName}</span>
                 </h3>
-                <p className="text-sm text-slate-500">{selectedLabor.laborCode} &bull; {selectedLabor.designation}</p>
+                <p className="text-xs text-slate-500">{selectedLabor.laborCode} &bull; {selectedLabor.designation}</p>
               </div>
               <button onClick={() => setIsLaborModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleUpdateLabor} className="space-y-4 text-base">
+            <form onSubmit={handleUpdateLabor} className="space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Days Present (out of 26)
                   </label>
                   <input
@@ -2285,12 +2285,12 @@ export default function InventoryDashboardPage() {
                     value={laborDaysPresent}
                     onChange={(e) => setLaborDaysPresent(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Overtime Hours
                   </label>
                   <input
@@ -2298,14 +2298,14 @@ export default function InventoryDashboardPage() {
                     value={laborOvertime}
                     onChange={(e) => setLaborOvertime(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold text-purple-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold text-purple-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Daily Wage Rate (₹)
                   </label>
                   <input
@@ -2313,18 +2313,18 @@ export default function InventoryDashboardPage() {
                     value={laborDailyWage}
                     onChange={(e) => setLaborDailyWage(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Payment Status
                   </label>
                   <select
                     value={laborPayStatus}
                     onChange={(e) => setLaborPayStatus(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
                   >
                     <option value="PAID">PAID</option>
                     <option value="PROCESSED">PROCESSED</option>
@@ -2335,33 +2335,33 @@ export default function InventoryDashboardPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Allowances (₹)
                   </label>
                   <input
                     type="number"
                     value={laborAllowances}
                     onChange={(e) => setLaborAllowances(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Deductions (₹)
                   </label>
                   <input
                     type="number"
                     value={laborDeductions}
                     onChange={(e) => setLaborDeductions(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-rose-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-rose-600"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
+              <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-950 dark:text-indigo-200 flex justify-between">
                 <span>Calculated Net Payout:</span>
-                <span className="font-mono text-base text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-sm text-emerald-600 dark:text-emerald-400">
                   ₹{(
                     (parseInt(laborDaysPresent) || 0) * (parseFloat(laborDailyWage) || 0) +
                     (parseFloat(laborOvertime) || 0) * selectedLabor.overtimeRate +
@@ -2375,13 +2375,13 @@ export default function InventoryDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsLaborModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                 >
                   Save Changes
                 </button>

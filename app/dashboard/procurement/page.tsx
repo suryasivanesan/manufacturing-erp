@@ -836,30 +836,30 @@ export default function ProcurementPage() {
     <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-lg bg-emerald-600 text-white font-medium text-base animate-bounce">
-          <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+        <div className="fixed top-5 right-5 z-50 flex items-center gap-3 px-3.5 py-2 rounded-xl shadow-lg bg-emerald-600 text-white font-medium text-sm animate-bounce">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-semibold text-base whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-semibold text-sm whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Dashboard</span>
             </Link>
             <div className="h-6 w-px bg-slate-300 dark:bg-slate-700 hidden sm:block" />
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500 text-white shadow-md shrink-0">
-                <ShoppingCart className="w-6 h-6" />
+              <div className="p-2 rounded-xl bg-amber-500 text-white shadow-md shrink-0">
+                <ShoppingCart className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-extrabold text-xl tracking-tight whitespace-nowrap">Procurement Department</span>
+                <span className="font-extrabold text-base tracking-tight whitespace-nowrap">Procurement Department</span>
                 <span className="block text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
                   Sourcing, PO Flow, Logistics, Buffer Stock &amp; Scrap
                 </span>
@@ -867,10 +867,10 @@ export default function ProcurementPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/dashboard/inventory"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 text-base font-bold shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 text-sm font-bold shadow-sm whitespace-nowrap shrink-0"
             >
               <Warehouse className="w-4 h-4 text-indigo-600 shrink-0" />
               <span>Inventory Sync</span>
@@ -883,7 +883,7 @@ export default function ProcurementPage() {
                 className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
-                {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
               </button>
             )}
           </div>
@@ -891,12 +891,12 @@ export default function ProcurementPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Company Isolation Badge */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Company-Scoped Procurement Portal
               </span>
@@ -905,26 +905,26 @@ export default function ProcurementPage() {
                 Zero Cross-Tenant Data Leakage
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
               Manufacturing Sourcing &amp; Supply Chain Operations
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
               6 Core Pillars: Strategic Sourcing &amp; ARC, BOM-Linked PO Flow, Weighbridge Logistics &amp; QC Gate, Buffer Stock &amp; JIT, 3-Way Match &amp; Debit Notes, and Scrap Yard Disposal.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div className="p-3 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
-              <Building2 className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+              <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <div className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <span>{companyName}</span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-semibold">
                   Procurement Authorized
                 </span>
               </div>
-              <div className="text-sm text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
+              <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
                 <span className="font-medium text-slate-800 dark:text-slate-200">{tenantSubCategory}</span>
                 <span>&bull;</span>
                 <span>Company ID Isolated</span>
@@ -934,11 +934,11 @@ export default function ProcurementPage() {
         </div>
 
         {/* Operational Navigation Tabs */}
-        <div className="flex items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setProcTab('sourcing')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'sourcing'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -950,7 +950,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('rate_requests')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'rate_requests'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -967,7 +967,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('purchase_orders')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'purchase_orders'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -979,7 +979,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('inward')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'inward'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -991,7 +991,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('buffer_stock')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'buffer_stock'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1003,7 +1003,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('reconciliation')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'reconciliation'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1015,7 +1015,7 @@ export default function ProcurementPage() {
           <button
             type="button"
             onClick={() => setProcTab('scrap')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               procTab === 'scrap'
                 ? 'bg-amber-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1030,38 +1030,38 @@ export default function ProcurementPage() {
         {/* TAB 1: STRATEGIC SOURCING & ARC */}
         {/* ================================================================= */}
         {procTab === 'sourcing' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Active RFQs</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <FileText className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Active RFQs</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <FileText className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{sourcingList.length}</div>
-                <div className="text-sm text-slate-500 mt-1">Sourcing competitions in flight</div>
+                <div className="text-2xl font-extrabold mt-3">{sourcingList.length}</div>
+                <div className="text-xs text-slate-500 mt-1">Sourcing competitions in flight</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Finalized ARCs</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <Award className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Finalized ARCs</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <Award className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{kpis.activeArcAgreements}</div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">Annual Rate Contracts Active</div>
+                <div className="text-2xl font-extrabold mt-3">{kpis.activeArcAgreements}</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">Annual Rate Contracts Active</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Avg Audit Score</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <ShieldCheck className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Avg Audit Score</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <ShieldCheck className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {sourcingList.filter((s) => s.vendorAuditScore != null).length > 0
                     ? `${(
                         sourcingList.reduce((sum, s) => sum + (s.vendorAuditScore || 0), 0) /
@@ -1069,91 +1069,91 @@ export default function ProcurementPage() {
                       ).toFixed(1)}%`
                     : '0.0%'}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Vendor technical audit rating</div>
+                <div className="text-xs text-slate-500 mt-1">Vendor technical audit rating</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">L1 Savings Realized</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <TrendingUp className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">L1 Savings Realized</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {sourcingList.length > 0 ? '0.0%' : '0.0%'}
                 </div>
-                <div className="text-sm text-amber-600 font-semibold mt-1">Below target budget rate</div>
+                <div className="text-xs text-amber-600 font-semibold mt-1">Below target budget rate</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search RFQ number, title, or vendor..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewSourcingModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Publish New RFQ</span>
               </button>
             </div>
 
             {/* Sourcing Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">RFQ Code</th>
-                      <th className="px-5 py-3.5">Title &amp; Material Specs</th>
-                      <th className="px-5 py-3.5">Target Qty</th>
-                      <th className="px-5 py-3.5">Invited / Audit</th>
-                      <th className="px-5 py-3.5">L1 / Approved Rate</th>
-                      <th className="px-5 py-3.5">Contract Status</th>
-                      <th className="px-5 py-3.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2">RFQ Code</th>
+                      <th className="px-3.5 py-2">Title &amp; Material Specs</th>
+                      <th className="px-3.5 py-2">Target Qty</th>
+                      <th className="px-3.5 py-2">Invited / Audit</th>
+                      <th className="px-3.5 py-2">L1 / Approved Rate</th>
+                      <th className="px-3.5 py-2">Contract Status</th>
+                      <th className="px-3.5 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {sourcingList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No active RFQs or rate contracts found. Click &quot;Publish New RFQ&quot; to begin.
                         </td>
                       </tr>
                     ) : sourcingList.map((s) => (
                       <tr key={s.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">
                           {s.rfqNumber}
                           {s.arcContractCode && (
                             <span className="block text-xs font-semibold text-emerald-600">{s.arcContractCode}</span>
                           )}
                         </td>
-                        <td className="px-5 py-4 max-w-xs">
+                        <td className="px-3.5 py-2.5 max-w-xs">
                           <div className="font-bold text-slate-900 dark:text-slate-100">{s.title}</div>
                           <div className="text-xs text-slate-500 truncate mt-0.5">{s.materialDescription}</div>
                           <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
                             {s.category}
                           </span>
                         </td>
-                        <td className="px-5 py-4 font-semibold">
+                        <td className="px-3.5 py-2.5 font-semibold">
                           {s.targetQuantity.toLocaleString()} {s.unit}
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-medium text-sm">{s.invitedVendorsCount} Vendors Quoted</div>
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-medium text-xs">{s.invitedVendorsCount} Vendors Quoted</div>
                           <div className="text-xs text-slate-500 font-semibold">Audit Score: {s.vendorAuditScore}%</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {s.approvedRate ? (
                             <div>
                               <span className="font-extrabold text-emerald-600">₹{s.approvedRate.toLocaleString()}</span>
@@ -1164,12 +1164,12 @@ export default function ProcurementPage() {
                               L1: ₹{s.lowestQuotedRate.toLocaleString()}
                             </span>
                           ) : (
-                            <span className="text-sm text-slate-400">Quotes Pending</span>
+                            <span className="text-xs text-slate-400">Quotes Pending</span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               s.status === 'ARC_FINALIZED'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : s.status === 'COMPARATIVE_EVALUATION'
@@ -1181,7 +1181,7 @@ export default function ProcurementPage() {
                             {s.status.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {s.status !== 'ARC_FINALIZED' ? (
                             <button
                               type="button"
@@ -1207,52 +1207,52 @@ export default function ProcurementPage() {
         {/* TAB 2: RAW MATERIAL RATES & REQUESTS                              */}
         {/* ================================================================= */}
         {procTab === 'rate_requests' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Tracked Materials</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <Package className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Tracked Materials</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <Package className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{rawMaterialsList.length}</div>
-                <div className="text-sm text-slate-500 mt-1">Catalog items monitored</div>
+                <div className="text-2xl font-extrabold mt-3">{rawMaterialsList.length}</div>
+                <div className="text-xs text-slate-500 mt-1">Catalog items monitored</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Pending Approvals</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <Clock className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Pending Approvals</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <Clock className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3 text-amber-600">{pendingRateRequestsCount}</div>
-                <div className="text-sm text-amber-600/80 font-medium mt-1">Awaiting Super Admin decision</div>
+                <div className="text-2xl font-extrabold mt-3 text-amber-600">{pendingRateRequestsCount}</div>
+                <div className="text-xs text-amber-600/80 font-medium mt-1">Awaiting Super Admin decision</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Approved Revisions</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <CheckCircle2 className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Approved Revisions</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3 text-emerald-600">
+                <div className="text-2xl font-extrabold mt-3 text-emerald-600">
                   {rateRequestsList.filter((r) => r.status === 'APPROVED').length}
                 </div>
-                <div className="text-sm text-emerald-600/80 font-medium mt-1">Auto-recalculated product costs</div>
+                <div className="text-xs text-emerald-600/80 font-medium mt-1">Auto-recalculated product costs</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Workflow Policy</span>
-                  <div className="p-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600">
-                    <ShieldCheck className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Workflow Policy</span>
+                  <div className="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600">
+                    <ShieldCheck className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-sm font-extrabold mt-3 text-indigo-700 dark:text-indigo-300">
+                <div className="text-xs font-extrabold mt-3 text-indigo-700 dark:text-indigo-300">
                   Dual-Control Locked
                 </div>
                 <div className="text-xs text-slate-500 mt-1">Rate changes require Super Admin sign-off</div>
@@ -1260,18 +1260,18 @@ export default function ProcurementPage() {
             </div>
 
             {/* Workflow Notice Banner */}
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-sm">
-              <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-amber-600" />
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
               <div>
                 <span className="font-bold">Strict Cost-Governance Rule:</span> Procurement proposals do not directly modify inventory rates. When you submit a rate request, a real-time notification is routed to the Super Admin. Upon Super Admin approval, the raw material rate is updated and all linked product Bill-of-Materials (BOM) cost prices automatically recalculate.
               </div>
             </div>
 
             {/* SECTION A: RAW MATERIALS CATALOG & RATE ACTIONS */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-              <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-extrabold">Active Raw Materials Catalog</h3>
+                  <h3 className="text-sm font-extrabold">Active Raw Materials Catalog</h3>
                   <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                     Select any raw material to submit an updated procurement quote or market rate change request.
                   </p>
@@ -1279,7 +1279,7 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenRateRequestModal()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all whitespace-nowrap self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all whitespace-nowrap self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Request Rate Change</span>
@@ -1287,22 +1287,22 @@ export default function ProcurementPage() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">Code / SKU</th>
-                      <th className="px-5 py-3.5">Material Name</th>
-                      <th className="px-5 py-3.5">Category</th>
-                      <th className="px-5 py-3.5 text-right">Current Stock</th>
-                      <th className="px-5 py-3.5 text-right">Active Approved Rate</th>
-                      <th className="px-5 py-3.5 text-center">Pending Request</th>
-                      <th className="px-5 py-3.5 text-right">Action</th>
+                      <th className="px-3.5 py-2">Code / SKU</th>
+                      <th className="px-3.5 py-2">Material Name</th>
+                      <th className="px-3.5 py-2">Category</th>
+                      <th className="px-3.5 py-2 text-right">Current Stock</th>
+                      <th className="px-3.5 py-2 text-right">Active Approved Rate</th>
+                      <th className="px-3.5 py-2 text-center">Pending Request</th>
+                      <th className="px-3.5 py-2 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {rawMaterialsList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500">
                           No raw materials found for this facility. Add raw materials via Super Admin or Inventory.
                         </td>
                       </tr>
@@ -1315,27 +1315,27 @@ export default function ProcurementPage() {
 
                         return (
                           <tr key={rm.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="px-5 py-4 font-mono font-bold text-xs text-amber-700 dark:text-amber-400">
+                            <td className="px-3.5 py-2.5 font-mono font-bold text-xs text-amber-700 dark:text-amber-400">
                               {rm.materialCode}
                             </td>
-                            <td className="px-5 py-4 font-bold text-slate-900 dark:text-slate-100">
+                            <td className="px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100">
                               {rm.name}
                             </td>
-                            <td className="px-5 py-4">
+                            <td className="px-3.5 py-2.5">
                               <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                 {rm.category}
                               </span>
                             </td>
-                            <td className="px-5 py-4 text-right font-mono text-slate-700 dark:text-slate-300">
+                            <td className="px-3.5 py-2.5 text-right font-mono text-slate-700 dark:text-slate-300">
                               {rm.currentStock?.toLocaleString() || 0} {rm.unit}
                             </td>
-                            <td className="px-5 py-4 text-right">
-                              <span className="font-mono font-black text-slate-900 dark:text-white text-base">
+                            <td className="px-3.5 py-2.5 text-right">
+                              <span className="font-mono font-black text-slate-900 dark:text-white text-sm">
                                 ₹{Number(activeRate).toFixed(2)}
                               </span>
                               <span className="text-xs text-slate-400 ml-1">/ {rm.unit}</span>
                             </td>
-                            <td className="px-5 py-4 text-center">
+                            <td className="px-3.5 py-2.5 text-center">
                               {pendingReq ? (
                                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                                   <Clock className="w-3 h-3" />
@@ -1345,7 +1345,7 @@ export default function ProcurementPage() {
                                 <span className="text-xs text-slate-400 font-medium">None</span>
                               )}
                             </td>
-                            <td className="px-5 py-4 text-right">
+                            <td className="px-3.5 py-2.5 text-right">
                               <button
                                 type="button"
                                 onClick={() => handleOpenRateRequestModal(rm)}
@@ -1364,31 +1364,31 @@ export default function ProcurementPage() {
             </div>
 
             {/* SECTION B: RATE REQUESTS AUDIT & STATUS TABLE */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-              <div className="p-5 border-b border-slate-200 dark:border-slate-800">
-                <h3 className="text-lg font-extrabold">Rate Change Request History &amp; Decisions</h3>
+            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 className="text-sm font-extrabold">Rate Change Request History &amp; Decisions</h3>
                 <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                   Complete audit log of rate revision proposals, Super Admin approvals, and rejections.
                 </p>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">Material</th>
-                      <th className="px-5 py-3.5 text-right">Current Rate</th>
-                      <th className="px-5 py-3.5 text-right">Proposed Rate</th>
-                      <th className="px-5 py-3.5 text-right">Variance</th>
-                      <th className="px-5 py-3.5">Procurement Reason</th>
-                      <th className="px-5 py-3.5">Submission Date</th>
-                      <th className="px-5 py-3.5 text-center">Status</th>
+                      <th className="px-3.5 py-2">Material</th>
+                      <th className="px-3.5 py-2 text-right">Current Rate</th>
+                      <th className="px-3.5 py-2 text-right">Proposed Rate</th>
+                      <th className="px-3.5 py-2 text-right">Variance</th>
+                      <th className="px-3.5 py-2">Procurement Reason</th>
+                      <th className="px-3.5 py-2">Submission Date</th>
+                      <th className="px-3.5 py-2 text-center">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {rateRequestsList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500">
                           No rate change requests recorded yet. Click "Request Rate Change" to submit one.
                         </td>
                       </tr>
@@ -1402,7 +1402,7 @@ export default function ProcurementPage() {
 
                         return (
                           <tr key={req.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="px-5 py-4">
+                            <td className="px-3.5 py-2.5">
                               <div className="font-bold text-slate-900 dark:text-white">
                                 {req.rawMaterial?.name || 'Raw Material'}
                               </div>
@@ -1410,13 +1410,13 @@ export default function ProcurementPage() {
                                 {req.rawMaterial?.materialCode || req.rawMaterialId}
                               </div>
                             </td>
-                            <td className="px-5 py-4 text-right font-mono text-slate-600 dark:text-slate-400">
+                            <td className="px-3.5 py-2.5 text-right font-mono text-slate-600 dark:text-slate-400">
                               ₹{cur.toFixed(2)}
                             </td>
-                            <td className="px-5 py-4 text-right font-mono font-bold text-slate-900 dark:text-slate-100">
+                            <td className="px-3.5 py-2.5 text-right font-mono font-bold text-slate-900 dark:text-slate-100">
                               ₹{prop.toFixed(2)}
                             </td>
-                            <td className="px-5 py-4 text-right font-mono">
+                            <td className="px-3.5 py-2.5 text-right font-mono">
                               <span
                                 className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-xs font-bold ${
                                   diff === 0
@@ -1431,7 +1431,7 @@ export default function ProcurementPage() {
                                 {pct.toFixed(1)}%)
                               </span>
                             </td>
-                            <td className="px-5 py-4 text-slate-700 dark:text-slate-300 max-w-xs">
+                            <td className="px-3.5 py-2.5 text-slate-700 dark:text-slate-300 max-w-xs">
                               <p className="line-clamp-2 text-xs">{req.reason || 'Procurement market update'}</p>
                               {req.rejectionReason && (
                                 <p className="text-xs text-red-600 font-semibold mt-1">
@@ -1439,24 +1439,24 @@ export default function ProcurementPage() {
                                 </p>
                               )}
                             </td>
-                            <td className="px-5 py-4 text-xs text-slate-500 whitespace-nowrap">
+                            <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">
                               {new Date(req.createdAt).toLocaleDateString()}
                             </td>
-                            <td className="px-5 py-4 text-center">
+                            <td className="px-3.5 py-2.5 text-center">
                               {req.status === 'PENDING' && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
                                   <Clock className="w-3.5 h-3.5" />
                                   Pending Approval
                                 </span>
                               )}
                               {req.status === 'APPROVED' && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                                   <CheckCircle2 className="w-3.5 h-3.5" />
                                   Approved &amp; Recalculated
                                 </span>
                               )}
                               {req.status === 'REJECTED' && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800">
                                   <XCircle className="w-3.5 h-3.5" />
                                   Rejected
                                 </span>
@@ -1477,131 +1477,131 @@ export default function ProcurementPage() {
         {/* TAB 3: PR TO PO PROCESSING */}
         {/* ================================================================= */}
         {procTab === 'purchase_orders' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Active POs</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <ShoppingCart className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Active POs</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <ShoppingCart className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{kpis.activePOsCount}</div>
-                <div className="text-sm text-slate-500 mt-1">Pending dispatch or fulfillment</div>
+                <div className="text-2xl font-extrabold mt-3">{kpis.activePOsCount}</div>
+                <div className="text-xs text-slate-500 mt-1">Pending dispatch or fulfillment</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Total Spend</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <DollarSign className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Total Spend</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <DollarSign className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">₹{(kpis.totalProcurementSpend / 100000).toFixed(2)}L</div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">Procurement purchase order commitment</div>
+                <div className="text-2xl font-extrabold mt-3">₹{(kpis.totalProcurementSpend / 100000).toFixed(2)}L</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">Procurement purchase order commitment</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">In Transit</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <Truck className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">In Transit</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <Truck className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {poList.filter((p) => p.dispatchStatus === 'DISPATCHED_IN_TRANSIT').length}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Consignments on freight route</div>
+                <div className="text-xs text-slate-500 mt-1">Consignments on freight route</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Fulfilled Orders</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <CheckCircle2 className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Fulfilled Orders</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {poList.filter((p) => p.dispatchStatus === 'FULFILLED').length}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Received &amp; quality accepted</div>
+                <div className="text-xs text-slate-500 mt-1">Received &amp; quality accepted</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search PO number, PR requisition, or vendor..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewPoModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Generate Purchase Order</span>
               </button>
             </div>
 
             {/* PO Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">PO Number</th>
-                      <th className="px-5 py-3.5">PR / BOM Ref</th>
-                      <th className="px-5 py-3.5">Vendor &amp; Category</th>
-                      <th className="px-5 py-3.5">Total Amount</th>
-                      <th className="px-5 py-3.5">Expected Date</th>
-                      <th className="px-5 py-3.5">Dispatch Status</th>
-                      <th className="px-5 py-3.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2">PO Number</th>
+                      <th className="px-3.5 py-2">PR / BOM Ref</th>
+                      <th className="px-3.5 py-2">Vendor &amp; Category</th>
+                      <th className="px-3.5 py-2">Total Amount</th>
+                      <th className="px-3.5 py-2">Expected Date</th>
+                      <th className="px-3.5 py-2">Dispatch Status</th>
+                      <th className="px-3.5 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {poList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No purchase orders generated yet. Click &quot;Generate Purchase Order&quot; to issue a PO.
                         </td>
                       </tr>
                     ) : poList.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">
                           {p.poNumber}
                           <span className="block text-xs font-semibold text-slate-400">{p.createdAt}</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span className="font-semibold text-slate-800 dark:text-slate-200">{p.prNumber}</span>
                           {p.bomReference && (
                             <span className="block text-xs text-indigo-600 font-bold">{p.bomReference}</span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-slate-100">{p.vendorName}</div>
                           <span className="inline-block mt-0.5 text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
                             {p.materialCategory}
                           </span>
                         </td>
-                        <td className="px-5 py-4 font-extrabold text-slate-900 dark:text-slate-100">
+                        <td className="px-3.5 py-2.5 font-extrabold text-slate-900 dark:text-slate-100">
                           ₹{p.totalAmount.toLocaleString()}
                           <span className="block text-xs font-semibold text-slate-400">{p.paymentTerms}</span>
                         </td>
-                        <td className="px-5 py-4 font-medium text-sm">
+                        <td className="px-3.5 py-2.5 font-medium text-xs">
                           {p.expectedDeliveryDate}
                           <span className="block text-xs text-slate-500">{p.deliveryTerms?.replace(/_/g, ' ')}</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               p.dispatchStatus === 'FULFILLED'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : p.dispatchStatus === 'DISPATCHED_IN_TRANSIT'
@@ -1613,7 +1613,7 @@ export default function ProcurementPage() {
                             {p.dispatchStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <button
                               type="button"
@@ -1627,7 +1627,7 @@ export default function ProcurementPage() {
                               <button
                                 type="button"
                                 onClick={() => handleUpdatePoDispatch(p.id)}
-                                className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
+                                className="px-2.5 py-0.5.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
                               >
                                 {p.dispatchStatus === 'ISSUED_TO_VENDOR' ? 'Mark Dispatched' : 'Mark Fulfilled'}
                               </button>
@@ -1647,126 +1647,126 @@ export default function ProcurementPage() {
         {/* TAB 3: MATERIAL INWARD LOGISTICS & WEIGHBRIDGE */}
         {/* ================================================================= */}
         {procTab === 'inward' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Gate Inward Log</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <Truck className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Gate Inward Log</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <Truck className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{inwardList.length}</div>
-                <div className="text-sm text-slate-500 mt-1">Vehicles checked at gate</div>
+                <div className="text-2xl font-extrabold mt-3">{inwardList.length}</div>
+                <div className="text-xs text-slate-500 mt-1">Vehicles checked at gate</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Total Net Tonnage</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <Scale className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Total Net Tonnage</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <Scale className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {(inwardList.reduce((sum, i) => sum + i.weighbridgeNetKg, 0) / 1000).toFixed(1)} MT
                 </div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">Certified weighbridge net mass</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">Certified weighbridge net mass</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Pending QC Inspection</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <Clock className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Pending QC Inspection</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <Clock className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{kpis.pendingQcClearanceCount}</div>
-                <div className="text-sm text-amber-600 font-semibold mt-1">Awaiting chemical/metrology clearance</div>
+                <div className="text-2xl font-extrabold mt-3">{kpis.pendingQcClearanceCount}</div>
+                <div className="text-xs text-amber-600 font-semibold mt-1">Awaiting chemical/metrology clearance</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">GRNs Issued</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <FileCheck2 className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">GRNs Issued</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <FileCheck2 className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {inwardList.filter((i) => i.status === 'GRN_GENERATED').length}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Stock credited to warehouse bays</div>
+                <div className="text-xs text-slate-500 mt-1">Stock credited to warehouse bays</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search vehicle number, inward log, or PO..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewInwardModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Log Gate Inward &amp; Weighbridge</span>
               </button>
             </div>
 
             {/* Inward Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">Tracking &amp; Gate Code</th>
-                      <th className="px-5 py-3.5">PO &amp; Vendor</th>
-                      <th className="px-5 py-3.5">Vehicle &amp; Transporter</th>
-                      <th className="px-5 py-3.5">Weighbridge Gross/Tare/Net</th>
-                      <th className="px-5 py-3.5">QC Clearance Status</th>
-                      <th className="px-5 py-3.5">Bay &amp; GRN Number</th>
-                      <th className="px-5 py-3.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2">Tracking &amp; Gate Code</th>
+                      <th className="px-3.5 py-2">PO &amp; Vendor</th>
+                      <th className="px-3.5 py-2">Vehicle &amp; Transporter</th>
+                      <th className="px-3.5 py-2">Weighbridge Gross/Tare/Net</th>
+                      <th className="px-3.5 py-2">QC Clearance Status</th>
+                      <th className="px-3.5 py-2">Bay &amp; GRN Number</th>
+                      <th className="px-3.5 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {inwardList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No material inward records logged yet. Click &quot;Log Gate Inward &amp; Weighbridge&quot; to record inward shipments.
                         </td>
                       </tr>
                     ) : inwardList.map((i) => (
                       <tr key={i.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">
                           {i.inwardTrackingNumber}
                           <span className="block text-xs font-semibold text-slate-500">{i.gateEntryCode}</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span className="font-bold text-slate-900 dark:text-slate-100">{i.poNumber}</span>
                           <span className="block text-xs text-slate-500 truncate max-w-xs">{i.vendorName}</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-800 dark:text-slate-200">{i.vehicleNumber}</div>
                           <div className="text-xs text-slate-500">{i.transporterName}</div>
                           <div className="text-xs font-mono text-slate-400">{i.eWayBillNumber}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-extrabold text-emerald-600">Net: {i.weighbridgeNetKg.toLocaleString()} kg</div>
                           <div className="text-xs text-slate-400">
                             G: {i.weighbridgeGrossKg.toLocaleString()} | T: {i.weighbridgeTareKg.toLocaleString()}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               i.qcInspectionStatus === 'QC_PASSED'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
@@ -1779,15 +1779,15 @@ export default function ProcurementPage() {
                             <span className="block text-xs text-slate-400 mt-0.5">{i.qcTestReportNumber}</span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-semibold text-sm">{i.warehouseLocationBay}</div>
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-semibold text-xs">{i.warehouseLocationBay}</div>
                           {i.grnNumber ? (
                             <span className="text-xs font-bold text-emerald-600">{i.grnNumber}</span>
                           ) : (
                             <span className="text-xs text-slate-400">Pending GRN</span>
                           )}
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {i.qcInspectionStatus !== 'QC_PASSED' ? (
                             <button
                               type="button"
@@ -1813,137 +1813,137 @@ export default function ProcurementPage() {
         {/* TAB 4: BUFFER STOCK & JIT PLANNING */}
         {/* ================================================================= */}
         {procTab === 'buffer_stock' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Buffer Health Ratio</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <Warehouse className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Buffer Health Ratio</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <Warehouse className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{kpis.bufferStockHealthPct}%</div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">SKUs at healthy inventory levels</div>
+                <div className="text-2xl font-extrabold mt-3">{kpis.bufferStockHealthPct}%</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">SKUs at healthy inventory levels</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Reorder Triggers</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <AlertTriangle className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Reorder Triggers</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <AlertTriangle className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {bufferList.filter((b) => b.stockStatus === 'NEAR_REORDER' || b.stockStatus === 'CRITICAL_BUFFER').length}
                 </div>
-                <div className="text-sm text-amber-600 font-semibold mt-1">Items at or below reorder threshold</div>
+                <div className="text-xs text-amber-600 font-semibold mt-1">Items at or below reorder threshold</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">JIT Delivery Cadence</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <Clock className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">JIT Delivery Cadence</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <Clock className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {bufferList.filter((b) => b.jitScheduleActive).length} SKUs
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Synchronized with vendor lead time</div>
+                <div className="text-xs text-slate-500 mt-1">Synchronized with vendor lead time</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Avg Lead Time</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <TrendingUp className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Avg Lead Time</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {bufferList.length > 0
                     ? `${(bufferList.reduce((sum, b) => sum + b.leadTimeDays, 0) / bufferList.length).toFixed(1)} Days`
                     : '0.0 Days'}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Supplier dispatch-to-dock cycle</div>
+                <div className="text-xs text-slate-500 mt-1">Supplier dispatch-to-dock cycle</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search item code, description, or vendor..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewBufferModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Configure Buffer Policy</span>
               </button>
             </div>
 
             {/* Buffer Stock Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">SKU Code</th>
-                      <th className="px-5 py-3.5">Item Name &amp; Category</th>
-                      <th className="px-5 py-3.5">Current Stock Level</th>
-                      <th className="px-5 py-3.5">Min / Reorder / Max</th>
-                      <th className="px-5 py-3.5">Lead Time &amp; JIT</th>
-                      <th className="px-5 py-3.5">Status</th>
-                      <th className="px-5 py-3.5 text-right">Stock Actions</th>
+                      <th className="px-3.5 py-2">SKU Code</th>
+                      <th className="px-3.5 py-2">Item Name &amp; Category</th>
+                      <th className="px-3.5 py-2">Current Stock Level</th>
+                      <th className="px-3.5 py-2">Min / Reorder / Max</th>
+                      <th className="px-3.5 py-2">Lead Time &amp; JIT</th>
+                      <th className="px-3.5 py-2">Status</th>
+                      <th className="px-3.5 py-2 text-right">Stock Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {bufferList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No buffer stock rules configured. Click &quot;Configure Buffer Policy&quot; to set safety stock thresholds.
                         </td>
                       </tr>
                     ) : bufferList.map((b) => (
                       <tr key={b.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">{b.itemCode}</td>
-                        <td className="px-5 py-4 max-w-xs">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">{b.itemCode}</td>
+                        <td className="px-3.5 py-2.5 max-w-xs">
                           <div className="font-bold text-slate-900 dark:text-slate-100">{b.itemName}</div>
                           <span className="inline-block mt-0.5 text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
                             {b.category}
                           </span>
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-extrabold text-lg text-slate-900 dark:text-slate-100">
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-extrabold text-sm text-slate-900 dark:text-slate-100">
                             {b.currentStock} {b.unit}
                           </div>
                           <div className="text-xs text-slate-500">Avg Daily: {b.averageDailyConsumption} {b.unit}/day</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                             Min: <span className="font-bold text-rose-600">{b.minimumBufferStock}</span> | Reorder:{' '}
                             <span className="font-bold text-amber-600">{b.reorderPoint}</span> | Max:{' '}
                             <span className="font-bold text-slate-800 dark:text-slate-200">{b.maximumCapacityStock}</span>
                           </div>
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-bold text-sm">{b.leadTimeDays} Days Lead Time</div>
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-bold text-xs">{b.leadTimeDays} Days Lead Time</div>
                           <div className="text-xs text-emerald-600 font-semibold">
                             {b.jitScheduleActive ? `JIT: ${b.jitDeliveryCadence}` : 'Batch Order'}
                           </div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               b.stockStatus === 'HEALTHY'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : b.stockStatus === 'NEAR_REORDER'
@@ -1955,7 +1955,7 @@ export default function ProcurementPage() {
                             {b.stockStatus.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               type="button"
@@ -1988,27 +1988,27 @@ export default function ProcurementPage() {
         {/* TAB 5: 3-WAY MATCH & DEBIT NOTES */}
         {/* ================================================================= */}
         {procTab === 'reconciliation' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">On-Time Delivery</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <TrendingUp className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">On-Time Delivery</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">{kpis.avgOtdRate}%</div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">Vendor punctuality compliance</div>
+                <div className="text-2xl font-extrabold mt-3">{kpis.avgOtdRate}%</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">Vendor punctuality compliance</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">3-Way Match Rate</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <CheckCircle2 className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">3-Way Match Rate</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {reconciliationList.length > 0
                     ? `${Math.round(
                         (reconciliationList.filter((r) => r.threeWayMatchStatus === 'MATCHED').length /
@@ -2017,93 +2017,93 @@ export default function ProcurementPage() {
                       )}%`
                     : '0%'}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">PO, GRN &amp; Invoice alignment</div>
+                <div className="text-xs text-slate-500 mt-1">PO, GRN &amp; Invoice alignment</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Active Debit Notes</span>
-                  <div className="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600">
-                    <AlertTriangle className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Active Debit Notes</span>
+                  <div className="p-2 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600">
+                    <AlertTriangle className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {reconciliationList.filter((r) => r.debitNoteIssued).length}
                 </div>
-                <div className="text-sm text-rose-600 font-semibold mt-1">Discrepancy claims lodged</div>
+                <div className="text-xs text-rose-600 font-semibold mt-1">Discrepancy claims lodged</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Settled Payments</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <CreditCard className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Settled Payments</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <CreditCard className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {reconciliationList.filter((r) => r.paymentSettlementStatus === 'SETTLED').length}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Disbursed via bank transfer</div>
+                <div className="text-xs text-slate-500 mt-1">Disbursed via bank transfer</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search reconciliation, vendor, or invoice number..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewReconciliationModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Perform 3-Way Match</span>
               </button>
             </div>
 
             {/* Reconciliation Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">Reconciliation ID</th>
-                      <th className="px-5 py-3.5">Vendor &amp; Invoice No</th>
-                      <th className="px-5 py-3.5">PO &amp; GRN Link</th>
-                      <th className="px-5 py-3.5">PO vs Inv Amount</th>
-                      <th className="px-5 py-3.5">3-Way Match</th>
-                      <th className="px-5 py-3.5">Debit Note &amp; Settlement</th>
-                      <th className="px-5 py-3.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2">Reconciliation ID</th>
+                      <th className="px-3.5 py-2">Vendor &amp; Invoice No</th>
+                      <th className="px-3.5 py-2">PO &amp; GRN Link</th>
+                      <th className="px-3.5 py-2">PO vs Inv Amount</th>
+                      <th className="px-3.5 py-2">3-Way Match</th>
+                      <th className="px-3.5 py-2">Debit Note &amp; Settlement</th>
+                      <th className="px-3.5 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {reconciliationList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No vendor reconciliations recorded yet. Click &quot;Perform 3-Way Match&quot; to reconcile invoices against PO and GRN.
                         </td>
                       </tr>
                     ) : reconciliationList.map((r) => (
                       <tr key={r.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">{r.reconciliationNumber}</td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">{r.reconciliationNumber}</td>
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-slate-100">{r.vendorName}</div>
                           <div className="text-xs text-slate-500 font-mono">Inv: {r.invoiceNumber}</div>
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="font-semibold text-sm">{r.poNumber}</div>
+                        <td className="px-3.5 py-2.5">
+                          <div className="font-semibold text-xs">{r.poNumber}</div>
                           <div className="text-xs text-indigo-600 font-bold">{r.grnNumber}</div>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <div className="font-bold text-slate-900 dark:text-slate-100">
                             Inv: ₹{r.invoiceAmount.toLocaleString()}
                           </div>
@@ -2114,9 +2114,9 @@ export default function ProcurementPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               r.threeWayMatchStatus === 'MATCHED'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
@@ -2127,7 +2127,7 @@ export default function ProcurementPage() {
                           </span>
                           <span className="block text-xs text-slate-400 mt-0.5">OTD: {r.onTimeDeliveryScorePct}%</span>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {r.debitNoteIssued ? (
                             <div>
                               <span className="text-xs font-bold text-rose-600 block">
@@ -2142,7 +2142,7 @@ export default function ProcurementPage() {
                             {r.paymentSettlementStatus}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {r.paymentSettlementStatus !== 'SETTLED' ? (
                             <button
                               type="button"
@@ -2168,53 +2168,53 @@ export default function ProcurementPage() {
         {/* TAB 6: SCRAP DISPOSAL MANAGEMENT */}
         {/* ================================================================= */}
         {procTab === 'scrap' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Scrap Revenue</span>
-                  <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
-                    <DollarSign className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Scrap Revenue</span>
+                  <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600">
+                    <DollarSign className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">₹{(kpis.totalScrapRevenue / 100000).toFixed(2)}L</div>
-                <div className="text-sm text-emerald-600 font-semibold mt-1">Waste-to-revenue credited to ERP ledger</div>
+                <div className="text-2xl font-extrabold mt-3">₹{(kpis.totalScrapRevenue / 100000).toFixed(2)}L</div>
+                <div className="text-xs text-emerald-600 font-semibold mt-1">Waste-to-revenue credited to ERP ledger</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Total Scrap Weight</span>
-                  <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
-                    <Scale className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Total Scrap Weight</span>
+                  <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600">
+                    <Scale className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {(scrapList.reduce((sum, s) => sum + s.accumulatedWeightKg, 0) / 1000).toFixed(1)} MT
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Accumulated yard inventory</div>
+                <div className="text-xs text-slate-500 mt-1">Accumulated yard inventory</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Active Tenders</span>
-                  <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                    <FileText className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Active Tenders</span>
+                  <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600">
+                    <FileText className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {scrapList.filter((s) => s.status === 'TENDER_PUBLISHED').length}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Open for recycler bidding</div>
+                <div className="text-xs text-slate-500 mt-1">Open for recycler bidding</div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-bold text-slate-600 dark:text-slate-400">Avg Metal Realization</span>
-                  <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
-                    <Flame className="w-5 h-5" />
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-400">Avg Metal Realization</span>
+                  <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600">
+                    <Flame className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-3xl font-extrabold mt-3">
+                <div className="text-2xl font-extrabold mt-3">
                   {scrapList.filter((s) => s.winningBidRatePerKg != null).length > 0
                     ? `₹${(
                         scrapList.reduce((sum, s) => sum + (s.winningBidRatePerKg || 0), 0) /
@@ -2222,78 +2222,78 @@ export default function ProcurementPage() {
                       ).toFixed(1)} / kg`
                     : '₹0.0 / kg'}
                 </div>
-                <div className="text-sm text-slate-500 mt-1">Steel turning borings average rate</div>
+                <div className="text-xs text-slate-500 mt-1">Steel turning borings average rate</div>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search scrap lot, category, or winning buyer..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:ring-2 focus:ring-amber-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsNewScrapModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition-all"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Create Scrap Disposal Lot</span>
               </button>
             </div>
 
             {/* Scrap Data Table */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-base">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-sm font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
-                      <th className="px-5 py-3.5">Lot &amp; Tender Code</th>
-                      <th className="px-5 py-3.5">Category &amp; Yard Bay</th>
-                      <th className="px-5 py-3.5">Accumulated Weight</th>
-                      <th className="px-5 py-3.5">Reserve Rate</th>
-                      <th className="px-5 py-3.5">Winning Bid &amp; Revenue</th>
-                      <th className="px-5 py-3.5">Status &amp; Gate Pass</th>
-                      <th className="px-5 py-3.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2">Lot &amp; Tender Code</th>
+                      <th className="px-3.5 py-2">Category &amp; Yard Bay</th>
+                      <th className="px-3.5 py-2">Accumulated Weight</th>
+                      <th className="px-3.5 py-2">Reserve Rate</th>
+                      <th className="px-3.5 py-2">Winning Bid &amp; Revenue</th>
+                      <th className="px-3.5 py-2">Status &amp; Gate Pass</th>
+                      <th className="px-3.5 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {scrapList.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                        <td colSpan={7} className="px-5 py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                           No scrap disposal lots registered yet. Click &quot;Create Scrap Disposal Lot&quot; to publish scrap tenders.
                         </td>
                       </tr>
                     ) : scrapList.map((s) => (
                       <tr key={s.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-4 font-bold text-amber-600">
+                        <td className="px-3.5 py-2.5 font-bold text-amber-600">
                           {s.disposalLotNumber}
                           <span className="block text-xs font-semibold text-slate-500">{s.tenderCode}</span>
                         </td>
-                        <td className="px-5 py-4 max-w-xs">
+                        <td className="px-3.5 py-2.5 max-w-xs">
                           <div className="font-bold text-slate-900 dark:text-slate-100">{s.scrapYardLocation}</div>
                           <div className="text-xs text-slate-500 truncate">{s.materialDescription}</div>
                           <span className="inline-block mt-0.5 text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
                             {s.scrapCategory.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-5 py-4 font-extrabold text-slate-900 dark:text-slate-100">
+                        <td className="px-3.5 py-2.5 font-extrabold text-slate-900 dark:text-slate-100">
                           {s.accumulatedWeightKg.toLocaleString()} kg
                         </td>
-                        <td className="px-5 py-4 font-medium text-sm">
+                        <td className="px-3.5 py-2.5 font-medium text-xs">
                           Min: ₹{s.minimumReserveRatePerKg} / kg
                           {s.tenderClosingDate && (
                             <span className="block text-xs text-slate-500">Closes: {s.tenderClosingDate}</span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           {s.totalRevenueRealized ? (
                             <div>
                               <span className="font-extrabold text-emerald-600">
@@ -2307,9 +2307,9 @@ export default function ProcurementPage() {
                             <span className="text-xs text-slate-400">Awaiting Tender Bids</span>
                           )}
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-3.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               s.status === 'SOLD_DISPATCHED'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                 : 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
@@ -2324,7 +2324,7 @@ export default function ProcurementPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-3.5 py-2.5 text-right">
                           {s.status !== 'SOLD_DISPATCHED' ? (
                             <button
                               type="button"
@@ -2352,24 +2352,24 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewSourcingModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Broadcast New Sourcing RFQ</h3>
+                <FileText className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Broadcast New Sourcing RFQ</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewSourcingModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddSourcing} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddSourcing} className="mt-5 space-y-4 text-sm">
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   RFQ Requirement Title *
                 </label>
                 <input
@@ -2377,16 +2377,16 @@ export default function ProcurementPage() {
                   name="title"
                   required
                   placeholder="e.g. Annual Rate Contract for Alloy Steel Billets"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Category *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Category *</label>
                   <select
                     name="category"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   >
                     <option value="RAW_MATERIALS">Raw Materials</option>
                     <option value="SPARE_PARTS">Spare Parts &amp; Tooling</option>
@@ -2395,14 +2395,14 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Target Qty &amp; Unit *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Target Qty &amp; Unit *</label>
                   <div className="flex gap-2">
                     <input
                       type="number"
                       name="targetQuantity"
                       required
                       defaultValue={100}
-                      className="w-2/3 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                      className="w-2/3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                     />
                     <input
                       type="text"
@@ -2416,7 +2416,7 @@ export default function ProcurementPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Technical Material Specifications *
                 </label>
                 <textarea
@@ -2424,31 +2424,31 @@ export default function ProcurementPage() {
                   required
                   rows={2}
                   placeholder="Chemical composition, tensile strength, standard tolerances (IS / ISO / ASTM)..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Invited Vendors Count
                   </label>
                   <input
                     type="number"
                     name="invitedVendorsCount"
                     defaultValue={4}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Target Budget Rate (₹)
                   </label>
                   <input
                     type="number"
                     name="lowestQuotedRate"
                     placeholder="e.g. 54000"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
@@ -2457,13 +2457,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewSourcingModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Publish RFQ to Suppliers
                 </button>
@@ -2478,25 +2478,25 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewPoModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <ShoppingCart className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Generate Official Purchase Order</h3>
+                <ShoppingCart className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Generate Official Purchase Order</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewPoModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddPo} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddPo} className="mt-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     PR Requisition Number *
                   </label>
                   <input
@@ -2504,24 +2504,24 @@ export default function ProcurementPage() {
                     name="prNumber"
                     required
                     defaultValue={`PR-REQ-${Math.floor(100 + Math.random() * 900)}`}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     BOM Engineering Reference
                   </label>
                   <input
                     type="text"
                     name="bomReference"
                     placeholder="BOM-FORG-SHAFT-V1"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Vendor Name &amp; Contact *
                 </label>
                 <input
@@ -2529,26 +2529,26 @@ export default function ProcurementPage() {
                   name="vendorName"
                   required
                   placeholder="e.g. Tata Steel Industrial Billet Division"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Item Name *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Item Name *</label>
                   <input
                     type="text"
                     name="itemName"
                     required
                     placeholder="Grade EN8 Billets 100x100mm"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Category *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Category *</label>
                   <select
                     name="materialCategory"
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                   >
                     <option value="RAW_MATERIALS">Raw Materials</option>
                     <option value="SPARE_PARTS">Spare Parts</option>
@@ -2559,30 +2559,30 @@ export default function ProcurementPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Quantity *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Quantity *</label>
                   <input
                     type="number"
                     name="quantity"
                     required
                     defaultValue={100}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Unit Rate (₹) *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Unit Rate (₹) *</label>
                   <input
                     type="number"
                     name="unitRate"
                     required
                     defaultValue={54000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Payment Terms</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Payment Terms</label>
                   <select
                     name="paymentTerms"
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                   >
                     <option value="NET_30">NET 30</option>
                     <option value="NET_45">NET 45</option>
@@ -2593,7 +2593,7 @@ export default function ProcurementPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Expected Delivery Date *
                 </label>
                 <input
@@ -2601,7 +2601,7 @@ export default function ProcurementPage() {
                   name="expectedDeliveryDate"
                   required
                   defaultValue="2026-11-30"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
               </div>
 
@@ -2609,13 +2609,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewPoModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Sign &amp; Dispatch PO
                 </button>
@@ -2630,25 +2630,25 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewInwardModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <Truck className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Log Gate Entry &amp; Weighbridge</h3>
+                <Truck className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Log Gate Entry &amp; Weighbridge</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewInwardModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddInward} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddInward} className="mt-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Associated PO Number *
                   </label>
                   <input
@@ -2656,11 +2656,11 @@ export default function ProcurementPage() {
                     name="poNumber"
                     required
                     defaultValue="PO-2026-089"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Challan / Invoice Number *
                   </label>
                   <input
@@ -2668,14 +2668,14 @@ export default function ProcurementPage() {
                     name="challanInvoiceNumber"
                     required
                     placeholder="INV-TAT-2026-8812"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Vehicle Number *
                   </label>
                   <input
@@ -2683,11 +2683,11 @@ export default function ProcurementPage() {
                     name="vehicleNumber"
                     required
                     placeholder="MH-12-RN-9921"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Transporter Fleet *
                   </label>
                   <input
@@ -2695,14 +2695,14 @@ export default function ProcurementPage() {
                     name="transporterName"
                     required
                     placeholder="VRL Logistics Heavy Freight"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Weighbridge Gross (Kg) *
                   </label>
                   <input
@@ -2710,11 +2710,11 @@ export default function ProcurementPage() {
                     name="grossWeight"
                     required
                     defaultValue={42000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Weighbridge Tare (Kg) *
                   </label>
                   <input
@@ -2722,13 +2722,13 @@ export default function ProcurementPage() {
                     name="tareWeight"
                     required
                     defaultValue={14000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Destination Warehouse Bay *
                 </label>
                 <input
@@ -2736,7 +2736,7 @@ export default function ProcurementPage() {
                   name="warehouseLocationBay"
                   required
                   defaultValue="BAY-RM-STEEL-01"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
               </div>
 
@@ -2744,13 +2744,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewInwardModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Register Inward Tonnage
                 </button>
@@ -2765,48 +2765,48 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewBufferModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <Warehouse className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Configure Inventory Buffer Policy</h3>
+                <Warehouse className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Configure Inventory Buffer Policy</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewBufferModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddBuffer} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddBuffer} className="mt-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Item Code *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Item Code *</label>
                   <input
                     type="text"
                     name="itemCode"
                     required
                     placeholder="RM-STL-BIL-02"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Item Name *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Item Name *</label>
                   <input
                     type="text"
                     name="itemName"
                     required
                     placeholder="High Tensile Steel Bar 40mm"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Current Stock *
                   </label>
                   <input
@@ -2814,11 +2814,11 @@ export default function ProcurementPage() {
                     name="currentStock"
                     required
                     defaultValue={100}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Min Buffer Stock *
                   </label>
                   <input
@@ -2826,11 +2826,11 @@ export default function ProcurementPage() {
                     name="minStock"
                     required
                     defaultValue={40}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Reorder Point *
                   </label>
                   <input
@@ -2838,14 +2838,14 @@ export default function ProcurementPage() {
                     name="reorderPoint"
                     required
                     defaultValue={70}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Vendor Lead Time (Days) *
                   </label>
                   <input
@@ -2853,16 +2853,16 @@ export default function ProcurementPage() {
                     name="leadTimeDays"
                     required
                     defaultValue={5}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     JIT Delivery Cadence
                   </label>
                   <select
                     name="jitCadence"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   >
                     <option value="BI_WEEKLY">Bi-Weekly</option>
                     <option value="WEEKLY">Weekly</option>
@@ -2876,13 +2876,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewBufferModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Save Buffer Parameters
                 </button>
@@ -2897,69 +2897,69 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewReconciliationModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <Scale className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Perform 3-Way Match &amp; Debit Note Check</h3>
+                <Scale className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Perform 3-Way Match &amp; Debit Note Check</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewReconciliationModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddReconciliation} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddReconciliation} className="mt-5 space-y-4 text-sm">
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Vendor Name *</label>
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Vendor Name *</label>
                 <input
                   type="text"
                   name="vendorName"
                   required
                   placeholder="Tata Steel Industrial Billet Division"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">PO Number *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">PO Number *</label>
                   <input
                     type="text"
                     name="poNumber"
                     required
                     defaultValue="PO-2026-089"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">GRN Number *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">GRN Number *</label>
                   <input
                     type="text"
                     name="grnNumber"
                     required
                     defaultValue="GRN-2026-11-042"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">Invoice No *</label>
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">Invoice No *</label>
                   <input
                     type="text"
                     name="invoiceNumber"
                     required
                     placeholder="INV-9921"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     PO Value (₹) *
                   </label>
                   <input
@@ -2967,11 +2967,11 @@ export default function ProcurementPage() {
                     name="poAmount"
                     required
                     defaultValue={542000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Invoice Value (₹) *
                   </label>
                   <input
@@ -2979,14 +2979,14 @@ export default function ProcurementPage() {
                     name="invoiceAmount"
                     required
                     defaultValue={542000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     On-Time Delivery Score (%)
                   </label>
                   <input
@@ -2994,11 +2994,11 @@ export default function ProcurementPage() {
                     name="otdScore"
                     defaultValue={98.5}
                     step="0.1"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Quality Rejection Rate (%)
                   </label>
                   <input
@@ -3006,7 +3006,7 @@ export default function ProcurementPage() {
                     name="rejectionRate"
                     defaultValue={0.0}
                     step="0.1"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
@@ -3015,13 +3015,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewReconciliationModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Execute 3-Way Match
                 </button>
@@ -3036,29 +3036,29 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewScrapModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <Flame className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Register Scrap Yard Disposal Lot</h3>
+                <Flame className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Register Scrap Yard Disposal Lot</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewScrapModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddScrap} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleAddScrap} className="mt-5 space-y-4 text-sm">
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Scrap Category *
                 </label>
                 <select
                   name="scrapCategory"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                 >
                   <option value="FERROUS_TURNINGS_BORINGS">Ferrous Turnings &amp; Borings</option>
                   <option value="HEAVY_MELTING_SCRAP">Heavy Melting Scrap (HMS 1 &amp; 2)</option>
@@ -3069,7 +3069,7 @@ export default function ProcurementPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Material Description *
                 </label>
                 <textarea
@@ -3077,13 +3077,13 @@ export default function ProcurementPage() {
                   required
                   rows={2}
                   placeholder="CNC dry lathe chips, clean turning bundles, non-contaminated..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Yard Bay Location *
                   </label>
                   <input
@@ -3091,11 +3091,11 @@ export default function ProcurementPage() {
                     name="scrapYardLocation"
                     required
                     defaultValue="YARD-BAY-EAST-02"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Accumulated Weight (Kg) *
                   </label>
                   <input
@@ -3103,14 +3103,14 @@ export default function ProcurementPage() {
                     name="accumulatedWeightKg"
                     required
                     defaultValue={12000}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Reserve Rate Per Kg (₹) *
                   </label>
                   <input
@@ -3119,11 +3119,11 @@ export default function ProcurementPage() {
                     required
                     defaultValue={35.0}
                     step="0.5"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                     Tender Closing Date *
                   </label>
                   <input
@@ -3131,7 +3131,7 @@ export default function ProcurementPage() {
                     name="closingDate"
                     required
                     defaultValue="2026-12-05"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   />
                 </div>
               </div>
@@ -3140,13 +3140,13 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewScrapModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                 >
                   Publish Scrap Auction Tender
                 </button>
@@ -3161,24 +3161,24 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {isNewRateRequestModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-lg rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <TrendingUp className="w-6 h-6 text-amber-600" />
-                <h3 className="text-xl font-extrabold">Propose Raw Material Rate Change</h3>
+                <TrendingUp className="w-5 h-5 text-amber-600" />
+                <h3 className="text-base font-extrabold">Propose Raw Material Rate Change</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewRateRequestModal(false)}
                 className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmitRateRequest} className="mt-5 space-y-4 text-base">
+            <form onSubmit={handleSubmitRateRequest} className="mt-5 space-y-4 text-sm">
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Select Raw Material *
                 </label>
                 <select
@@ -3191,7 +3191,7 @@ export default function ProcurementPage() {
                     }
                   }}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold"
                 >
                   <option value="" disabled>-- Select a Raw Material --</option>
                   {rawMaterialsList.map((m) => (
@@ -3203,17 +3203,17 @@ export default function ProcurementPage() {
               </div>
 
               {selectedMaterialForRequest && (
-                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div className="p-2.5.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                   <div>
                     <div className="text-xs text-slate-500 font-semibold uppercase">Active Approved Rate</div>
-                    <div className="text-lg font-black font-mono text-slate-900 dark:text-white">
+                    <div className="text-sm font-black font-mono text-slate-900 dark:text-white">
                       ₹{Number(selectedMaterialForRequest.rate ?? selectedMaterialForRequest.unitPrice ?? 0).toFixed(2)}
                       <span className="text-xs font-normal text-slate-400 ml-1">/ {selectedMaterialForRequest.unit}</span>
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="text-xs text-slate-500 font-semibold uppercase">Category / Stock</div>
-                    <div className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                    <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       {selectedMaterialForRequest.category} ({selectedMaterialForRequest.currentStock} {selectedMaterialForRequest.unit})
                     </div>
                   </div>
@@ -3221,7 +3221,7 @@ export default function ProcurementPage() {
               )}
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Proposed New Rate (₹ per unit) *
                 </label>
                 <input
@@ -3231,7 +3231,7 @@ export default function ProcurementPage() {
                   value={proposedRateInput}
                   onChange={(e) => setProposedRateInput(e.target.value)}
                   placeholder="e.g. 52000.00"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono font-bold text-lg"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono font-bold text-sm"
                 />
                 {selectedMaterialForRequest && proposedRateInput && !isNaN(parseFloat(proposedRateInput)) && (
                   <div className="mt-1.5 text-xs flex items-center gap-2">
@@ -3257,7 +3257,7 @@ export default function ProcurementPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-xs text-slate-700 dark:text-slate-300 mb-1">
                   Procurement Justification / Market Fluctuation Reason *
                 </label>
                 <textarea
@@ -3266,11 +3266,11 @@ export default function ProcurementPage() {
                   value={reasonInput}
                   onChange={(e) => setReasonInput(e.target.value)}
                   placeholder="Detail vendor quotation revision, commodity index movement, supply chain constraints, or renegotiated contract terms..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                 />
               </div>
 
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-300 flex items-start gap-2">
+              <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-300 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   Notice: Submitting will notify Super Admin. The active rate and BOM cost prices will update ONLY once approved by Super Admin.
@@ -3281,14 +3281,14 @@ export default function ProcurementPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewRateRequestModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
+                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmittingRateReq}
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white font-bold inline-flex items-center gap-2"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white font-bold inline-flex items-center gap-2"
                 >
                   {isSubmittingRateReq && <RefreshCw className="w-4 h-4 animate-spin" />}
                   <span>Submit Rate Request</span>
@@ -3304,17 +3304,17 @@ export default function ProcurementPage() {
       {/* ========================================================================= */}
       {selectedPoForPrint && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-          <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 shadow-2xl max-h-[90vh] overflow-y-auto print:m-0 print:p-0 print:border-none print:shadow-none">
+          <div className="w-full max-w-3xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl max-h-[90vh] overflow-y-auto print:m-0 print:p-0 print:border-none print:shadow-none">
             <div className="flex items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800 print:hidden">
               <div className="flex items-center gap-2 text-amber-600 font-bold">
-                <Printer className="w-5 h-5" />
+                <Printer className="w-4 h-4" />
                 <span>Official Purchase Order &amp; Vendor Contract Pass</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print Document</span>
@@ -3324,45 +3324,45 @@ export default function ProcurementPage() {
                   onClick={() => setSelectedPoForPrint(null)}
                   className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
             {/* Printable Document Body */}
-            <div className="mt-6 space-y-6 text-slate-900 dark:text-slate-100">
+            <div className="mt-6 space-y-4 text-slate-900 dark:text-slate-100">
               {/* Header */}
               <div className="flex justify-between items-start border-b-2 border-amber-600 pb-4">
                 <div>
-                  <h2 className="text-2xl font-black tracking-tight">{companyName}</h2>
-                  <p className="text-sm text-slate-500 font-medium">
+                  <h2 className="text-lg font-black tracking-tight">{companyName}</h2>
+                  <p className="text-xs text-slate-500 font-medium">
                     Plant Operations &bull; {tenantSubCategory} &bull; Multi-Tenant Isolated
                   </p>
                   <p className="text-xs font-mono text-slate-400">Tenant CID: {selectedPoForPrint.companyId}</p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Purchase Order</span>
-                  <div className="text-2xl font-extrabold font-mono">{selectedPoForPrint.poNumber}</div>
+                  <div className="text-lg font-extrabold font-mono">{selectedPoForPrint.poNumber}</div>
                   <div className="text-xs text-slate-500">Date: {selectedPoForPrint.createdAt}</div>
                 </div>
               </div>
 
               {/* Order Meta */}
-              <div className="grid grid-cols-2 gap-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <div>
                   <span className="text-xs font-bold uppercase text-slate-500 tracking-wider">Vendor Details</span>
-                  <div className="font-bold text-lg text-slate-900 dark:text-slate-100 mt-0.5">
+                  <div className="font-bold text-sm text-slate-900 dark:text-slate-100 mt-0.5">
                     {selectedPoForPrint.vendorName}
                   </div>
-                  <div className="text-sm text-slate-600 dark:text-slate-400">{selectedPoForPrint.vendorEmail}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400">{selectedPoForPrint.vendorEmail}</div>
                   <div className="text-xs text-slate-500 mt-1">Delivery: {selectedPoForPrint.deliveryTerms}</div>
                 </div>
                 <div className="text-right">
                   <span className="text-xs font-bold uppercase text-slate-500 tracking-wider">Order Parameters</span>
-                  <div className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
                     PR: {selectedPoForPrint.prNumber}
                   </div>
-                  <div className="text-sm text-indigo-600 font-bold">BOM: {selectedPoForPrint.bomReference || 'Standard'}</div>
+                  <div className="text-xs text-indigo-600 font-bold">BOM: {selectedPoForPrint.bomReference || 'Standard'}</div>
                   <div className="text-xs text-slate-500 mt-1">Payment: {selectedPoForPrint.paymentTerms}</div>
                   <div className="text-xs text-slate-500">Expected: {selectedPoForPrint.expectedDeliveryDate}</div>
                 </div>
@@ -3370,19 +3370,19 @@ export default function ProcurementPage() {
 
               {/* Item Details */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <table className="w-full text-left text-sm">
+                <table className="w-full text-left text-xs">
                   <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
                     <tr>
-                      <th className="px-4 py-2.5">Category</th>
-                      <th className="px-4 py-2.5">Item Specifications &amp; JSON Details</th>
-                      <th className="px-4 py-2.5 text-right">Order Amount ({selectedPoForPrint.currency})</th>
+                      <th className="px-3 py-2">Category</th>
+                      <th className="px-3 py-2">Item Specifications &amp; JSON Details</th>
+                      <th className="px-3 py-2 text-right">Order Amount ({selectedPoForPrint.currency})</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td className="px-4 py-3 font-semibold">{selectedPoForPrint.materialCategory}</td>
                       <td className="px-4 py-3 font-mono text-xs">{selectedPoForPrint.itemDetailsJson}</td>
-                      <td className="px-4 py-3 text-right font-black text-base text-amber-600">
+                      <td className="px-4 py-3 text-right font-black text-sm text-amber-600">
                         ₹{selectedPoForPrint.totalAmount.toLocaleString()}
                       </td>
                     </tr>
@@ -3391,19 +3391,19 @@ export default function ProcurementPage() {
               </div>
 
               {/* Signatures */}
-              <div className="pt-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-8 text-center">
+              <div className="pt-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-5 text-center">
                 <div>
                   <div className="h-14 border-b border-dashed border-slate-400 flex items-end justify-center pb-2 text-xs text-slate-400">
                     [Digitally Signed via ERP Auth]
                   </div>
-                  <div className="font-bold text-sm mt-2">Authorized Signatory</div>
+                  <div className="font-bold text-xs mt-2">Authorized Signatory</div>
                   <div className="text-xs text-slate-500">Procurement Manager</div>
                 </div>
                 <div>
                   <div className="h-14 border-b border-dashed border-slate-400 flex items-end justify-center pb-2 text-xs text-slate-400">
                     [Vendor Acceptance Stamp]
                   </div>
-                  <div className="font-bold text-sm mt-2">{selectedPoForPrint.vendorName}</div>
+                  <div className="font-bold text-xs mt-2">{selectedPoForPrint.vendorName}</div>
                   <div className="text-xs text-slate-500">Authorized Supplier Representative</div>
                 </div>
               </div>

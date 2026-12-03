@@ -765,37 +765,37 @@ export default function QualityDashboardPage() {
     <div className={`flex-1 flex flex-col min-w-0 ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'}`}>
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Link
               href="/dashboard"
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 text-base font-semibold whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 text-sm font-semibold whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Dashboard</span>
             </Link>
             <div className="hidden sm:block h-8 w-px bg-slate-200 dark:bg-slate-800" />
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20 shrink-0">
-                <ShieldCheck className="w-7 h-7" />
+              <div className="w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20 shrink-0">
+                <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+                  <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                     Quality Assurance &amp; Control Department
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800 whitespace-nowrap shrink-0">
                     QA / QC CORE
                   </span>
                 </div>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Hierarchical Delegation &bull; Dual Inspections &bull; Shift Reports &bull; Labor &amp; Wages
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Hierarchical Role Switcher Indicator */}
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
               <button
@@ -833,63 +833,63 @@ export default function QualityDashboardPage() {
             {/* Date-Time Stamped Excel Export Button */}
             <button
               onClick={handleExportQualityExcel}
-              className="px-4 py-2.5 rounded-xl text-base font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-3 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
               title="Download Excel spreadsheet with precise date-time stamps"
             >
-              <Download className="w-5 h-5 shrink-0" />
+              <Download className="w-4 h-4 shrink-0" />
               <span>Export Audit (.xlsx)</span>
             </button>
 
             {/* Quick Cross-Department Navigation */}
             <Link
               href="/dashboard/inventory"
-              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 transition-all whitespace-nowrap shrink-0"
+              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 transition-all whitespace-nowrap shrink-0"
               title="Navigate to Inventory Department"
             >
-              <Package className="w-5 h-5 shrink-0" />
+              <Package className="w-4 h-4 shrink-0" />
               <span>Inventory</span>
             </Link>
 
             <Link
               href="/dashboard/finance"
-              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 transition-all whitespace-nowrap shrink-0"
+              className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 transition-all whitespace-nowrap shrink-0"
               title="Navigate to Finance Department"
             >
-              <Landmark className="w-5 h-5 shrink-0" />
+              <Landmark className="w-4 h-4 shrink-0" />
               <span>Finance</span>
             </Link>
 
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap shrink-0"
               title="Toggle Theme"
             >
-              {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Department Structure Banner */}
-        <div className="rounded-2xl p-5 bg-gradient-to-r from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/40 dark:via-sky-950/30 dark:to-blue-950/20 border-2 border-cyan-200 dark:border-cyan-900/60 shadow-sm flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-cyan-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
-            <Award className="w-6 h-6" />
+        <div className="rounded-xl p-4 bg-gradient-to-r from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/40 dark:via-sky-950/30 dark:to-blue-950/20 border-2 border-cyan-200 dark:border-cyan-900/60 shadow-sm flex items-start gap-4">
+          <div className="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+            <Award className="w-5 h-5" />
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between gap-4 flex-wrap">
-              <h3 className="text-lg font-bold text-cyan-950 dark:text-cyan-200 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-cyan-950 dark:text-cyan-200 flex items-center gap-2">
                 <span>Department Hierarchy: Quality Governance</span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-200 dark:bg-cyan-800 text-cyan-900 dark:text-cyan-100 font-extrabold uppercase">
                   Active Mode: {activeQualityRole}
                 </span>
               </h3>
-              <span className="text-sm font-semibold text-cyan-800 dark:text-cyan-300">
+              <span className="text-xs font-semibold text-cyan-800 dark:text-cyan-300">
                 Main Manager: <strong>{currentUser?.firstName ? `${currentUser.firstName} ${currentUser.lastName || ''}`.trim() : 'Lead Quality Manager'}</strong> &bull; Assistant: <strong>Priya Nair</strong> &bull; Associate: <strong>Anand Patel</strong>
               </span>
             </div>
-            <p className="mt-1.5 text-base text-cyan-900/90 dark:text-cyan-300/90 leading-relaxed font-medium">
+            <p className="mt-1.5 text-sm text-cyan-900/90 dark:text-cyan-300/90 leading-relaxed font-medium">
               The Main Quality Manager assigns critical verification protocols down to the Assistant and Associate Managers.
               Raw materials and finished products are independently audited with multi-parameter data logs, operations reports, and departmental labor attendance.
             </p>
@@ -898,102 +898,102 @@ export default function QualityDashboardPage() {
 
         {/* Feedback Messages */}
         {feedbackSuccess && (
-          <div className="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 flex items-center justify-between text-base font-semibold animate-fadeIn">
+          <div className="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 flex items-center justify-between text-sm font-semibold animate-fadeIn">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-emerald-500 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
               <span>{feedbackSuccess}</span>
             </div>
             <button onClick={() => setFeedbackSuccess(null)} className="p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900 rounded-lg">
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {feedbackError && (
-          <div className="rounded-xl p-4 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-center justify-between text-base font-semibold animate-fadeIn">
+          <div className="rounded-xl p-4 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-center justify-between text-sm font-semibold animate-fadeIn">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="w-6 h-6 text-rose-500 flex-shrink-0" />
+              <AlertTriangle className="w-5 h-5 text-rose-500 flex-shrink-0" />
               <span>{feedbackError}</span>
             </div>
             <button onClick={() => setFeedbackError(null)} className="p-1 hover:bg-rose-100 dark:hover:bg-rose-900 rounded-lg">
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Top KPI Metrics Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 First-Pass Yield
               </span>
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+              <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
                 {stats.passRate}%
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Across RM &amp; Finished Goods</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Dual Checks Completed
               </span>
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                 {stats.totalChecks} Lots
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Raw Materials &amp; Finished Products</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Pending Manager Tasks
               </span>
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
-                <Clock className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
+                <Clock className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+              <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">
                 {stats.pendingTasksCount}
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Delegated to Assistant / Associate</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Quality Labor On-Shift
               </span>
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center">
-                <Users className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center">
+                <Users className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                 {stats.activeLaborCount} Inspectors
               </span>
-              <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Attendance &amp; wage register active</span>
               </div>
             </div>
@@ -1001,78 +1001,78 @@ export default function QualityDashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('tasks')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'tasks'
                 ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <ClipboardList className="w-5 h-5 shrink-0" />
+            <ClipboardList className="w-4 h-4 shrink-0" />
             <span>Task Management &amp; Delegation</span>
           </button>
 
           <button
             onClick={() => setActiveTab('inspections')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'inspections'
                 ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <ShieldCheck className="w-5 h-5 shrink-0" />
+            <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>Dual Quality Inspections (RM &amp; FP)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('reports')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'reports'
                 ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Activity className="w-5 h-5 shrink-0" />
+            <Activity className="w-4 h-4 shrink-0" />
             <span>Operations Reports (In/Used/Out/Rework)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('labor')}
-            className={`px-5 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
               activeTab === 'labor'
                 ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Users className="w-5 h-5 shrink-0" />
+            <Users className="w-4 h-4 shrink-0" />
             <span>Department Labor &amp; Wages</span>
           </button>
         </div>
 
         {/* TAB 1: TASK MANAGEMENT & HIERARCHY */}
         {activeTab === 'tasks' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <ClipboardList className="w-5 h-5 text-cyan-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <ClipboardList className="w-4 h-4 text-cyan-600" />
                     <span>Main Manager Task Delegation &amp; Tracking</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Main Quality Manager assigns targeted QA protocols to Assistant (Priya Nair) and Associate (Anand Patel) Managers.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     {['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'].map((st) => (
                       <button
                         key={st}
                         onClick={() => setTaskStatusFilter(st)}
-                        className={`px-3 py-1.5 rounded-lg transition-all ${
+                        className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                           taskStatusFilter === st
                             ? 'bg-cyan-600 text-white shadow-sm font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1085,20 +1085,20 @@ export default function QualityDashboardPage() {
 
                   <button
                     onClick={() => setIsTaskModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl font-bold text-base bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl font-bold text-sm bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4" />
                     <span>Assign New Task</span>
                   </button>
                 </div>
               </div>
 
               {/* Task Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {filteredTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 hover:border-cyan-400/60 dark:hover:border-cyan-500/40 transition-all shadow-sm"
+                    className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 hover:border-cyan-400/60 dark:hover:border-cyan-500/40 transition-all shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -1118,17 +1118,17 @@ export default function QualityDashboardPage() {
                     </div>
 
                     <div>
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
                         {t.title}
                       </h4>
                       {t.description && (
-                        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 font-medium line-clamp-2">
+                        <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium line-clamp-2">
                           {t.description}
                         </p>
                       )}
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
                       <div className="flex justify-between">
                         <span className="text-slate-400">Assigned To:</span>
                         <strong className="text-slate-800 dark:text-slate-200">{t.assigneeName}</strong>
@@ -1188,25 +1188,25 @@ export default function QualityDashboardPage() {
 
         {/* TAB 2: DUAL QUALITY INSPECTIONS (RAW MATERIALS & FINISHED PRODUCTS) */}
         {activeTab === 'inspections' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-cyan-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-cyan-600" />
                     <span>Dual Quality Check Logs (Raw Materials &amp; Finished Goods)</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Capture laboratory test parameters, mechanical stress tests, and defect categorization.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 flex-wrap">
                   {/* Type Filter */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setCheckTypeFilter('ALL')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         checkTypeFilter === 'ALL'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1216,7 +1216,7 @@ export default function QualityDashboardPage() {
                     </button>
                     <button
                       onClick={() => setCheckTypeFilter('RAW_MATERIAL')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         checkTypeFilter === 'RAW_MATERIAL'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1226,7 +1226,7 @@ export default function QualityDashboardPage() {
                     </button>
                     <button
                       onClick={() => setCheckTypeFilter('FINISHED_PRODUCT')}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
                         checkTypeFilter === 'FINISHED_PRODUCT'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1240,7 +1240,7 @@ export default function QualityDashboardPage() {
                   <select
                     value={checkStatusFilter}
                     onChange={(e) => setCheckStatusFilter(e.target.value)}
-                    className="px-3 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+                    className="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200"
                   >
                     <option value="ALL">All Outcomes</option>
                     <option value="PASS">PASS</option>
@@ -1250,9 +1250,9 @@ export default function QualityDashboardPage() {
 
                   <button
                     onClick={() => setIsCheckModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl font-bold text-base bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl font-bold text-sm bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4" />
                     <span>Log Quality Inspection</span>
                   </button>
                 </div>
@@ -1263,16 +1263,16 @@ export default function QualityDashboardPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase text-slate-400 tracking-wider">
-                      <th className="py-3 px-4">Check ID</th>
-                      <th className="py-3 px-4">Inspection Type</th>
-                      <th className="py-3 px-4">Item &amp; Batch</th>
-                      <th className="py-3 px-4">Lot / Sample</th>
-                      <th className="py-3 px-4">Outcome</th>
-                      <th className="py-3 px-4">Test Parameters / Data</th>
-                      <th className="py-3 px-4">Inspector</th>
+                      <th className="py-2 px-3">Check ID</th>
+                      <th className="py-2 px-3">Inspection Type</th>
+                      <th className="py-2 px-3">Item &amp; Batch</th>
+                      <th className="py-2 px-3">Lot / Sample</th>
+                      <th className="py-2 px-3">Outcome</th>
+                      <th className="py-2 px-3">Test Parameters / Data</th>
+                      <th className="py-2 px-3">Inspector</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-base">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
                     {filteredChecks.map((chk) => {
                       let parsedParams: any = {};
                       try {
@@ -1283,10 +1283,10 @@ export default function QualityDashboardPage() {
 
                       return (
                         <tr key={chk.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                          <td className="py-3.5 px-4 font-mono font-bold text-xs text-slate-900 dark:text-white">
+                          <td className="py-2.5 px-3 font-mono font-bold text-xs text-slate-900 dark:text-white">
                             {chk.checkNumber}
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-2.5 px-3">
                             <span
                               className={`px-2.5 py-1 rounded-md text-xs font-extrabold uppercase ${
                                 chk.type === 'RAW_MATERIAL'
@@ -1297,18 +1297,18 @@ export default function QualityDashboardPage() {
                               {chk.type === 'RAW_MATERIAL' ? 'Raw Material' : 'Finished Goods'}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-2.5 px-3">
                             <div className="font-bold text-slate-900 dark:text-white">{chk.itemName}</div>
                             <div className="text-xs text-slate-400 font-mono">
                               Batch: {chk.batchNumber} ({chk.itemCode})
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-medium text-slate-700 dark:text-slate-300">
+                          <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">
                             {chk.sampleSize} / {chk.lotSize} {chk.unit}
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-2.5 px-3">
                             <span
-                              className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 w-fit ${
+                              className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 w-fit ${
                                 chk.status === 'PASS'
                                   ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
                                   : chk.status === 'FAIL'
@@ -1322,7 +1322,7 @@ export default function QualityDashboardPage() {
                               <span>{chk.status}</span>
                             </span>
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-2.5 px-3">
                             <div className="text-xs font-mono space-y-0.5 text-slate-600 dark:text-slate-400 max-w-xs">
                               {typeof parsedParams === 'object' && parsedParams !== null ? (
                                 Object.entries(parsedParams).map(([k, v]) => (
@@ -1336,7 +1336,7 @@ export default function QualityDashboardPage() {
                               )}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 text-xs font-medium text-slate-600 dark:text-slate-400">
+                          <td className="py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">
                             {chk.inspectorName || 'Inspector'}
                           </td>
                         </tr>
@@ -1351,24 +1351,24 @@ export default function QualityDashboardPage() {
 
         {/* TAB 3: OPERATIONS REPORTS (RM IN/USED, FG OUT, REWORK IN/OUT) */}
         {activeTab === 'reports' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-cyan-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-cyan-600" />
                     <span>Daily &amp; Shift Quality Operations Reports</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Balance sheet of Raw Materials Inward/Used, Finished Goods Cleared/Rejected, and Rework In/Out flows.
                   </p>
                 </div>
 
                 <button
                   onClick={() => setIsReportModalOpen(true)}
-                  className="px-4 py-2.5 rounded-xl font-bold text-base bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
+                  className="px-3 py-2 rounded-xl font-bold text-sm bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20 transition-all flex items-center gap-2"
                 >
-                  <Plus className="w-5 h-5" />
+                  <Plus className="w-4 h-4" />
                   <span>Generate Shift Report</span>
                 </button>
               </div>
@@ -1378,7 +1378,7 @@ export default function QualityDashboardPage() {
                 {reports.map((rep) => (
                   <div
                     key={rep.id}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 shadow-sm"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-4 shadow-sm"
                   >
                     <div className="flex items-center justify-between flex-wrap gap-3">
                       <div className="flex items-center gap-3">
@@ -1388,7 +1388,7 @@ export default function QualityDashboardPage() {
                         <span className="text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
                           {rep.shift} SHIFT
                         </span>
-                        <span className="text-sm text-slate-500">
+                        <span className="text-xs text-slate-500">
                           Date: {new Date(rep.date).toLocaleDateString()}
                         </span>
                       </div>
@@ -1402,7 +1402,7 @@ export default function QualityDashboardPage() {
                           <span>1. Raw Materials Flow</span>
                           <Package className="w-4 h-4 text-indigo-500" />
                         </div>
-                        <div className="text-base font-bold text-slate-900 dark:text-white">
+                        <div className="text-sm font-bold text-slate-900 dark:text-white">
                           Inward: {rep.rawMaterialsIn} MT &bull; Cleared: {rep.rawMaterialsUsed} MT
                         </div>
                         <div className="text-xs text-rose-600 font-semibold">
@@ -1416,7 +1416,7 @@ export default function QualityDashboardPage() {
                           <span>2. Finished Goods Clearance</span>
                           <Layers className="w-4 h-4 text-cyan-500" />
                         </div>
-                        <div className="text-base font-bold text-slate-900 dark:text-white">
+                        <div className="text-sm font-bold text-slate-900 dark:text-white">
                           Inspected: {rep.finishedGoodsInspected} &bull; Cleared Out: {rep.finishedGoodsOut}
                         </div>
                         <div className="text-xs text-rose-600 font-semibold">
@@ -1430,7 +1430,7 @@ export default function QualityDashboardPage() {
                           <span>3. Rework Loop</span>
                           <RefreshCw className="w-4 h-4 text-amber-500" />
                         </div>
-                        <div className="text-base font-bold text-slate-900 dark:text-white">
+                        <div className="text-sm font-bold text-slate-900 dark:text-white">
                           Rework Received: {rep.reworkIn} &bull; Cleared Out: {rep.reworkOut}
                         </div>
                         <div className="text-xs text-emerald-600 font-semibold">
@@ -1440,7 +1440,7 @@ export default function QualityDashboardPage() {
                     </div>
 
                     {rep.summary && (
-                      <p className="text-sm text-slate-600 dark:text-slate-400 italic bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 italic bg-white/70 dark:bg-slate-900/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                         &quot;{rep.summary}&quot;
                       </p>
                     )}
@@ -1453,15 +1453,15 @@ export default function QualityDashboardPage() {
 
         {/* TAB 4: DEPARTMENT LABOR & SALARY */}
         {activeTab === 'labor' && (
-          <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Users className="w-5 h-5 text-cyan-600" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Users className="w-4 h-4 text-cyan-600" />
                     <span>Quality Department Labor Attendance &amp; Wage Management</span>
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Track quality inspectors, lab technicians, attendance days, overtime hours, and monthly wage disbursements.
                   </p>
                 </div>
@@ -1472,43 +1472,43 @@ export default function QualityDashboardPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase text-slate-400 tracking-wider">
-                      <th className="py-3 px-4">Code / Worker</th>
-                      <th className="py-3 px-4">Designation</th>
-                      <th className="py-3 px-4">Shift</th>
-                      <th className="py-3 px-4">Attendance</th>
-                      <th className="py-3 px-4">Daily Wage</th>
-                      <th className="py-3 px-4">Overtime (Hrs)</th>
-                      <th className="py-3 px-4">Net Payable</th>
-                      <th className="py-3 px-4">Payment</th>
-                      <th className="py-3 px-4 text-right">Actions</th>
+                      <th className="py-2 px-3">Code / Worker</th>
+                      <th className="py-2 px-3">Designation</th>
+                      <th className="py-2 px-3">Shift</th>
+                      <th className="py-2 px-3">Attendance</th>
+                      <th className="py-2 px-3">Daily Wage</th>
+                      <th className="py-2 px-3">Overtime (Hrs)</th>
+                      <th className="py-2 px-3">Net Payable</th>
+                      <th className="py-2 px-3">Payment</th>
+                      <th className="py-2 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-base">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
                     {labor.map((lab) => (
                       <tr key={lab.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900 dark:text-white">{lab.workerName}</div>
                           <div className="text-xs text-slate-400 font-mono">{lab.laborCode}</div>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 font-medium">
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-medium">
                           {lab.designation}
                         </td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-semibold text-slate-700 dark:text-slate-300">
                           {lab.shift}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-800 dark:text-slate-200">
                           {lab.daysPresent} / {lab.totalDays} Days
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-700 dark:text-slate-300">
                           ₹{lab.dailyWage}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-purple-600 font-semibold">
+                        <td className="py-2.5 px-3 font-mono text-purple-600 font-semibold">
                           +{lab.overtimeHours} hrs
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                           ₹{lab.netPayable.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span
                             className={`px-2.5 py-1 rounded-md text-xs font-extrabold uppercase ${
                               lab.paymentStatus === 'PAID'
@@ -1521,10 +1521,10 @@ export default function QualityDashboardPage() {
                             {lab.paymentStatus}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-2.5 px-3 text-right">
                           <button
                             onClick={() => openLaborEditModal(lab)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                            className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                           >
                             Edit Wages
                           </button>
@@ -1542,20 +1542,20 @@ export default function QualityDashboardPage() {
       {/* MODAL 1: ASSIGN NEW TASK */}
       {isTaskModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ClipboardList className="w-6 h-6 text-cyan-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <ClipboardList className="w-5 h-5 text-cyan-600" />
                 <span>Assign Quality Protocol Task</span>
               </h3>
               <button onClick={() => setIsTaskModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateTask} className="space-y-4 text-base">
+            <form onSubmit={handleCreateTask} className="space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Task Title
                 </label>
                 <input
@@ -1564,12 +1564,12 @@ export default function QualityDashboardPage() {
                   onChange={(e) => setTaskTitle(e.target.value)}
                   placeholder="e.g. Inward Slitting Coil Tensile Elongation Audit"
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Detailed Protocol Description
                 </label>
                 <textarea
@@ -1577,19 +1577,19 @@ export default function QualityDashboardPage() {
                   value={taskDesc}
                   onChange={(e) => setTaskDesc(e.target.value)}
                   placeholder="Specify sampling standard, instrument calibration code, tolerance limits..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Assignee (Hierarchy)
                   </label>
                   <select
                     value={taskAssignee}
                     onChange={(e) => setTaskAssignee(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
                   >
                     <option value="usr-qasst-02">Priya Nair (Assistant Manager - Inward/Raw QA)</option>
                     <option value="usr-qassoc-03">Anand Patel (Associate Manager - Finished Goods QA)</option>
@@ -1597,13 +1597,13 @@ export default function QualityDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Priority
                   </label>
                   <select
                     value={taskPriority}
                     onChange={(e) => setTaskPriority(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
                   >
                     <option value="MEDIUM">Medium</option>
                     <option value="HIGH">High</option>
@@ -1614,14 +1614,14 @@ export default function QualityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Due Date
                 </label>
                 <input
                   type="date"
                   value={taskDueDate}
                   onChange={(e) => setTaskDueDate(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                 />
               </div>
 
@@ -1629,13 +1629,13 @@ export default function QualityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTaskModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
                 >
                   Assign Task
                 </button>
@@ -1648,27 +1648,27 @@ export default function QualityDashboardPage() {
       {/* MODAL 2: LOG QUALITY INSPECTION (DUAL) */}
       {isCheckModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-cyan-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-cyan-600" />
                 <span>Log Dual Quality Inspection</span>
               </h3>
               <button onClick={() => setIsCheckModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateCheck} className="space-y-4 text-base">
+            <form onSubmit={handleCreateCheck} className="space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Inspection Target
                   </label>
                   <select
                     value={checkType}
                     onChange={(e) => setCheckType(e.target.value as any)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   >
                     <option value="RAW_MATERIAL">Raw Material (Inward Gate / Storage)</option>
                     <option value="FINISHED_PRODUCT">Finished Product (Post-Line / Dispatch)</option>
@@ -1676,13 +1676,13 @@ export default function QualityDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Outcome Status
                   </label>
                   <select
                     value={checkStatus}
                     onChange={(e) => setCheckStatus(e.target.value as any)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-extrabold text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-extrabold text-slate-900 dark:text-white"
                   >
                     <option value="PASS">PASS (Green Flag)</option>
                     <option value="FAIL">FAIL (Block &amp; Scrap)</option>
@@ -1693,7 +1693,7 @@ export default function QualityDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Item Name
                   </label>
                   <input
@@ -1701,12 +1701,12 @@ export default function QualityDashboardPage() {
                     value={checkItemName}
                     onChange={(e) => setCheckItemName(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Batch Number / Lot
                   </label>
                   <input
@@ -1714,14 +1714,14 @@ export default function QualityDashboardPage() {
                     value={checkBatch}
                     onChange={(e) => setCheckBatch(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Lot Size
                   </label>
                   <input
@@ -1729,12 +1729,12 @@ export default function QualityDashboardPage() {
                     value={checkLotSize}
                     onChange={(e) => setCheckLotSize(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Sample Size
                   </label>
                   <input
@@ -1742,12 +1742,12 @@ export default function QualityDashboardPage() {
                     value={checkSampleSize}
                     onChange={(e) => setCheckSampleSize(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Unit
                   </label>
                   <input
@@ -1755,7 +1755,7 @@ export default function QualityDashboardPage() {
                     value={checkUnit}
                     onChange={(e) => setCheckUnit(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                   />
                 </div>
               </div>
@@ -1802,14 +1802,14 @@ export default function QualityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Inspector Remarks
                 </label>
                 <textarea
                   rows={2}
                   value={checkRemarks}
                   onChange={(e) => setCheckRemarks(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                 />
               </div>
 
@@ -1817,13 +1817,13 @@ export default function QualityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsCheckModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
                 >
                   Record Inspection
                 </button>
@@ -1836,26 +1836,26 @@ export default function QualityDashboardPage() {
       {/* MODAL 3: OPERATIONS REPORT */}
       {isReportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Activity className="w-6 h-6 text-cyan-600" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Activity className="w-5 h-5 text-cyan-600" />
                 <span>Generate Shift Quality Operations Report</span>
               </h3>
               <button onClick={() => setIsReportModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateReport} className="space-y-4 text-base">
+            <form onSubmit={handleCreateReport} className="space-y-4 text-sm">
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Operating Shift
                 </label>
                 <select
                   value={reportShift}
                   onChange={(e) => setReportShift(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-bold"
                 >
                   <option value="MORNING">Morning Shift (06:00 - 14:00)</option>
                   <option value="AFTERNOON">Afternoon Shift (14:00 - 22:00)</option>
@@ -1961,14 +1961,14 @@ export default function QualityDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Shift Operations Summary
                 </label>
                 <textarea
                   rows={2}
                   value={repSummary}
                   onChange={(e) => setRepSummary(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                 />
               </div>
 
@@ -1976,13 +1976,13 @@ export default function QualityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsReportModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
                 >
                   Save Shift Report
                 </button>
@@ -1995,24 +1995,24 @@ export default function QualityDashboardPage() {
       {/* MODAL 4: EDIT LABOR ATTENDANCE & SALARY */}
       {isLaborModalOpen && selectedLabor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Users className="w-6 h-6 text-cyan-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Users className="w-5 h-5 text-cyan-600" />
                   <span>Edit Labor: {selectedLabor.workerName}</span>
                 </h3>
-                <p className="text-sm text-slate-500">{selectedLabor.laborCode} &bull; {selectedLabor.designation}</p>
+                <p className="text-xs text-slate-500">{selectedLabor.laborCode} &bull; {selectedLabor.designation}</p>
               </div>
               <button onClick={() => setIsLaborModalOpen(false)} className="p-2 text-slate-400 hover:text-slate-700">
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleUpdateLabor} className="space-y-4 text-base">
+            <form onSubmit={handleUpdateLabor} className="space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Days Present (out of 26)
                   </label>
                   <input
@@ -2020,12 +2020,12 @@ export default function QualityDashboardPage() {
                     value={laborDaysPresent}
                     onChange={(e) => setLaborDaysPresent(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Overtime Hours
                   </label>
                   <input
@@ -2033,14 +2033,14 @@ export default function QualityDashboardPage() {
                     value={laborOvertime}
                     onChange={(e) => setLaborOvertime(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold text-purple-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold text-purple-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Daily Wage Rate (₹)
                   </label>
                   <input
@@ -2048,18 +2048,18 @@ export default function QualityDashboardPage() {
                     value={laborDailyWage}
                     onChange={(e) => setLaborDailyWage(e.target.value)}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Payment Status
                   </label>
                   <select
                     value={laborPayStatus}
                     onChange={(e) => setLaborPayStatus(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold"
                   >
                     <option value="PAID">PAID</option>
                     <option value="PROCESSED">PROCESSED</option>
@@ -2070,33 +2070,33 @@ export default function QualityDashboardPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Allowances (₹)
                   </label>
                   <input
                     type="number"
                     value={laborAllowances}
                     onChange={(e) => setLaborAllowances(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Deductions (₹)
                   </label>
                   <input
                     type="number"
                     value={laborDeductions}
                     onChange={(e) => setLaborDeductions(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-rose-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-rose-600"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-sm font-bold text-cyan-950 dark:text-cyan-200 flex justify-between">
+              <div className="p-4 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-xs font-bold text-cyan-950 dark:text-cyan-200 flex justify-between">
                 <span>Calculated Net Payout:</span>
-                <span className="font-mono text-base text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-sm text-emerald-600 dark:text-emerald-400">
                   ₹{(
                     (parseInt(laborDaysPresent) || 0) * (parseFloat(laborDailyWage) || 0) +
                     (parseFloat(laborOvertime) || 0) * selectedLabor.overtimeRate +
@@ -2110,13 +2110,13 @@ export default function QualityDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsLaborModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-600/20"
                 >
                   Save Changes
                 </button>

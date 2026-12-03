@@ -739,36 +739,36 @@ export default function FinanceDashboardPage() {
     <div className={`flex-1 flex flex-col min-w-0 ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       {/* Top Banner & Header */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-wrap">
             <Link
               href="/dashboard"
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
               title="Return to Main Dashboard"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Dashboard</span>
             </Link>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0">
-              <Landmark className="w-6 h-6" />
+            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0">
+              <Landmark className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+                <h1 className="text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                   Finance Department
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 whitespace-nowrap shrink-0">
                   Fiscal Governance
                 </span>
               </div>
-              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 P&amp;L Statements, Super Admin Payroll Fund Release, Bank &amp; Cash Ledgers, and Tax Clearances
               </p>
             </div>
           </div>
 
           {/* Right Header Actions */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Super Admin Simulator Switcher */}
             <button
               onClick={() => {
@@ -780,7 +780,7 @@ export default function FinanceDashboardPage() {
                   'info',
                 );
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-0.5.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                 isSuperAdminSimulator
                   ? 'bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20 animate-pulse'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:bg-slate-200'
@@ -828,7 +828,7 @@ export default function FinanceDashboardPage() {
             {/* Date-Time Stamped Excel Export */}
             <button
               onClick={handleExportFinanceExcel}
-              className="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 whitespace-nowrap shrink-0"
               title="Export Full Date-Time Stamped Financial Audit (.xlsx)"
             >
               <Download className="w-4 h-4 shrink-0" />
@@ -848,11 +848,11 @@ export default function FinanceDashboardPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Notification Toast */}
         {notification && (
           <div
-            className={`p-4 rounded-2xl border shadow-lg flex items-center justify-between text-base font-bold transition-all ${
+            className={`p-4 rounded-xl border shadow-lg flex items-center justify-between text-sm font-bold transition-all ${
               notification.type === 'error'
                 ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200'
                 : notification.type === 'info'
@@ -862,37 +862,37 @@ export default function FinanceDashboardPage() {
           >
             <div className="flex items-center gap-3">
               {notification.type === 'error' ? (
-                <XCircle className="w-6 h-6 text-rose-600" />
+                <XCircle className="w-5 h-5 text-rose-600" />
               ) : notification.type === 'info' ? (
-                <Info className="w-6 h-6 text-sky-600" />
+                <Info className="w-5 h-5 text-sky-600" />
               ) : (
-                <CheckCircle2 className="w-6 h-6 text-emerald-600" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
               )}
               <span>{notification.message}</span>
             </div>
             <button onClick={() => setNotification(null)} className="p-1 hover:opacity-75">
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Super Admin Authorization Alert Banner */}
         {isSuperAdminSimulator && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-2 border-amber-500/30 dark:border-amber-500/20 flex items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-2 border-amber-500/30 dark:border-amber-500/20 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md">
-                <ShieldCheck className="w-6 h-6" />
+              <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md">
+                <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-base font-bold text-amber-950 dark:text-amber-200">
+                <p className="text-sm font-bold text-amber-950 dark:text-amber-200">
                   Super Admin Governance Mode Enabled
                 </p>
-                <p className="text-sm text-amber-800 dark:text-amber-400">
+                <p className="text-xs text-amber-800 dark:text-amber-400">
                   You hold executive authority to sign off on pending departmental payroll releases and approve statutory tax disbursements.
                 </p>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-500 text-white shadow-sm">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500 text-white shadow-sm">
               EXECUTIVE PRIVILEGES
             </span>
           </div>
@@ -901,17 +901,17 @@ export default function FinanceDashboardPage() {
         {/* Top 4 KPI Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* KPI 1: Net Profit / Loss */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Monthly Net Profit
               </span>
               <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center">
-                <TrendingUp className="w-5 h-5" />
+                <TrendingUp className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-slate-900 dark:text-white">
+              <span className="text-lg font-black text-slate-900 dark:text-white">
                 ₹{topMetrics.netProfit.toLocaleString()}
               </span>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
@@ -924,17 +924,17 @@ export default function FinanceDashboardPage() {
           </div>
 
           {/* KPI 2: Total Liquidity */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Bank &amp; Cash Liquidity
               </span>
               <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 flex items-center justify-center">
-                <Wallet className="w-5 h-5" />
+                <Wallet className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-slate-900 dark:text-white">
+              <span className="text-lg font-black text-slate-900 dark:text-white">
                 ₹{topMetrics.totalLiquidity.toLocaleString()}
               </span>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
@@ -947,17 +947,17 @@ export default function FinanceDashboardPage() {
           </div>
 
           {/* KPI 3: Pending Payroll Fund Release */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Pending Payroll Approval
               </span>
               <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center">
-                <Users className="w-5 h-5" />
+                <Users className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-slate-900 dark:text-white">
+              <span className="text-lg font-black text-slate-900 dark:text-white">
                 ₹{topMetrics.pendingPayroll.toLocaleString()}
               </span>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
@@ -970,17 +970,17 @@ export default function FinanceDashboardPage() {
           </div>
 
           {/* KPI 4: Pending Tax Clearances */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Pending Tax Clearance
               </span>
               <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 flex items-center justify-center">
-                <Receipt className="w-5 h-5" />
+                <Receipt className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-slate-900 dark:text-white">
+              <span className="text-lg font-black text-slate-900 dark:text-white">
                 ₹{topMetrics.pendingTaxes.toLocaleString()}
               </span>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
@@ -994,28 +994,28 @@ export default function FinanceDashboardPage() {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('profit_loss')}
-            className={`px-4 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'profit_loss'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <TrendingUp className="w-5 h-5 shrink-0" />
+            <TrendingUp className="w-4 h-4 shrink-0" />
             <span>P&amp;L Statements &amp; Metrics</span>
           </button>
 
           <button
             onClick={() => setActiveTab('payroll')}
-            className={`px-4 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'payroll'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Users className="w-5 h-5 shrink-0" />
+            <Users className="w-4 h-4 shrink-0" />
             <span>Payroll &amp; Fund Release</span>
             {topMetrics.pendingPayroll > 0 && (
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
@@ -1024,25 +1024,25 @@ export default function FinanceDashboardPage() {
 
           <button
             onClick={() => setActiveTab('ledger')}
-            className={`px-4 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'ledger'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Landmark className="w-5 h-5 shrink-0" />
+            <Landmark className="w-4 h-4 shrink-0" />
             <span>Bank &amp; Cash Ledgers</span>
           </button>
 
           <button
             onClick={() => setActiveTab('tax')}
-            className={`px-4 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'tax'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Receipt className="w-5 h-5 shrink-0" />
+            <Receipt className="w-4 h-4 shrink-0" />
             <span>Tax Settings &amp; Approvals</span>
             {topMetrics.pendingTaxes > 0 && (
               <span className="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse shrink-0" />
@@ -1051,55 +1051,55 @@ export default function FinanceDashboardPage() {
 
           <button
             onClick={() => setActiveTab('tasks')}
-            className={`px-4 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'tasks'
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Clock className="w-5 h-5 shrink-0" />
+            <Clock className="w-4 h-4 shrink-0" />
             <span>Task Delegation</span>
           </button>
         </div>
 
         {/* TAB 1: P&L STATEMENTS & METRICS */}
         {activeTab === 'profit_loss' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Monthly Financial Statements &amp; Profit / Loss Performance
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Comprehensive audit of manufacturing production volume, top-line sales, raw material costs, and net margin
                 </p>
               </div>
               <button
                 onClick={() => setIsMetricModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl font-bold text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
+                className="px-3 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Log Performance Statement</span>
               </button>
             </div>
 
             {/* Active Statement Breakdown Card */}
             {metrics.length > 0 && (
-              <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 gap-2">
                   <div>
                     <span className="text-xs font-black uppercase tracking-wider text-emerald-600">
                       Active Operational Period
                     </span>
-                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">
+                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
                       Fiscal Period: {metrics[0].fiscalMonth} Statement
                     </h3>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-base font-bold text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-bold text-slate-600 dark:text-slate-300">
                       Output: <strong className="text-slate-900 dark:text-white">{metrics[0].productionVolume.toLocaleString()} MT</strong>
                     </span>
-                    <span className="text-base font-bold text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-bold text-slate-600 dark:text-slate-300">
                       Dispatch: <strong className="text-slate-900 dark:text-white">{metrics[0].salesVolume.toLocaleString()} MT</strong>
                     </span>
                   </div>
@@ -1110,7 +1110,7 @@ export default function FinanceDashboardPage() {
                   {/* Revenue */}
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                     <span className="text-xs font-bold text-slate-500 uppercase">Gross Revenue (A)</span>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+                    <p className="text-lg font-black text-slate-900 dark:text-white mt-1">
                       ₹{metrics[0].revenue.toLocaleString()}
                     </p>
                     <span className="text-xs text-slate-500">100% Top-line Turnover</span>
@@ -1119,7 +1119,7 @@ export default function FinanceDashboardPage() {
                   {/* Raw Material Cost */}
                   <div className="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50">
                     <span className="text-xs font-bold text-rose-600 uppercase">Raw Material Consumption (B)</span>
-                    <p className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">
+                    <p className="text-lg font-black text-rose-700 dark:text-rose-400 mt-1">
                       -₹{metrics[0].rawMaterialCost.toLocaleString()}
                     </p>
                     <span className="text-xs text-rose-600">
@@ -1130,7 +1130,7 @@ export default function FinanceDashboardPage() {
                   {/* Labor & Overhead Expenses */}
                   <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50">
                     <span className="text-xs font-bold text-amber-600 uppercase">Labor &amp; Overheads (C)</span>
-                    <p className="text-2xl font-black text-amber-700 dark:text-amber-400 mt-1">
+                    <p className="text-lg font-black text-amber-700 dark:text-amber-400 mt-1">
                       -₹{(metrics[0].laborCost + metrics[0].expenses).toLocaleString()}
                     </p>
                     <span className="text-xs text-amber-600">
@@ -1141,7 +1141,7 @@ export default function FinanceDashboardPage() {
                   {/* Net Profit */}
                   <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500">
                     <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase">Net Profit After Tax</span>
-                    <p className="text-2xl font-black text-emerald-700 dark:text-emerald-300 mt-1">
+                    <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-1">
                       ₹{metrics[0].profitLoss.toLocaleString()}
                     </p>
                     <span className="text-xs font-bold text-emerald-600">
@@ -1210,54 +1210,54 @@ export default function FinanceDashboardPage() {
             )}
 
             {/* Historical Statements Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-sm font-black text-slate-900 dark:text-white">
                   Audited Historical Performance Log
                 </h3>
                 <span className="text-xs font-bold text-slate-500">{metrics.length} Statements Archived</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-base">
+                <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-xs font-black uppercase text-slate-500">
-                      <th className="py-3.5 px-4">Period</th>
-                      <th className="py-3.5 px-4">Production / Sales</th>
-                      <th className="py-3.5 px-4">Turnover (Revenue)</th>
-                      <th className="py-3.5 px-4">Raw Material Cost</th>
-                      <th className="py-3.5 px-4">Labor + Ops</th>
-                      <th className="py-3.5 px-4">EBITDA</th>
-                      <th className="py-3.5 px-4">Net Profit</th>
-                      <th className="py-3.5 px-4">Margin %</th>
+                      <th className="py-2.5 px-3">Period</th>
+                      <th className="py-2.5 px-3">Production / Sales</th>
+                      <th className="py-2.5 px-3">Turnover (Revenue)</th>
+                      <th className="py-2.5 px-3">Raw Material Cost</th>
+                      <th className="py-2.5 px-3">Labor + Ops</th>
+                      <th className="py-2.5 px-3">EBITDA</th>
+                      <th className="py-2.5 px-3">Net Profit</th>
+                      <th className="py-2.5 px-3">Margin %</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                     {metrics.map((m) => (
                       <tr key={m.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
-                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
                           {m.fiscalMonth}
                           <span className="block text-xs font-normal text-slate-400">{m.metricCode}</span>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
                           {m.productionVolume.toLocaleString()} MT
                           <span className="block text-xs text-slate-400">Sales: {m.salesVolume.toLocaleString()} MT</span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
                           ₹{m.revenue.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 text-rose-600 font-mono">
+                        <td className="py-2.5 px-3 text-rose-600 font-mono">
                           ₹{m.rawMaterialCost.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 text-amber-600 font-mono">
+                        <td className="py-2.5 px-3 text-amber-600 font-mono">
                           ₹{(m.laborCost + m.expenses).toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-indigo-600">
+                        <td className="py-2.5 px-3 font-bold text-indigo-600">
                           ₹{m.ebitda.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-emerald-600">
+                        <td className="py-2.5 px-3 font-bold text-emerald-600">
                           ₹{m.profitLoss.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span className="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
                             {m.marginPercentage}%
                           </span>
@@ -1273,83 +1273,83 @@ export default function FinanceDashboardPage() {
 
         {/* TAB 2: PAYROLL & SUPER ADMIN FUND RELEASE APPROVAL */}
         {activeTab === 'payroll' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Departmental Payroll &amp; Super Admin Fund Release Workflow
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Aggregates factory worker &amp; staff compensation; requires strict Super Admin authorization before disbursement
                 </p>
               </div>
               <button
                 onClick={() => setIsPayrollModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl font-bold text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
+                className="px-3 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Submit Payroll Release Request</span>
               </button>
             </div>
 
             {/* Payroll Requests Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-sm font-black text-slate-900 dark:text-white">
                   Salary Disbursement Requests &amp; Approvals
                 </h3>
                 <span className="text-xs font-bold text-slate-500">{payrollRequests.length} Requests Total</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-base">
+                <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-xs font-black uppercase text-slate-500">
-                      <th className="py-3.5 px-4">Request Ref</th>
-                      <th className="py-3.5 px-4">Period &amp; Dept</th>
-                      <th className="py-3.5 px-4">Employees</th>
-                      <th className="py-3.5 px-4">Gross Salaries</th>
-                      <th className="py-3.5 px-4">Deductions</th>
-                      <th className="py-3.5 px-4">Calculated Net Release</th>
-                      <th className="py-3.5 px-4">Super Admin Status</th>
-                      <th className="py-3.5 px-4">Disbursement</th>
-                      <th className="py-3.5 px-4 text-right">Actions</th>
+                      <th className="py-2.5 px-3">Request Ref</th>
+                      <th className="py-2.5 px-3">Period &amp; Dept</th>
+                      <th className="py-2.5 px-3">Employees</th>
+                      <th className="py-2.5 px-3">Gross Salaries</th>
+                      <th className="py-2.5 px-3">Deductions</th>
+                      <th className="py-2.5 px-3">Calculated Net Release</th>
+                      <th className="py-2.5 px-3">Super Admin Status</th>
+                      <th className="py-2.5 px-3">Disbursement</th>
+                      <th className="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                     {payrollRequests.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
-                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
                           {p.requestNumber}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span className="font-bold text-slate-900 dark:text-white">{p.month}</span>
                           <span className="block text-xs text-slate-400">Dept: {p.department}</span>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
                           {p.totalEmployees} Workers
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">
                           ₹{p.totalGrossSalary.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-rose-600">
+                        <td className="py-2.5 px-3 font-mono text-rose-600">
                           -₹{p.totalDeductions.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 font-black font-mono text-emerald-600 text-lg">
+                        <td className="py-2.5 px-3 font-black font-mono text-emerald-600 text-sm">
                           ₹{p.calculatedSalaries.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           {p.approvedBySuperAdmin ? (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 w-max">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 w-max">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               Approved by Admin
                             </span>
                           ) : p.status === 'REJECTED' ? (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center gap-1 w-max">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center gap-1 w-max">
                               <XCircle className="w-3.5 h-3.5" />
                               Rejected by Admin
                             </span>
                           ) : (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center gap-1 w-max animate-pulse">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center gap-1 w-max animate-pulse">
                               <Clock className="w-3.5 h-3.5" />
                               Pending Sign-off
                             </span>
@@ -1358,7 +1358,7 @@ export default function FinanceDashboardPage() {
                             <span className="block text-xs text-slate-400 mt-0.5">{p.approvedByName}</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           {p.fundDisbursed ? (
                             <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
                               Disbursed
@@ -1367,14 +1367,14 @@ export default function FinanceDashboardPage() {
                             <span className="text-xs text-slate-400 font-bold">Unreleased</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-2.5 px-3 text-right">
                           <div className="flex items-center justify-end gap-2">
                             {/* Super Admin Decision Controls (Accessible if Super Admin simulator active or currentUser is SUPER_ADMIN) */}
                             {p.status === 'PENDING' && (
                               <>
                                 <button
                                   onClick={() => handleSuperAdminPayrollDecision(p.id, 'APPROVED')}
-                                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
+                                  className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
                                   title="Approve Fund Release (Super Admin Authorization)"
                                 >
                                   Approve
@@ -1393,7 +1393,7 @@ export default function FinanceDashboardPage() {
                             {p.approvedBySuperAdmin && !p.fundDisbursed && (
                               <button
                                 onClick={() => handleDisbursePayroll(p)}
-                                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all flex items-center gap-1"
+                                className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all flex items-center gap-1"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Disburse Funds</span>
@@ -1412,31 +1412,31 @@ export default function FinanceDashboardPage() {
 
         {/* TAB 3: CASH & BANK LEDGER ACCOUNTS */}
         {activeTab === 'ledger' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Cash &amp; Bank Accounts Ledger Management
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Real-time liquidity tracking across commercial banking operating accounts and factory petty cash vault
                 </p>
               </div>
               <button
                 onClick={() => setIsLedgerModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl font-bold text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
+                className="px-3 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Add Ledger Account</span>
               </button>
             </div>
 
             {/* Account Ledger Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {ledgers.map((l) => (
                 <div
                   key={l.id}
-                  className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4"
+                  className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -1447,7 +1447,7 @@ export default function FinanceDashboardPage() {
                         {l.status}
                       </span>
                     </div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       {l.accountName}
                     </h3>
                     {l.accountType === 'BANK' ? (
@@ -1465,7 +1465,7 @@ export default function FinanceDashboardPage() {
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                       {l.accountType === 'BANK' ? 'Bank Balance' : 'Hand Cash Balance'}
                     </span>
-                    <p className="text-3xl font-black text-slate-900 dark:text-white mt-0.5">
+                    <p className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">
                       ₹{(l.bankBalance + l.handCash).toLocaleString()}
                     </p>
                   </div>
@@ -1475,7 +1475,7 @@ export default function FinanceDashboardPage() {
                       setSelectedLedger(l);
                       setIsTransactionModalOpen(true);
                     }}
-                    className="w-full py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-2"
                   >
                     <Sliders className="w-4 h-4" />
                     <span>Deposit / Withdraw / Transfer</span>
@@ -1488,81 +1488,81 @@ export default function FinanceDashboardPage() {
 
         {/* TAB 4: TAX SETTINGS & APPROVALS */}
         {activeTab === 'tax' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Statutory Tax Configuration &amp; Super Admin Payment Approvals
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   GST (GSTR-3B), Advance Corporate Tax, and TDS filings with mandatory Super Admin authorization prior to treasury settlement
                 </p>
               </div>
               <button
                 onClick={() => setIsTaxModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl font-bold text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
+                className="px-3 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Configure Tax Filing</span>
               </button>
             </div>
 
             {/* Tax Records Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-sm font-black text-slate-900 dark:text-white">
                   Tax Assessments &amp; Statutory Approvals
                 </h3>
                 <span className="text-xs font-bold text-slate-500">{taxes.length} Tax Records Configured</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-base">
+                <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-xs font-black uppercase text-slate-500">
-                      <th className="py-3.5 px-4">Tax Type &amp; Ref</th>
-                      <th className="py-3.5 px-4">Period</th>
-                      <th className="py-3.5 px-4">Taxable Turnover</th>
-                      <th className="py-3.5 px-4">Rate %</th>
-                      <th className="py-3.5 px-4">Net Tax Liability</th>
-                      <th className="py-3.5 px-4">Super Admin Approval</th>
-                      <th className="py-3.5 px-4">Payment Status</th>
-                      <th className="py-3.5 px-4 text-right">Actions</th>
+                      <th className="py-2.5 px-3">Tax Type &amp; Ref</th>
+                      <th className="py-2.5 px-3">Period</th>
+                      <th className="py-2.5 px-3">Taxable Turnover</th>
+                      <th className="py-2.5 px-3">Rate %</th>
+                      <th className="py-2.5 px-3">Net Tax Liability</th>
+                      <th className="py-2.5 px-3">Super Admin Approval</th>
+                      <th className="py-2.5 px-3">Payment Status</th>
+                      <th className="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                     {taxes.map((t) => (
                       <tr key={t.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
-                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
                           <span className="px-2 py-0.5 rounded text-xs font-black bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mr-2">
                             {t.taxType}
                           </span>
                           {t.recordNumber}
                         </td>
-                        <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-bold">
+                        <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300 font-bold">
                           {t.fiscalPeriod}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">
                           ₹{t.taxableAmount.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
                           {t.taxRatePercentage}%
                         </td>
-                        <td className="py-3.5 px-4 font-black font-mono text-rose-600 text-lg">
+                        <td className="py-2.5 px-3 font-black font-mono text-rose-600 text-sm">
                           ₹{t.taxAmount.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           {t.approvedBySuperAdmin ? (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 w-max">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 w-max">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               Approved by Admin
                             </span>
                           ) : t.approvalStatus === 'REJECTED' ? (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center gap-1 w-max">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center gap-1 w-max">
                               <XCircle className="w-3.5 h-3.5" />
                               Rejected by Admin
                             </span>
                           ) : (
-                            <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center gap-1 w-max animate-pulse">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center gap-1 w-max animate-pulse">
                               <Clock className="w-3.5 h-3.5" />
                               Awaiting Sign-off
                             </span>
@@ -1571,7 +1571,7 @@ export default function FinanceDashboardPage() {
                             <span className="block text-xs text-slate-400 mt-0.5">{t.approvedByName}</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           {t.paymentStatus === 'PAID' ? (
                             <div>
                               <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
@@ -1587,14 +1587,14 @@ export default function FinanceDashboardPage() {
                             </span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-2.5 px-3 text-right">
                           <div className="flex items-center justify-end gap-2">
                             {/* Super Admin Payment Approval Controls */}
                             {t.approvalStatus === 'PENDING' && (
                               <>
                                 <button
                                   onClick={() => handleSuperAdminTaxDecision(t.id, 'APPROVED')}
-                                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
+                                  className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
                                   title="Approve Tax Payment (Super Admin Authorization)"
                                 >
                                   Approve
@@ -1616,7 +1616,7 @@ export default function FinanceDashboardPage() {
                                   setSelectedTax(t);
                                   setIsPayTaxModalOpen(true);
                                 }}
-                                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center gap-1"
+                                className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center gap-1"
                               >
                                 <Receipt className="w-3.5 h-3.5" />
                                 <span>Execute Payment</span>
@@ -1635,30 +1635,30 @@ export default function FinanceDashboardPage() {
 
         {/* TAB 5: TASK DELEGATION */}
         {activeTab === 'tasks' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
                   Finance Department Hierarchical Task Assignment
                 </h2>
-                <p className="text-base text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Main Finance Manager delegates accounting, audit, and tax duties to Assistant and Associate managers
                 </p>
               </div>
               <button
                 onClick={() => setIsTaskModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl font-bold text-base bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
+                className="px-3 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>Delegate Finance Task</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {tasks.map((task) => (
                 <div
                   key={task.id}
-                  className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4"
+                  className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -1678,11 +1678,11 @@ export default function FinanceDashboardPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-base font-black text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       {task.title}
                     </h3>
                     {task.description && (
-                      <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                         {task.description}
                       </p>
                     )}
@@ -1737,13 +1737,13 @@ export default function FinanceDashboardPage() {
       {/* 1. Modal: Log Financial Performance Statement */}
       {isMetricModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-slate-900 dark:text-white">
                 Log Monthly Financial Performance
               </h3>
               <button onClick={() => setIsMetricModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -1869,13 +1869,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsMetricModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Save Performance Statement
                 </button>
@@ -1888,13 +1888,13 @@ export default function FinanceDashboardPage() {
       {/* 2. Modal: Submit Payroll Fund Release Request */}
       {isPayrollModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-slate-900 dark:text-white">
                 Submit Payroll Fund Release Request
               </h3>
               <button onClick={() => setIsPayrollModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -1977,7 +1977,7 @@ export default function FinanceDashboardPage() {
                   required
                   value={payrollCalculatedNet}
                   onChange={(e) => setPayrollCalculatedNet(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-emerald-500 font-mono font-black text-xl text-emerald-600 dark:text-emerald-400"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-emerald-500 font-mono font-black text-base text-emerald-600 dark:text-emerald-400"
                 />
               </div>
 
@@ -1998,13 +1998,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsPayrollModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Submit for Super Admin Sign-off
                 </button>
@@ -2017,13 +2017,13 @@ export default function FinanceDashboardPage() {
       {/* 3. Modal: Add Ledger Account */}
       {isLedgerModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-slate-900 dark:text-white">
                 Register Cash / Bank Ledger Account
               </h3>
               <button onClick={() => setIsLedgerModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -2119,13 +2119,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsLedgerModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Save Account Ledger
                 </button>
@@ -2138,16 +2138,16 @@ export default function FinanceDashboardPage() {
       {/* 4. Modal: Deposit / Withdraw / Transfer */}
       {isTransactionModalOpen && selectedLedger && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-black text-slate-900 dark:text-white">
                   Execute Ledger Transaction
                 </h3>
                 <span className="text-xs text-slate-500 font-bold">{selectedLedger.accountName}</span>
               </div>
               <button onClick={() => setIsTransactionModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -2192,7 +2192,7 @@ export default function FinanceDashboardPage() {
                   placeholder="50000"
                   value={txnAmount}
                   onChange={(e) => setTxnAmount(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-emerald-500 font-mono font-black text-xl text-emerald-600 dark:text-emerald-400"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-emerald-500 font-mono font-black text-base text-emerald-600 dark:text-emerald-400"
                 />
               </div>
 
@@ -2214,13 +2214,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTransactionModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Commit Transaction
                 </button>
@@ -2233,13 +2233,13 @@ export default function FinanceDashboardPage() {
       {/* 5. Modal: Configure Tax Record */}
       {isTaxModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-slate-900 dark:text-white">
                 Configure Statutory Tax Filing
               </h3>
               <button onClick={() => setIsTaxModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -2313,7 +2313,7 @@ export default function FinanceDashboardPage() {
                   placeholder="842000"
                   value={taxAmount}
                   onChange={(e) => setTaxAmount(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-rose-500 font-mono font-black text-xl text-rose-600 dark:text-rose-400"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-rose-500 font-mono font-black text-base text-rose-600 dark:text-rose-400"
                 />
               </div>
 
@@ -2334,13 +2334,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTaxModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Submit for Super Admin Sign-off
                 </button>
@@ -2353,23 +2353,23 @@ export default function FinanceDashboardPage() {
       {/* 6. Modal: Execute Tax Payment */}
       {isPayTaxModalOpen && selectedTax && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-black text-slate-900 dark:text-white">
                   Execute Statutory Tax Settlement
                 </h3>
                 <span className="text-xs text-slate-500 font-bold">{selectedTax.recordNumber}</span>
               </div>
               <button onClick={() => setIsPayTaxModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handlePayTax} className="space-y-4">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
                 <span className="text-xs font-bold text-slate-500 uppercase">Statutory Liability</span>
-                <p className="text-2xl font-black text-rose-600 font-mono">
+                <p className="text-lg font-black text-rose-600 font-mono">
                   ₹{selectedTax.taxAmount.toLocaleString()}
                 </p>
                 <span className="text-xs text-slate-400">
@@ -2414,13 +2414,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsPayTaxModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Confirm Tax Payment
                 </button>
@@ -2433,13 +2433,13 @@ export default function FinanceDashboardPage() {
       {/* 7. Modal: Delegate Finance Task */}
       {isTaskModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-slate-900 dark:text-white">
                 Delegate Finance Task
               </h3>
               <button onClick={() => setIsTaskModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -2518,13 +2518,13 @@ export default function FinanceDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsTaskModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
+                  className="px-3.5 py-1.5 rounded-xl font-bold border border-slate-300 dark:border-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="px-4 py-2.5 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
                 >
                   Assign Task
                 </button>

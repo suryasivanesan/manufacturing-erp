@@ -1026,14 +1026,14 @@ export default function UserManagementPage() {
     <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
           <Link href="/dashboard" className="flex items-center gap-3 hover:opacity-90 transition-opacity flex-wrap min-w-0">
-            <div className="p-2.5 rounded-2xl bg-blue-600 text-white shadow-md shrink-0">
-              <Factory className="w-6 h-6" />
+            <div className="p-2 rounded-xl bg-blue-600 text-white shadow-md shrink-0">
+              <Factory className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-600 dark:text-blue-400 whitespace-nowrap">
+                <span className="text-base sm:text-lg font-black tracking-tight text-blue-600 dark:text-blue-400 whitespace-nowrap">
                   {currentUser?.company?.name || 'Manufacturing Enterprise'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200 whitespace-nowrap shrink-0">
@@ -1046,10 +1046,10 @@ export default function UserManagementPage() {
             </div>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm sm:text-base font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
               title="Return to Plant Overview Dashboard"
             >
               <Factory className="w-4 h-4 text-blue-600 shrink-0" />
@@ -1058,7 +1058,7 @@ export default function UserManagementPage() {
 
             <Link
               href="/dashboard/roles"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-sm sm:text-base font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
               title="Launch Specialized Operations Workflow Hub"
             >
               <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
@@ -1067,7 +1067,7 @@ export default function UserManagementPage() {
 
             <Link
               href="/dashboard/super-admin"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-sm sm:text-base font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
               title="Super Admin Executive Control"
             >
               <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
@@ -1076,7 +1076,7 @@ export default function UserManagementPage() {
 
             <Link
               href="/dashboard/executive"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm sm:text-base font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
               title="Executive Leadership Portal"
             >
               <Award className="w-4 h-4 text-indigo-600 shrink-0" />
@@ -1086,7 +1086,7 @@ export default function UserManagementPage() {
             {currentUser ? (
               <div className="hidden sm:flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800 whitespace-nowrap shrink-0">
                 <div className="text-right">
-                  <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">
                     {currentUser.firstName} ({currentUser.role})
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -1097,7 +1097,7 @@ export default function UserManagementPage() {
             ) : (
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 <LogIn className="w-4 h-4 shrink-0" />
                 <span>Sign In</span>
@@ -1111,25 +1111,25 @@ export default function UserManagementPage() {
                 className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50 whitespace-nowrap shrink-0"
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
-                {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
               </button>
             )}
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Page Heading + Primary CTA */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-800 dark:text-blue-300 border border-blue-500/20 mb-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-800 dark:text-blue-300 border border-blue-500/20 mb-2">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
               <span>Tenant Scope: {companyCategory} &bull; {companySubCategory}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Workforce &amp; Role Governance
             </h2>
-            <p className="mt-1 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               Govern permissions across 10 core departments and specialized roles strictly pertinent to your registered {companySubCategory} facility.
             </p>
           </div>
@@ -1139,7 +1139,7 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('directory')}
-                className={`px-4 py-2 rounded-lg text-sm sm:text-base font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                   activeTab === 'directory'
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1151,7 +1151,7 @@ export default function UserManagementPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab(activeSpecializedTabKey)}
-                  className={`px-4 py-2 rounded-lg text-sm sm:text-base font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                     activeTab === activeSpecializedTabKey
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1163,7 +1163,7 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('matrix')}
-                className={`px-4 py-2 rounded-lg text-sm sm:text-base font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                   activeTab === 'matrix'
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1176,9 +1176,9 @@ export default function UserManagementPage() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-lg shadow-blue-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-4 h-4" />
               <span>Add Employee / Specialist</span>
             </button>
           </div>
@@ -1186,32 +1186,32 @@ export default function UserManagementPage() {
 
         {/* Feedback Banners */}
         {bannerSuccess && (
-          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-3 text-base">
+          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
               <span className="font-semibold">{bannerSuccess}</span>
             </div>
             <button type="button" onClick={() => setBannerSuccess(null)}>
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {bannerError && (
-          <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 flex items-center justify-between gap-3 text-base">
+          <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 flex items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 flex-shrink-0" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span className="font-semibold">{bannerError}</span>
             </div>
             <button type="button" onClick={() => setBannerError(null)}>
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Quick Filter Department Cards */}
         <section className="space-y-3">
-          <div className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Workforce Filter by Sector &amp; Department
           </div>
 
@@ -1222,19 +1222,19 @@ export default function UserManagementPage() {
                 setSelectedDepartment('ALL');
                 setSelectedDesignation('ALL');
               }}
-              className={`p-4 rounded-2xl border text-left transition-all ${
+              className={`p-4 rounded-xl border text-left transition-all ${
                 selectedDepartment === 'ALL' && selectedDesignation === 'ALL'
                   ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 ring-2 ring-blue-500/20'
                   : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                   {employees.length}
                 </span>
               </div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                 All Roles
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1247,19 +1247,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('DAIRY_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'DAIRY_SPECIALIZED'
                     ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/40 ring-2 ring-sky-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Droplet className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+                  <Droplet className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300">
                     {departmentCounts['DAIRY_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Dairy Specialists
                 </div>
                 <div className="text-xs text-sky-700 dark:text-sky-400 mt-0.5 font-semibold">
@@ -1272,19 +1272,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('AUTOMOBILE_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'AUTOMOBILE_SPECIALIZED'
                     ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 ring-2 ring-blue-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Car className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <Car className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">
                     {departmentCounts['AUTOMOBILE_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Automobile Specialists
                 </div>
                 <div className="text-xs text-blue-700 dark:text-blue-400 mt-0.5 font-semibold">
@@ -1297,19 +1297,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('ELECTRONICAL_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'ELECTRONICAL_SPECIALIZED'
                     ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <Cpu className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300">
                     {departmentCounts['ELECTRONICAL_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Electronical Specialists
                 </div>
                 <div className="text-xs text-indigo-700 dark:text-indigo-400 mt-0.5 font-semibold">
@@ -1322,19 +1322,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('ELECTRIC_EQUIPMENT_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'ELECTRIC_EQUIPMENT_SPECIALIZED'
                     ? 'border-amber-600 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Zap className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <Zap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                     {departmentCounts['ELECTRIC_EQUIPMENT_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Electric Equipment
                 </div>
                 <div className="text-xs text-amber-700 dark:text-amber-400 mt-0.5 font-semibold">
@@ -1347,19 +1347,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('CABLE_WIRE_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'CABLE_WIRE_SPECIALIZED'
                     ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Zap className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300">
                     {departmentCounts['CABLE_WIRE_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Cable Wire Specialists
                 </div>
                 <div className="text-xs text-indigo-700 dark:text-indigo-400 mt-0.5 font-semibold">
@@ -1372,19 +1372,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('TEXTILES_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'TEXTILES_SPECIALIZED'
                     ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300">
                     {departmentCounts['TEXTILES_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Textiles Specialists
                 </div>
                 <div className="text-xs text-indigo-700 dark:text-indigo-400 mt-0.5 font-semibold">
@@ -1397,19 +1397,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('JEWELLERY_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'JEWELLERY_SPECIALIZED'
                     ? 'border-amber-600 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                     {departmentCounts['JEWELLERY_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Jewellery Specialists
                 </div>
                 <div className="text-xs text-amber-700 dark:text-amber-400 mt-0.5 font-semibold">
@@ -1422,19 +1422,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('LEATHER_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'LEATHER_SPECIALIZED'
                     ? 'border-amber-700 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-600/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Award className="w-5 h-5 text-amber-700 dark:text-amber-400" />
+                  <Award className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                     {departmentCounts['LEATHER_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Leather Specialists
                 </div>
                 <div className="text-xs text-amber-800 dark:text-amber-400 mt-0.5 font-semibold">
@@ -1447,19 +1447,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('FURNITURE_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'FURNITURE_SPECIALIZED'
                     ? 'border-amber-800 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-700/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Flame className="w-5 h-5 text-amber-800 dark:text-amber-400" />
+                  <Flame className="w-4 h-4 text-amber-800 dark:text-amber-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300">
                     {departmentCounts['FURNITURE_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Furniture Specialists
                 </div>
                 <div className="text-xs text-amber-800 dark:text-amber-400 mt-0.5 font-semibold">
@@ -1472,19 +1472,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('PIPES_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'PIPES_SPECIALIZED'
                     ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 ring-2 ring-blue-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <Activity className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">
                     {departmentCounts['PIPES_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Pipes Specialists
                 </div>
                 <div className="text-xs text-blue-700 dark:text-blue-400 mt-0.5 font-semibold">
@@ -1497,19 +1497,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('RUBBER_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'RUBBER_SPECIALIZED'
                     ? 'border-orange-600 bg-orange-50/80 dark:bg-orange-950/40 ring-2 ring-orange-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Disc className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                  <Disc className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-300">
                     {departmentCounts['RUBBER_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Rubber Specialists
                 </div>
                 <div className="text-xs text-orange-700 dark:text-orange-400 mt-0.5 font-semibold">
@@ -1522,19 +1522,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('PAINT_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'PAINT_SPECIALIZED'
                     ? 'border-purple-600 bg-purple-50/80 dark:bg-purple-950/40 ring-2 ring-purple-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Palette className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                  <Palette className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300">
                     {departmentCounts['PAINT_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Paint Specialists
                 </div>
                 <div className="text-xs text-purple-700 dark:text-purple-400 mt-0.5 font-semibold">
@@ -1547,19 +1547,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('CHEMICAL_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'CHEMICAL_SPECIALIZED'
                     ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <FlaskConical className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <FlaskConical className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
                     {departmentCounts['CHEMICAL_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Chemical Specialists
                 </div>
                 <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5 font-semibold">
@@ -1572,19 +1572,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('GLASS_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'GLASS_SPECIALIZED'
                     ? 'border-cyan-600 bg-cyan-50/80 dark:bg-cyan-950/40 ring-2 ring-cyan-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Sparkles className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                  <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-100 dark:bg-cyan-900/60 text-cyan-800 dark:text-cyan-300">
                     {departmentCounts['GLASS_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Glass Specialists
                 </div>
                 <div className="text-xs text-cyan-700 dark:text-cyan-400 mt-0.5 font-semibold">
@@ -1597,19 +1597,19 @@ export default function UserManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDepartment('STEEL_SPECIALIZED')}
-                className={`p-4 rounded-2xl border text-left transition-all ${
+                className={`p-4 rounded-xl border text-left transition-all ${
                   selectedDepartment === 'STEEL_SPECIALIZED'
                     ? 'border-amber-600 bg-amber-50/80 dark:bg-amber-950/40 ring-2 ring-amber-500/20'
                     : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Scale className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <Scale className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                     {departmentCounts['STEEL_SPECIALIZED'] || 0}
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   Steel Specialists
                 </div>
                 <div className="text-xs text-amber-700 dark:text-amber-400 mt-0.5 font-semibold">
@@ -1628,19 +1628,19 @@ export default function UserManagementPage() {
                   onClick={() =>
                     setSelectedDepartment(isSelected ? 'ALL' : dept.key)
                   }
-                  className={`p-4 rounded-2xl border text-left transition-all ${
+                  className={`p-4 rounded-xl border text-left transition-all ${
                     isSelected
                       ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 ring-2 ring-blue-500/20'
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <Icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    <Icon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       {departmentCounts[dept.key] || 0}
                     </span>
                   </div>
-                  <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                     {dept.shortLabel}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -1654,22 +1654,22 @@ export default function UserManagementPage() {
 
         {/* VIEW 1: EMPLOYEE DIRECTORY */}
         {activeTab === 'directory' ? (
-          <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
             {/* Search & Filter Toolbar */}
-            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+            <div className="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by name, email, specialized role or code..."
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                   <SlidersHorizontal className="w-4 h-4" />
                   <span>Showing {filteredEmployees.length} personnel</span>
                 </div>
@@ -1680,24 +1680,24 @@ export default function UserManagementPage() {
             {isLoading ? (
               <div className="p-16 flex flex-col items-center justify-center gap-3 text-slate-500">
                 <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-                <p className="text-base font-semibold">Loading workforce directory...</p>
+                <p className="text-sm font-semibold">Loading workforce directory...</p>
               </div>
             ) : filteredEmployees.length === 0 ? (
               <div className="p-16 text-center text-slate-500 space-y-2">
-                <Users className="w-10 h-10 mx-auto text-slate-400" />
-                <p className="text-lg font-bold">No employees match this filter</p>
-                <p className="text-sm">Try clearing your search query or department selection</p>
+                <Users className="w-8 h-8 mx-auto text-slate-400" />
+                <p className="text-sm font-bold">No employees match this filter</p>
+                <p className="text-xs">Try clearing your search query or department selection</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 text-sm uppercase tracking-wider font-extrabold">
-                      <th className="py-4 px-6">Employee</th>
-                      <th className="py-4 px-6">Department</th>
-                      <th className="py-4 px-6">Position &amp; Role</th>
-                      <th className="py-4 px-6">Status</th>
-                      <th className="py-4 px-6 text-right">Actions</th>
+                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-extrabold">
+                      <th className="py-2.5 px-4">Employee</th>
+                      <th className="py-2.5 px-4">Department</th>
+                      <th className="py-2.5 px-4">Position &amp; Role</th>
+                      <th className="py-2.5 px-4">Status</th>
+                      <th className="py-2.5 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1720,16 +1720,16 @@ export default function UserManagementPage() {
                           key={emp.id}
                           className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
                         >
-                          <td className="py-4 px-6">
+                          <td className="py-2.5 px-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-black text-base flex items-center justify-center flex-shrink-0">
+                              <div className="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-black text-sm flex items-center justify-center flex-shrink-0">
                                 {emp.firstName?.charAt(0) || 'E'}
                               </div>
                               <div>
-                                <div className="text-base font-extrabold text-slate-900 dark:text-white">
+                                <div className="text-sm font-extrabold text-slate-900 dark:text-white">
                                   {emp.firstName} {emp.lastName || ''}
                                 </div>
-                                <div className="text-sm text-slate-500 dark:text-slate-400">
+                                <div className="text-xs text-slate-500 dark:text-slate-400">
                                   {emp.email}
                                 </div>
                                 {emp.employeeCode && (
@@ -1741,20 +1741,20 @@ export default function UserManagementPage() {
                             </div>
                           </td>
 
-                          <td className="py-4 px-6">
+                          <td className="py-2.5 px-4">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border ${deptStyle}`}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${deptStyle}`}
                             >
                               <DeptIcon className="w-3.5 h-3.5" />
                               <span>{emp.department}</span>
                             </span>
                           </td>
 
-                          <td className="py-4 px-6">
+                          <td className="py-2.5 px-4">
                             {specializedRoleMatch ? (
                               <div className="space-y-1">
                                 <span
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black border ${specializedRoleMatch.badgeStyle}`}
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black border ${specializedRoleMatch.badgeStyle}`}
                                 >
                                   {SpecIcon && <SpecIcon className="w-3.5 h-3.5" />}
                                   <span>{specializedRoleMatch.shortBadge}</span>
@@ -1768,7 +1768,7 @@ export default function UserManagementPage() {
                               </div>
                             ) : (
                               <div>
-                                <div className="text-base font-bold text-slate-900 dark:text-white">
+                                <div className="text-sm font-bold text-slate-900 dark:text-white">
                                   {DESIGNATION_LABELS[emp.designation] || emp.designation}
                                 </div>
                                 <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -1778,9 +1778,9 @@ export default function UserManagementPage() {
                             )}
                           </td>
 
-                          <td className="py-4 px-6">
+                          <td className="py-2.5 px-4">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold ${
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                 emp.isActive
                                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                                   : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -1795,12 +1795,12 @@ export default function UserManagementPage() {
                             </span>
                           </td>
 
-                          <td className="py-4 px-6 text-right">
+                          <td className="py-2.5 px-4 text-right">
                             <div className="inline-flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => openEditModal(emp)}
-                                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                                 title="Edit Role & Department"
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -1809,7 +1809,7 @@ export default function UserManagementPage() {
                               <button
                                 type="button"
                                 onClick={() => handleToggleStatus(emp)}
-                                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-300 hover:text-amber-600 transition-colors"
+                                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-300 hover:text-amber-600 transition-colors"
                                 title={emp.isActive ? 'Suspend Account' : 'Activate Account'}
                               >
                                 <Power className="w-4 h-4" />
@@ -1818,7 +1818,7 @@ export default function UserManagementPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteEmployee(emp)}
-                                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 transition-colors"
+                                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 transition-colors"
                                 title="Remove Employee"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1835,24 +1835,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'dairy_roles' ? (
           /* VIEW: FOOD MANUFACTURING / DAIRY PRODUCTS SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {DAIRY_SPECIALIZED_ROLES.map((dairyRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[dairyRole.role] || Droplet;
               return (
                 <div
                   key={dairyRole.role}
-                  className="rounded-3xl border border-sky-300/80 dark:border-sky-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-sky-300/80 dark:border-sky-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-sky-500/15 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-sky-500/15 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                           {dairyRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {dairyRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1862,7 +1862,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {dairyRole.description}
                   </p>
 
@@ -1873,7 +1873,7 @@ export default function UserManagementPage() {
                     {dairyRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -1889,7 +1889,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('DAIRY');
                         handleSelectSpecializedRole(dairyRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -1908,24 +1908,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'automobile_roles' ? (
           /* VIEW: ENGINEERING, MACHINERY AND ELECTRONICS / AUTOMOBILES SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {AUTOMOBILE_SPECIALIZED_ROLES.map((autoRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[autoRole.role] || Car;
               return (
                 <div
                   key={autoRole.role}
-                  className="rounded-3xl border border-blue-300/80 dark:border-blue-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-blue-300/80 dark:border-blue-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                           {autoRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {autoRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1935,7 +1935,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {autoRole.description}
                   </p>
 
@@ -1946,7 +1946,7 @@ export default function UserManagementPage() {
                     {autoRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -1962,7 +1962,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('AUTOMOBILE');
                         handleSelectSpecializedRole(autoRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -1981,24 +1981,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'electronical_roles' ? (
           /* VIEW: ENGINEERING, MACHINERY AND ELECTRONICS / ELECTRONICAL SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {ELECTRONICAL_SPECIALIZED_ROLES.map((elecRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[elecRole.role] || Cpu;
               return (
                 <div
                   key={elecRole.role}
-                  className="rounded-3xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                           {elecRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {elecRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2008,7 +2008,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {elecRole.description}
                   </p>
 
@@ -2019,7 +2019,7 @@ export default function UserManagementPage() {
                     {elecRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2035,7 +2035,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('ELECTRONICAL');
                         handleSelectSpecializedRole(elecRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2054,24 +2054,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'electric_equipment_roles' ? (
           /* VIEW: ENGINEERING, MACHINERY AND ELECTRONICS / ELECTRIC EQUIPMENT SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {ELECTRIC_EQUIPMENT_SPECIALIZED_ROLES.map((eqRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[eqRole.role] || Zap;
               return (
                 <div
                   key={eqRole.role}
-                  className="rounded-3xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                           {eqRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {eqRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2081,7 +2081,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {eqRole.description}
                   </p>
 
@@ -2092,7 +2092,7 @@ export default function UserManagementPage() {
                     {eqRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2108,7 +2108,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('ELECTRIC_EQUIPMENT');
                         handleSelectSpecializedRole(eqRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2127,24 +2127,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'cable_wire_roles' ? (
           /* VIEW: ENGINEERING, MACHINERY AND ELECTRONICS / CABLE WIRE SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {CABLE_WIRE_SPECIALIZED_ROLES.map((cwRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[cwRole.role] || Zap;
               return (
                 <div
                   key={cwRole.role}
-                  className="rounded-3xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                           {cwRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {cwRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2154,7 +2154,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {cwRole.description}
                   </p>
 
@@ -2165,7 +2165,7 @@ export default function UserManagementPage() {
                     {cwRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2181,7 +2181,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('CABLE_WIRE');
                         handleSelectSpecializedRole(cwRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2200,24 +2200,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'textiles_roles' ? (
           /* VIEW: CONSUMER GOODS / TEXTILES SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {TEXTILES_SPECIALIZED_ROLES.map((txtRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[txtRole.role] || Layers;
               return (
                 <div
                   key={txtRole.role}
-                  className="rounded-3xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-indigo-300/80 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                           {txtRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {txtRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2227,7 +2227,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {txtRole.description}
                   </p>
 
@@ -2238,7 +2238,7 @@ export default function UserManagementPage() {
                     {txtRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2254,7 +2254,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('TEXTILES');
                         handleSelectSpecializedRole(txtRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2273,24 +2273,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'jewellery_roles' ? (
           /* VIEW: CONSUMER GOODS / JEWELLERY SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {JEWELLERY_SPECIALIZED_ROLES.map((jwlRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[jwlRole.role] || Sparkles;
               return (
                 <div
                   key={jwlRole.role}
-                  className="rounded-3xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                           {jwlRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {jwlRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2300,7 +2300,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {jwlRole.description}
                   </p>
 
@@ -2311,7 +2311,7 @@ export default function UserManagementPage() {
                     {jwlRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2327,7 +2327,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('JEWELLERY');
                         handleSelectSpecializedRole(jwlRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2346,24 +2346,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'leather_roles' ? (
           /* VIEW: CONSUMER GOODS / LEATHER SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {LEATHER_SPECIALIZED_ROLES.map((lthRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[lthRole.role] || Award;
               return (
                 <div
                   key={lthRole.role}
-                  className="rounded-3xl border border-amber-400/80 dark:border-amber-700/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-amber-400/80 dark:border-amber-700/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-amber-600/15 dark:bg-amber-600/20 text-amber-700 dark:text-amber-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-amber-600/15 dark:bg-amber-600/20 text-amber-700 dark:text-amber-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                           {lthRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {lthRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2373,7 +2373,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {lthRole.description}
                   </p>
 
@@ -2384,7 +2384,7 @@ export default function UserManagementPage() {
                     {lthRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2400,7 +2400,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('LEATHER');
                         handleSelectSpecializedRole(lthRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2419,24 +2419,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'furniture_roles' ? (
           /* VIEW: CONSUMER GOODS / FURNITURE SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {FURNITURE_SPECIALIZED_ROLES.map((furnRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[furnRole.role] || Flame;
               return (
                 <div
                   key={furnRole.role}
-                  className="rounded-3xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-amber-600/15 dark:bg-amber-600/20 text-amber-800 dark:text-amber-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-amber-600/15 dark:bg-amber-600/20 text-amber-800 dark:text-amber-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                           {furnRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {furnRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2446,7 +2446,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {furnRole.description}
                   </p>
 
@@ -2457,7 +2457,7 @@ export default function UserManagementPage() {
                     {furnRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2473,7 +2473,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('FURNITURE');
                         handleSelectSpecializedRole(furnRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2492,24 +2492,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'pipes_roles' ? (
           /* VIEW: CHEMICAL INDUSTRIES / PIPES SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {PIPES_SPECIALIZED_ROLES.map((pirRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[pirRole.role] || Activity;
               return (
                 <div
                   key={pirRole.role}
-                  className="rounded-3xl border border-blue-300/80 dark:border-blue-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-blue-300/80 dark:border-blue-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                           {pirRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {pirRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2519,7 +2519,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {pirRole.description}
                   </p>
 
@@ -2530,7 +2530,7 @@ export default function UserManagementPage() {
                     {pirRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2546,7 +2546,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('PIPES');
                         handleSelectSpecializedRole(pirRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2565,24 +2565,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'rubber_roles' ? (
           /* VIEW: RUBBER & TYRE SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {RUBBER_SPECIALIZED_ROLES.map((rRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[rRole.role] || Disc;
               return (
                 <div
                   key={rRole.role}
-                  className="rounded-3xl border border-orange-300/80 dark:border-orange-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-orange-300/80 dark:border-orange-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-orange-500/15 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-orange-500/15 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
                           {rRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {rRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2592,7 +2592,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {rRole.description}
                   </p>
 
@@ -2603,7 +2603,7 @@ export default function UserManagementPage() {
                     {rRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-orange-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2619,7 +2619,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('RUBBER');
                         handleSelectSpecializedRole(rRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-xs font-bold hover:bg-orange-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-xs font-bold hover:bg-orange-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2638,24 +2638,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'paint_roles' ? (
           /* VIEW: PAINT & COATINGS SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {PAINT_SPECIALIZED_ROLES.map((pRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[pRole.role] || Palette;
               return (
                 <div
                   key={pRole.role}
-                  className="rounded-3xl border border-purple-300/80 dark:border-purple-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-purple-300/80 dark:border-purple-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-purple-500/15 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-purple-500/15 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
                           {pRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {pRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2665,7 +2665,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {pRole.description}
                   </p>
 
@@ -2676,7 +2676,7 @@ export default function UserManagementPage() {
                     {pRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2687,7 +2687,7 @@ export default function UserManagementPage() {
                   <div className="pt-2">
                     <Link
                       href="/dashboard/roles"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-purple-600 dark:text-purple-400 hover:underline"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline"
                     >
                       <span>Simulate live {pRole.title} workflow</span>
                       <ArrowRight className="w-4 h-4" />
@@ -2699,24 +2699,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'chemical_roles' ? (
           /* VIEW 2: PROCESS & CHEMICAL PRODUCTION SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {CHEMICAL_SPECIALIZED_ROLES.map((cRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[cRole.role] || FlaskConical;
               return (
                 <div
                   key={cRole.role}
-                  className="rounded-3xl border border-emerald-300/80 dark:border-emerald-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-emerald-300/80 dark:border-emerald-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                           {cRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {cRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2726,7 +2726,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {cRole.description}
                   </p>
 
@@ -2737,7 +2737,7 @@ export default function UserManagementPage() {
                     {cRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2748,7 +2748,7 @@ export default function UserManagementPage() {
                   <div className="pt-2">
                     <Link
                       href="/dashboard/roles"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
                       <span>Simulate live {cRole.title} workflow</span>
                       <ArrowRight className="w-4 h-4" />
@@ -2760,24 +2760,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'glass_roles' ? (
           /* VIEW 2: GLASS & CERAMIC PRODUCTION SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {GLASS_SPECIALIZED_ROLES.map((gRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[gRole.role] || Sparkles;
               return (
                 <div
                   key={gRole.role}
-                  className="rounded-3xl border border-cyan-300/80 dark:border-cyan-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-cyan-300/80 dark:border-cyan-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-cyan-500/15 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-cyan-500/15 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
                           {gRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {gRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2787,7 +2787,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {gRole.description}
                   </p>
 
@@ -2798,7 +2798,7 @@ export default function UserManagementPage() {
                     {gRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2809,7 +2809,7 @@ export default function UserManagementPage() {
                   <div className="pt-2">
                     <Link
                       href="/dashboard/roles"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
                     >
                       <span>Simulate {gRole.title} operations</span>
                       <ArrowRight className="w-4 h-4" />
@@ -2821,24 +2821,24 @@ export default function UserManagementPage() {
           </section>
         ) : activeTab === 'steel_roles' ? (
           /* VIEW 3: STEEL & HEAVY METALS SPECIALIZED ROLES */
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {STEEL_SPECIALIZED_ROLES.map((sRole) => {
               const RoleIcon = SPECIALIZED_ROLE_ICONS[sRole.role] || Scale;
               return (
                 <div
                   key={sRole.role}
-                  className="rounded-3xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-5"
+                  className="rounded-2xl border border-amber-300/80 dark:border-amber-800/70 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
-                        <RoleIcon className="w-7 h-7" />
+                      <div className="p-2.5 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
+                        <RoleIcon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                           {sRole.subCategory}
                         </div>
-                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                           {sRole.title}
                         </h3>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2848,7 +2848,7 @@ export default function UserManagementPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
                     {sRole.description}
                   </p>
 
@@ -2859,7 +2859,7 @@ export default function UserManagementPage() {
                     {sRole.functions.map((fn, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-sm"
+                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs"
                       >
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                         <span className="text-slate-800 dark:text-slate-200 font-medium">{fn}</span>
@@ -2870,7 +2870,7 @@ export default function UserManagementPage() {
                   <div className="pt-2">
                     <Link
                       href="/dashboard/roles"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline"
                     >
                       <span>Simulate live {sRole.title} workflow</span>
                       <ArrowRight className="w-4 h-4" />
@@ -2882,24 +2882,24 @@ export default function UserManagementPage() {
           </section>
         ) : (
           /* VIEW 4: 10-DEPARTMENT MATRIX */
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {MANUFACTURING_DEPARTMENTS.map((dept) => {
               const Icon = DEPARTMENT_ICONS[dept.key];
               return (
                 <div
                   key={dept.key}
-                  className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-lg space-y-4"
+                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-lg space-y-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="p-3 rounded-2xl bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
-                        <Icon className="w-6 h-6" />
+                      <div className="p-2.5 rounded-xl bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                           {dept.label}
                         </h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           {dept.description}
                         </p>
                       </div>
@@ -2910,12 +2910,12 @@ export default function UserManagementPage() {
                     {dept.allowedDesignations.map((lvl) => (
                       <div
                         key={lvl}
-                        className="p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40"
+                        className="p-2.5.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40"
                       >
-                        <div className="text-sm font-bold text-blue-700 dark:text-blue-400">
+                        <div className="text-xs font-bold text-blue-700 dark:text-blue-400">
                           {DESIGNATION_LABELS[lvl] || lvl}
                         </div>
-                        <div className="text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300 mt-0.5">
                           {dept.permissionsByLevel[lvl] || 'Departmental operational execution and management authority'}
                         </div>
                       </div>
@@ -2931,13 +2931,13 @@ export default function UserManagementPage() {
       {/* Add / Edit Employee & Specialized Role Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                   {editingEmployee ? 'Update Department & Specialized Role' : 'Onboard Employee & Assign Role'}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Configure department hierarchy, Paint &amp; Coatings, Chemical, Glass &amp; Ceramic roles, or Steel operations
                 </p>
               </div>
@@ -2946,20 +2946,20 @@ export default function UserManagementPage() {
                 onClick={() => setIsModalOpen(false)}
                 className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             {formErrors.submit && (
-              <div className="mt-5 p-4 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 flex items-center gap-3 text-base">
-                <AlertCircle className="w-5 h-5 flex-shrink-0" />
+              <div className="mt-5 p-4 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 flex items-center gap-3 text-sm">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{formErrors.submit}</span>
               </div>
             )}
 
-            <form onSubmit={handleModalSubmit} className="mt-6 space-y-5">
+            <form onSubmit={handleModalSubmit} className="mt-6 space-y-3.5">
               {/* Sector Position Category Selector (Strictly Scoped to Tenant Sub-Category) */}
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Role Governance Scope:
@@ -2974,7 +2974,7 @@ export default function UserManagementPage() {
                     <button
                       type="button"
                       onClick={() => handleSelectSpecializedCategory(activeSectorCode)}
-                      className={`py-2.5 px-4 rounded-xl text-sm font-extrabold border transition-all flex items-center justify-center gap-2 ${
+                      className={`py-2.5 px-4 rounded-xl text-xs font-extrabold border transition-all flex items-center justify-center gap-2 ${
                         formSpecializedCategory === activeSectorCode
                           ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 ring-2 ring-blue-500/20'
                           : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -2987,7 +2987,7 @@ export default function UserManagementPage() {
                   <button
                     type="button"
                     onClick={() => handleSelectSpecializedCategory('NONE')}
-                    className={`py-2.5 px-4 rounded-xl text-sm font-extrabold border transition-all flex items-center justify-center gap-2 ${
+                    className={`py-2.5 px-4 rounded-xl text-xs font-extrabold border transition-all flex items-center justify-center gap-2 ${
                       formSpecializedCategory === 'NONE'
                         ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 ring-2 ring-blue-500/20'
                         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -3002,26 +3002,26 @@ export default function UserManagementPage() {
               {/* Basic Employee Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     First Name <span className="text-red-500">*</span>
                   </label>
                   <div className="relative flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50">
-                    <User className="w-5 h-5 text-slate-400 ml-3.5" />
+                    <User className="w-4 h-4 text-slate-400 ml-3.5" />
                     <input
                       type="text"
                       value={formFirstName}
                       onChange={(e) => setFormFirstName(e.target.value)}
                       placeholder="First name"
-                      className="w-full px-3 py-3 text-base bg-transparent focus:outline-none"
+                      className="w-full px-3 py-3 text-sm bg-transparent focus:outline-none"
                     />
                   </div>
                   {formErrors.firstName && (
-                    <p className="mt-1 text-sm text-red-500 font-medium">{formErrors.firstName}</p>
+                    <p className="mt-1 text-xs text-red-500 font-medium">{formErrors.firstName}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     Last Name
                   </label>
                   <input
@@ -3029,7 +3029,7 @@ export default function UserManagementPage() {
                     value={formLastName}
                     onChange={(e) => setFormLastName(e.target.value)}
                     placeholder="Last name"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   />
                 </div>
               </div>
@@ -3037,36 +3037,36 @@ export default function UserManagementPage() {
               {!editingEmployee && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                       Corporate Email <span className="text-red-500">*</span>
                     </label>
                     <div className="relative flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50">
-                      <Mail className="w-5 h-5 text-slate-400 ml-3.5" />
+                      <Mail className="w-4 h-4 text-slate-400 ml-3.5" />
                       <input
                         type="email"
                         value={formEmail}
                         onChange={(e) => setFormEmail(e.target.value)}
                         placeholder="employee@plant-enterprise.com"
-                        className="w-full px-3 py-3 text-base bg-transparent focus:outline-none"
+                        className="w-full px-3 py-3 text-sm bg-transparent focus:outline-none"
                       />
                     </div>
                     {formErrors.email && (
-                      <p className="mt-1 text-sm text-red-500 font-medium">{formErrors.email}</p>
+                      <p className="mt-1 text-xs text-red-500 font-medium">{formErrors.email}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                       Initial Password <span className="text-red-500">*</span>
                     </label>
                     <div className="relative flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50">
-                      <Lock className="w-5 h-5 text-slate-400 ml-3.5" />
+                      <Lock className="w-4 h-4 text-slate-400 ml-3.5" />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         value={formPassword}
                         onChange={(e) => setFormPassword(e.target.value)}
                         placeholder="Min 6 chars"
-                        className="w-full px-3 py-3 text-base bg-transparent focus:outline-none"
+                        className="w-full px-3 py-3 text-sm bg-transparent focus:outline-none"
                       />
                       <button
                         type="button"
@@ -3074,11 +3074,11 @@ export default function UserManagementPage() {
                         className="pr-3 text-slate-400 hover:text-slate-600"
                         tabIndex={-1}
                       >
-                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                     {formErrors.password && (
-                      <p className="mt-1 text-sm text-red-500 font-medium">{formErrors.password}</p>
+                      <p className="mt-1 text-xs text-red-500 font-medium">{formErrors.password}</p>
                     )}
                   </div>
                 </div>
@@ -3088,7 +3088,7 @@ export default function UserManagementPage() {
               {formSpecializedCategory !== 'NONE' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-base font-semibold text-slate-800 dark:text-slate-200">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
                       Select {companySubCategory} Specialized Position <span className="text-red-500">*</span>
                     </label>
                     <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
@@ -3104,7 +3104,7 @@ export default function UserManagementPage() {
                           key={roleMeta.role}
                           type="button"
                           onClick={() => handleSelectSpecializedRole(roleMeta.role)}
-                          className={`p-3.5 rounded-2xl border text-left transition-all ${
+                          className={`p-2.5.5 rounded-xl border text-left transition-all ${
                             isSelected
                               ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 ring-2 ring-blue-500/20'
                               : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300'
@@ -3114,7 +3114,7 @@ export default function UserManagementPage() {
                             <div className="p-2 rounded-xl bg-blue-500/15 text-blue-600">
                               <RoleIcon className="w-4 h-4" />
                             </div>
-                            <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                            <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                               {roleMeta.title}
                             </div>
                           </div>
@@ -3130,7 +3130,7 @@ export default function UserManagementPage() {
               {formSpecializedCategory === 'NONE' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                       Department <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -3144,7 +3144,7 @@ export default function UserManagementPage() {
                           setFormDesignation('MANAGER');
                         }
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-base focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-sm focus:outline-none"
                     >
                       {MANUFACTURING_DEPARTMENTS.map((d) => (
                         <option key={d.key} value={d.key}>
@@ -3155,13 +3155,13 @@ export default function UserManagementPage() {
                   </div>
 
                   <div>
-                    <label className="block text-base font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                       Management Level <span className="text-red-500">*</span>
                     </label>
                     <select
                       value={formDesignation}
                       onChange={(e) => setFormDesignation(e.target.value as DesignationKey)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-base focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 text-sm focus:outline-none"
                     >
                       {formDepartment === 'EXECUTIVE' ? (
                         <>
@@ -3193,16 +3193,16 @@ export default function UserManagementPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-base font-bold transition-all shadow-lg shadow-blue-600/20 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-all shadow-lg shadow-blue-600/20 disabled:opacity-50"
                 >
-                  {isSubmitting && <Loader2 className="w-5 h-5 animate-spin" />}
+                  {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>{editingEmployee ? 'Save Changes' : 'Confirm Onboarding'}</span>
                 </button>
               </div>

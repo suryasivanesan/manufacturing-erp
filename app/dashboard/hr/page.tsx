@@ -617,42 +617,42 @@ export default function HrDashboardPage() {
     <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-blue-600 text-white font-medium shadow-2xl animate-in fade-in slide-in-from-top duration-300">
-          <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
-          <span className="text-base">{toastMessage}</span>
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-3.5 py-2 rounded-xl bg-blue-600 text-white font-medium shadow-2xl animate-in fade-in slide-in-from-top duration-300">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+          <span className="text-sm">{toastMessage}</span>
         </div>
       )}
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <Link
               href="/dashboard"
               className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
               title="Return to Dashboard"
             >
-              <ArrowLeft className="w-5 h-5 shrink-0" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
             </Link>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-600 dark:text-blue-400 whitespace-nowrap">
+                <span className="text-base sm:text-lg font-black tracking-tight text-blue-600 dark:text-blue-400 whitespace-nowrap">
                   {companyName || 'Enterprise ERP'}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-violet-500/10 text-violet-700 dark:text-violet-400 border border-violet-500/20 uppercase whitespace-nowrap shrink-0">
                   Human Resources &amp; Labor Welfare Hub
                 </span>
               </div>
-              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Company-Scoped Workforce Lifecycle, Biometric Attendance, Statutory Compliance &amp; EHS
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/dashboard/users"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 text-sm font-bold shadow-sm whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 text-xs font-bold shadow-sm whitespace-nowrap shrink-0"
             >
               <Users className="w-4 h-4 text-blue-600 shrink-0" />
               <span>User Directory</span>
@@ -665,7 +665,7 @@ export default function HrDashboardPage() {
                 className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
-                {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
               </button>
             )}
           </div>
@@ -673,12 +673,12 @@ export default function HrDashboardPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Company Isolation Badge */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Company-Scoped HR Portal
               </span>
@@ -687,26 +687,26 @@ export default function HrDashboardPage() {
                 Zero Cross-Tenant Data Leakage
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
               Manufacturing HR &amp; Industrial Workforce Portal
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
               6 Core Pillars: Manpower Requisition, Biometric Shift Attendance, PF/ESI &amp; Factory Act Compliance, Safety PPE Issuance, Technical OJT Certification, and Floor Grievance Redressal.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div className="p-3 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300">
-              <Building2 className="w-6 h-6" />
+            <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300">
+              <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <div className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <span>{companyName}</span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-violet-600 text-white font-semibold">
                   HR Authorized
                 </span>
               </div>
-              <div className="text-sm text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
+              <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
                 <span className="font-medium text-slate-800 dark:text-slate-200">{tenantSubCategory}</span>
                 <span>&bull;</span>
                 <span>Company ID Isolated</span>
@@ -716,11 +716,11 @@ export default function HrDashboardPage() {
         </div>
 
         {/* Operational Navigation Tabs */}
-        <div className="flex items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setHrTab('recruitment')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'recruitment'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -732,7 +732,7 @@ export default function HrDashboardPage() {
           <button
             type="button"
             onClick={() => setHrTab('attendance')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'attendance'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -744,7 +744,7 @@ export default function HrDashboardPage() {
           <button
             type="button"
             onClick={() => setHrTab('compliance')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'compliance'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -756,7 +756,7 @@ export default function HrDashboardPage() {
           <button
             type="button"
             onClick={() => setHrTab('safety')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'safety'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -768,7 +768,7 @@ export default function HrDashboardPage() {
           <button
             type="button"
             onClick={() => setHrTab('training')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'training'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -780,7 +780,7 @@ export default function HrDashboardPage() {
           <button
             type="button"
             onClick={() => setHrTab('relations')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-base font-bold transition-all whitespace-nowrap shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
               hrTab === 'relations'
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -795,40 +795,40 @@ export default function HrDashboardPage() {
         {/* TAB 1: MANPOWER PLANNING & RECRUITMENT */}
         {/* ================================================================= */}
         {hrTab === 'recruitment' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Active Requisitions</span>
-                  <UserPlus className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Active Requisitions</span>
+                  <UserPlus className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {recruitmentList.filter((r) => r.status !== 'HIRED').length} Openings
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Across Production, Quality &amp; Maintenance
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Positions Demand</span>
-                  <Users className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Positions Demand</span>
+                  <Users className="w-4 h-4 text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+                <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
                   {recruitmentList.reduce((sum, r) => sum + r.positionsCount, 0)} Headcount
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Budgeted manpower requirement
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Trade Test Pass Rate</span>
-                  <Award className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Trade Test Pass Rate</span>
+                  <Award className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {recruitmentList.filter((r) => r.interviewScore != null).length > 0
                     ? `${(
                         (recruitmentList.reduce((sum, r) => sum + (r.interviewScore || 0), 0) /
@@ -837,17 +837,17 @@ export default function HrDashboardPage() {
                       ).toFixed(1)}% SCORE`
                     : '0.0% SCORE'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Skill-based shopfloor technical evaluation
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">KYC Verification</span>
-                  <ShieldCheck className="w-5 h-5 text-purple-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">KYC Verification</span>
+                  <ShieldCheck className="w-4 h-4 text-purple-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-purple-600">
+                <div className="text-xl sm:text-2xl font-black text-purple-600">
                   {recruitmentList.length > 0
                     ? `${Math.round(
                         (recruitmentList.filter((r) => r.backgroundVerificationStatus === 'VERIFIED').length /
@@ -856,7 +856,7 @@ export default function HrDashboardPage() {
                       )}% COMPLIANT`
                     : '0% COMPLIANT'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Aadhaar, address &amp; police verification
                 </p>
               </div>
@@ -864,69 +864,69 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Manpower Planning &amp; Candidate Recruitment Register
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Track hiring requisitions, staffing agency allocations, technical trade interview scores, and joining formalities.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewRecruitmentModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ New Requisition</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Requisition / Job Title</th>
-                    <th className="py-4 px-5">Department &amp; Vacancies</th>
-                    <th className="py-4 px-5">Candidate / Contact</th>
-                    <th className="py-4 px-5">Trade Test Score</th>
-                    <th className="py-4 px-5">Background Verification</th>
-                    <th className="py-4 px-5">Formalities</th>
-                    <th className="py-4 px-5">Status</th>
-                    <th className="py-4 px-5 text-right">Actions</th>
+                    <th className="py-2.5 px-3.5">Requisition / Job Title</th>
+                    <th className="py-2.5 px-3.5">Department &amp; Vacancies</th>
+                    <th className="py-2.5 px-3.5">Candidate / Contact</th>
+                    <th className="py-2.5 px-3.5">Trade Test Score</th>
+                    <th className="py-2.5 px-3.5">Background Verification</th>
+                    <th className="py-2.5 px-3.5">Formalities</th>
+                    <th className="py-2.5 px-3.5">Status</th>
+                    <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {recruitmentList.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={8} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No active requisitions recorded. Click &quot;+ New Requisition&quot; to begin.
                       </td>
                     </tr>
                   ) : recruitmentList.map((r) => (
                     <tr key={r.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{r.jobTitle}</div>
-                        <div className="text-sm font-mono text-slate-500">{r.requisitionCode} &bull; Agency: {r.hiringAgency || 'Direct'}</div>
+                        <div className="text-xs font-mono text-slate-500">{r.requisitionCode} &bull; Agency: {r.hiringAgency || 'Direct'}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                      <td className="py-2.5 px-3.5">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                           {r.department} &bull; {r.positionsCount} {r.positionsCount > 1 ? 'Positions' : 'Position'}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{r.candidateName || 'Pending Allocation'}</div>
                         <div className="text-xs font-mono text-slate-500">{r.candidatePhone} &bull; {r.candidateEmail}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         {r.interviewScore ? (
                           <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
                             {r.interviewScore} / 10.0 (PASSED)
                           </span>
                         ) : (
-                          <span className="text-sm text-slate-400">Interview Scheduled</span>
+                          <span className="text-xs text-slate-400">Interview Scheduled</span>
                         )}
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                           r.backgroundVerificationStatus === 'VERIFIED'
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -935,24 +935,24 @@ export default function HrDashboardPage() {
                           {r.backgroundVerificationStatus}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs font-medium text-slate-700 dark:text-slate-300">
                           {r.joiningFormalitiesStatus.replace(/_/g, ' ')}
                         </div>
                         {r.offeredSalary && (
                           <div className="text-xs font-mono font-bold text-emerald-600">₹{r.offeredSalary.toLocaleString()} / mo</div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200">
                           {r.status}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         <button
                           type="button"
                           onClick={() => handleAdvanceRecruitmentStatus(r.id)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
                           <span>Advance</span>
@@ -970,14 +970,14 @@ export default function HrDashboardPage() {
         {/* TAB 2: TIME, ATTENDANCE & SHIFT PAYROLL */}
         {/* ================================================================= */}
         {hrTab === 'attendance' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Biometric Present Rate</span>
-                  <Clock className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Biometric Present Rate</span>
+                  <Clock className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {attendanceList.length > 0
                     ? `${(
                         (attendanceList.reduce((sum, a) => sum + a.totalDaysPresent, 0) /
@@ -989,46 +989,46 @@ export default function HrDashboardPage() {
                       ).toFixed(1)}%`
                     : '0.0%'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Turnstile RFID attendance sync
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Overtime Logged</span>
-                  <Activity className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Overtime Logged</span>
+                  <Activity className="w-4 h-4 text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+                <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
                   {attendanceList.reduce((sum, a) => sum + a.overtimeHours, 0).toFixed(1)} Hours
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Double-rate production OT authorized
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Net Monthly Wages</span>
-                  <Coins className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Net Monthly Wages</span>
+                  <Coins className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   ₹{attendanceList.reduce((sum, a) => sum + a.netPayable, 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   After PF (12%) &amp; ESI deductions
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Shift Allowance</span>
-                  <Award className="w-5 h-5 text-purple-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Shift Allowance</span>
+                  <Award className="w-4 h-4 text-purple-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-purple-600">
+                <div className="text-xl sm:text-2xl font-black text-purple-600">
                   ₹{attendanceList.reduce((sum, a) => sum + a.shiftAllowance + a.nightShiftIncentive, 0).toLocaleString()}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Night shift incentives disbursed
                 </p>
               </div>
@@ -1036,67 +1036,67 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Biometric Attendance &amp; Shift Wage Ledger
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Turnstile punches, shift allowance, overtime calculations, statutory deductions, and payroll disbursement.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewAttendanceModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ Log Attendance &amp; Wage</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Employee / Card</th>
-                    <th className="py-4 px-5">Department &amp; Shift</th>
-                    <th className="py-4 px-5">Days Present / Absent</th>
-                    <th className="py-4 px-5">OT Hours / Pay</th>
-                    <th className="py-4 px-5">Shift &amp; Night Inc</th>
-                    <th className="py-4 px-5">Gross / Deductions</th>
-                    <th className="py-4 px-5">Net Payable</th>
-                    <th className="py-4 px-5 text-right">Actions</th>
+                    <th className="py-2.5 px-3.5">Employee / Card</th>
+                    <th className="py-2.5 px-3.5">Department &amp; Shift</th>
+                    <th className="py-2.5 px-3.5">Days Present / Absent</th>
+                    <th className="py-2.5 px-3.5">OT Hours / Pay</th>
+                    <th className="py-2.5 px-3.5">Shift &amp; Night Inc</th>
+                    <th className="py-2.5 px-3.5">Gross / Deductions</th>
+                    <th className="py-2.5 px-3.5">Net Payable</th>
+                    <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {attendanceList.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={8} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No attendance or shift wage records recorded. Click &quot;+ Log Attendance &amp; Wage&quot; to add records.
                       </td>
                     </tr>
                   ) : attendanceList.map((a) => (
                     <tr key={a.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{a.employeeName}</div>
-                        <div className="text-sm font-mono text-slate-500">{a.employeeId} &bull; {a.biometricPunchCardId}</div>
+                        <div className="text-xs font-mono text-slate-500">{a.employeeId} &bull; {a.biometricPunchCardId}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{a.department}</div>
                         <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-400">
                           {a.shiftCode.replace(/_/g, ' ')}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{a.totalDaysPresent} Days Present</div>
                         <div className="text-xs text-slate-500 font-mono">{a.totalDaysAbsent} Absent &bull; {a.totalPaidLeaves} Paid Leaves</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
                           {a.overtimeHours} hrs (₹{a.overtimePay.toLocaleString()})
                         </span>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm font-mono text-slate-700 dark:text-slate-300">
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs font-mono text-slate-700 dark:text-slate-300">
                           Allow: ₹{a.shiftAllowance.toLocaleString()}
                         </div>
                         {a.nightShiftIncentive > 0 && (
@@ -1105,18 +1105,18 @@ export default function HrDashboardPage() {
                           </div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm font-mono text-slate-800 dark:text-slate-200 font-semibold">Gross: ₹{a.baseGrossSalary.toLocaleString()}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs font-mono text-slate-800 dark:text-slate-200 font-semibold">Gross: ₹{a.baseGrossSalary.toLocaleString()}</div>
                         <div className="text-xs font-mono text-rose-600">Ded: -₹{a.deductions.toLocaleString()}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                      <td className="py-2.5 px-3.5">
+                        <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
                           ₹{a.netPayable.toLocaleString()}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         {a.paymentStatus === 'DISBURSED' ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             DISBURSED
                           </span>
@@ -1124,7 +1124,7 @@ export default function HrDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleDisburseWage(a.id)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <Coins className="w-3.5 h-3.5" />
                             <span>Disburse</span>
@@ -1143,14 +1143,14 @@ export default function HrDashboardPage() {
         {/* TAB 3: STATUTORY COMPLIANCE & LABOR LAW GOVERNANCE */}
         {/* ================================================================= */}
         {hrTab === 'compliance' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Statutory Compliance</span>
-                  <Scale className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Statutory Compliance</span>
+                  <Scale className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {complianceList.length > 0
                     ? `${Math.round(
                         (complianceList.filter(
@@ -1161,50 +1161,50 @@ export default function HrDashboardPage() {
                       )}% IN-SPEC`
                     : '0% IN-SPEC'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   EPFO, ESIC &amp; Factories Act 1948
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">PF &amp; ESI Remitted</span>
-                  <Coins className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">PF &amp; ESI Remitted</span>
+                  <Coins className="w-4 h-4 text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+                <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
                   ₹{complianceList.reduce((sum, c) => sum + c.statutoryAmount, 0).toLocaleString()}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Electronic Challans (ECR) cleared
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Minimum Wages Act</span>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Minimum Wages Act</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {complianceList.length > 0
                     ? complianceList.every((c) => c.minimumWageCompliant)
                       ? 'FULLY COMPLIANT'
                       : 'AUDIT REQUIRED'
                     : '0 RECORDS'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Base rates exceed statutory thresholds
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Pending Filings</span>
-                  <AlertTriangle className="w-5 h-5 text-amber-500" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Pending Filings</span>
+                  <AlertTriangle className="w-4 h-4 text-amber-500" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-amber-600">
+                <div className="text-xl sm:text-2xl font-black text-amber-600">
                   {complianceList.filter((c) => c.complianceStatus === 'PENDING').length} Filings Due
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Next due statutory remittance
                 </p>
               </div>
@@ -1212,72 +1212,72 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Statutory Compliance, Labor Welfare &amp; Committee Audits
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   PF/EPFO, ESI/ESIC, Factories Act quarterly audits, Minimum Wages verification, and Joint Safety Committee records.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewComplianceModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ New Statutory Filing</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Compliance Code / Type</th>
-                    <th className="py-4 px-5">Period &amp; Due Date</th>
-                    <th className="py-4 px-5">Covered Workers</th>
-                    <th className="py-4 px-5">Statutory Amount</th>
-                    <th className="py-4 px-5">Challan / Ref No.</th>
-                    <th className="py-4 px-5">Inspector / Officer</th>
-                    <th className="py-4 px-5">Status</th>
-                    <th className="py-4 px-5 text-right">Actions</th>
+                    <th className="py-2.5 px-3.5">Compliance Code / Type</th>
+                    <th className="py-2.5 px-3.5">Period &amp; Due Date</th>
+                    <th className="py-2.5 px-3.5">Covered Workers</th>
+                    <th className="py-2.5 px-3.5">Statutory Amount</th>
+                    <th className="py-2.5 px-3.5">Challan / Ref No.</th>
+                    <th className="py-2.5 px-3.5">Inspector / Officer</th>
+                    <th className="py-2.5 px-3.5">Status</th>
+                    <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {complianceList.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={8} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No statutory filings recorded yet. Click &quot;+ New Statutory Filing&quot; to record PF, ESI, or factory compliance.
                       </td>
                     </tr>
                   ) : complianceList.map((c) => (
                     <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{c.complianceType.replace(/_/g, ' ')}</div>
-                        <div className="text-sm font-mono text-slate-500">{c.complianceCode}</div>
+                        <div className="text-xs font-mono text-slate-500">{c.complianceCode}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">Period: {c.period}</div>
                         <div className="text-xs font-mono text-slate-500">Due: {c.dueDate}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className="font-bold text-slate-900 dark:text-white">{c.totalCoveredEmployees} Workers</span>
                         <div className="text-xs text-emerald-600 font-semibold">&bull; Min Wages Compliant</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <span className="font-mono font-bold text-base text-slate-900 dark:text-white">
+                      <td className="py-2.5 px-3.5">
+                        <span className="font-mono font-bold text-sm text-slate-900 dark:text-white">
                           ₹{c.statutoryAmount.toLocaleString()}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700">
                           {c.challanOrRefNumber || 'Pending Challan'}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-700 dark:text-slate-300">{c.inspectorName || 'In-House HR Lead'}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300">{c.inspectorName || 'In-House HR Lead'}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                           c.complianceStatus === 'FILED' || c.complianceStatus === 'VERIFIED_IN_SPEC'
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -1286,12 +1286,12 @@ export default function HrDashboardPage() {
                           {c.complianceStatus.replace(/_/g, ' ')}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         {c.complianceStatus !== 'FILED' && (
                           <button
                             type="button"
                             onClick={() => handleMarkComplianceFiled(c.id)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Mark Filed</span>
@@ -1310,40 +1310,40 @@ export default function HrDashboardPage() {
         {/* TAB 4: PLANT SAFETY, WELFARE & EHS */}
         {/* ================================================================= */}
         {hrTab === 'safety' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">PPE Kits Issued</span>
-                  <HardHat className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">PPE Kits Issued</span>
+                  <HardHat className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {safetyList.filter((s) => s.category === 'PPE_ISSUANCE').length} Kits Active
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   IS 2925 helmets &amp; safety shoes
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Safety Drills</span>
-                  <Activity className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Safety Drills</span>
+                  <Activity className="w-4 h-4 text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+                <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
                   {safetyList.filter((s) => s.category === 'SAFETY_DRILL').length} Drills Conducted
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Emergency evacuation &amp; spill drills
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Canteen Hygiene</span>
-                  <Award className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Canteen Hygiene</span>
+                  <Award className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {safetyList.filter((s) => s.canteenInspectionScore != null).length > 0
                     ? `${(
                         safetyList.reduce((sum, s) => sum + (s.canteenInspectionScore || 0), 0) /
@@ -1351,22 +1351,22 @@ export default function HrDashboardPage() {
                       ).toFixed(1)}% AUDIT`
                     : '0.0% AUDIT'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   FSSAI industrial food inspection
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Occupational Health</span>
-                  <HeartPulse className="w-5 h-5 text-rose-500" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Occupational Health</span>
+                  <HeartPulse className="w-4 h-4 text-rose-500" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-rose-600">
+                <div className="text-xl sm:text-2xl font-black text-rose-600">
                   {safetyList.filter((s) => s.category === 'FIRST_AID_HEALTH').length === 0
                     ? 'ZERO LTI'
                     : `${safetyList.filter((s) => s.category === 'FIRST_AID_HEALTH').length} INCIDENTS`}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Lost Time Injury frequency tracking
                 </p>
               </div>
@@ -1374,72 +1374,72 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Plant EHS, Safety PPE Issuance &amp; Worker Welfare Amenities
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   PPE kit allocation passports, emergency fire evacuation drills, industrial canteen health audits, and first-aid center logs.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewSafetyModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ Log Safety / Welfare Event</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Record Code / Category</th>
-                    <th className="py-4 px-5">Department &amp; Personnel</th>
-                    <th className="py-4 px-5">Safety Equipment / Drill Specifics</th>
-                    <th className="py-4 px-5">Welfare Amenities &amp; Hygiene</th>
-                    <th className="py-4 px-5">Inspector / Issuer</th>
-                    <th className="py-4 px-5">Status</th>
+                    <th className="py-2.5 px-3.5">Record Code / Category</th>
+                    <th className="py-2.5 px-3.5">Department &amp; Personnel</th>
+                    <th className="py-2.5 px-3.5">Safety Equipment / Drill Specifics</th>
+                    <th className="py-2.5 px-3.5">Welfare Amenities &amp; Hygiene</th>
+                    <th className="py-2.5 px-3.5">Inspector / Issuer</th>
+                    <th className="py-2.5 px-3.5">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {safetyList.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={6} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No safety or welfare logs recorded. Click &quot;+ Log Safety / Welfare Event&quot; to log drills or PPE issuance.
                       </td>
                     </tr>
                   ) : safetyList.map((s) => (
                     <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{s.category.replace(/_/g, ' ')}</div>
-                        <div className="text-sm font-mono text-slate-500">{s.recordCode}</div>
+                        <div className="text-xs font-mono text-slate-500">{s.recordCode}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{s.employeeName || s.department}</div>
                         <div className="text-xs font-mono text-slate-500">{s.employeeId || 'Plant-Wide'}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-900 dark:text-white font-medium">
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-900 dark:text-white font-medium">
                           {s.ppeItemsIssued || s.safetyDrillType || s.firstAidIncidentType || 'Facility Inspection'}
                         </div>
                         {s.ppeBatchLot && (
                           <div className="text-xs text-slate-500 font-mono">Lot: {s.ppeBatchLot}</div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-700 dark:text-slate-300">
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300">
                           {s.welfareAmenityDetails}
                         </div>
                         {s.canteenInspectionScore && (
                           <span className="text-xs font-bold text-emerald-600">Audit Score: {s.canteenInspectionScore}%</span>
                         )}
                       </td>
-                      <td className="py-4 px-5">
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{s.inspectorOrIssuer}</span>
+                      <td className="py-2.5 px-3.5">
+                        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{s.inspectorOrIssuer}</span>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                           {s.status}
                         </span>
@@ -1456,40 +1456,40 @@ export default function HrDashboardPage() {
         {/* TAB 5: TRAINING, SKILL DEVELOPMENT & SAFETY INDUCTION */}
         {/* ================================================================= */}
         {hrTab === 'training' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Active Training Courses</span>
-                  <BookOpen className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Active Training Courses</span>
+                  <BookOpen className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {trainingList.length} Programs
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Safety induction, OJT &amp; machinery certs
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Certified Workers</span>
-                  <Award className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Certified Workers</span>
+                  <Award className="w-4 h-4 text-blue-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+                <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
                   {trainingList.reduce((sum, t) => sum + t.attendeesCount, 0)} Operators
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Shopfloor competency certified
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Avg Comprehension Score</span>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Avg Comprehension Score</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {trainingList.filter((t) => t.assessmentScorePct != null).length > 0
                     ? `${(
                         trainingList.reduce((sum, t) => sum + (t.assessmentScorePct || 0), 0) /
@@ -1497,20 +1497,20 @@ export default function HrDashboardPage() {
                       ).toFixed(1)}% PASS`
                     : '0.0% PASS'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Safety &amp; equipment written/practical test
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">5S &amp; Lean Kaizen</span>
-                  <Activity className="w-5 h-5 text-purple-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">5S &amp; Lean Kaizen</span>
+                  <Activity className="w-4 h-4 text-purple-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-purple-600">
+                <div className="text-xl sm:text-2xl font-black text-purple-600">
                   {trainingList.some((t) => t.trainingType === 'PRODUCTIVITY_LEAN') ? 'ACTIVE' : 'NO SESSIONS'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Continuous waste reduction workshops
                 </p>
               </div>
@@ -1518,69 +1518,69 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Workforce Training, Safety Induction &amp; Machine Operation Certification
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Safety induction certificates, On-the-Job (OJT) foreman mentorship logs, and critical machine operator authorizations.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewTrainingModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ Schedule Training Course</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Training Code / Program</th>
-                    <th className="py-4 px-5">Type &amp; Department</th>
-                    <th className="py-4 px-5">Trainer &amp; OJT Mentor</th>
-                    <th className="py-4 px-5">Trainees / Score</th>
-                    <th className="py-4 px-5">Validity</th>
-                    <th className="py-4 px-5">Status</th>
-                    <th className="py-4 px-5 text-right">Actions</th>
+                    <th className="py-2.5 px-3.5">Training Code / Program</th>
+                    <th className="py-2.5 px-3.5">Type &amp; Department</th>
+                    <th className="py-2.5 px-3.5">Trainer &amp; OJT Mentor</th>
+                    <th className="py-2.5 px-3.5">Trainees / Score</th>
+                    <th className="py-2.5 px-3.5">Validity</th>
+                    <th className="py-2.5 px-3.5">Status</th>
+                    <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {trainingList.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={7} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No training sessions scheduled. Click &quot;+ Schedule Training Course&quot; to start.
                       </td>
                     </tr>
                   ) : trainingList.map((t) => (
                     <tr key={t.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{t.courseTitle}</div>
-                        <div className="text-sm font-mono text-slate-500">{t.trainingCode}</div>
+                        <div className="text-xs font-mono text-slate-500">{t.trainingCode}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{t.trainingType.replace(/_/g, ' ')}</div>
                         <div className="text-xs font-mono text-blue-600 font-bold">{t.targetDepartment}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm font-medium text-slate-900 dark:text-white">{t.trainerName}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs font-medium text-slate-900 dark:text-white">{t.trainerName}</div>
                         {t.ojtMentorName && (
                           <div className="text-xs text-slate-500 font-mono">Mentor: {t.ojtMentorName}</div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{t.attendeesCount} Trainees</div>
                         {t.assessmentScorePct && (
                           <div className="text-xs font-mono font-bold text-emerald-600">Score: {t.assessmentScorePct}%</div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-700 dark:text-slate-300 font-mono">{t.validTill || 'Permanent Record'}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">{t.validTill || 'Permanent Record'}</div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                           t.status === 'COMPLETED'
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -1589,13 +1589,13 @@ export default function HrDashboardPage() {
                           {t.status}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         <div className="flex items-center justify-end gap-2">
                           {t.status !== 'COMPLETED' ? (
                             <button
                               type="button"
                               onClick={() => handleCertifyTraining(t.id)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                             >
                               <BadgeCheck className="w-3.5 h-3.5" />
                               <span>Certify OJT</span>
@@ -1604,7 +1604,7 @@ export default function HrDashboardPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedTrainingCert(t)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
                             >
                               <Printer className="w-3.5 h-3.5" />
                               <span>View Certificate</span>
@@ -1624,40 +1624,40 @@ export default function HrDashboardPage() {
         {/* TAB 6: EMPLOYEE RELATIONS, GRIEVANCE & APPRAISALS */}
         {/* ================================================================= */}
         {hrTab === 'relations' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Total ER Cases</span>
-                  <MessageSquare className="w-5 h-5 text-violet-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Total ER Cases</span>
+                  <MessageSquare className="w-4 h-4 text-violet-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {relationList.length} Cases Logged
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Grievances, appraisals &amp; standing orders
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Open Grievances</span>
-                  <AlertCircle className="w-5 h-5 text-amber-500" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Open Grievances</span>
+                  <AlertCircle className="w-4 h-4 text-amber-500" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-amber-600">
+                <div className="text-xl sm:text-2xl font-black text-amber-600">
                   {relationList.filter((r) => r.status === 'OPEN').length} Open Case
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Average resolution turnaround: 48 hrs
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Resolution Rate</span>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Resolution Rate</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {relationList.length > 0
                     ? `${Math.round(
                         (relationList.filter((r) => r.status === 'RESOLVED' || r.status === 'CLOSED').length /
@@ -1666,17 +1666,17 @@ export default function HrDashboardPage() {
                       )}% RESOLVED`
                     : '0.0% RESOLVED'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Amicable standing order settlements
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="flex items-center justify-between text-slate-500 mb-2">
-                  <span className="text-sm font-bold uppercase tracking-wider">Appraisal Score</span>
-                  <Award className="w-5 h-5 text-purple-600" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Appraisal Score</span>
+                  <Award className="w-4 h-4 text-purple-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-purple-600">
+                <div className="text-xl sm:text-2xl font-black text-purple-600">
                   {relationList.filter((r) => r.appraisalRating != null).length > 0
                     ? `${(
                         relationList.reduce((sum, r) => sum + (r.appraisalRating || 0), 0) /
@@ -1684,7 +1684,7 @@ export default function HrDashboardPage() {
                       ).toFixed(1)} / 5.0 RATING`
                     : '0.0 / 5.0 RATING'}
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Merit increment &amp; promotions on track
                 </p>
               </div>
@@ -1692,70 +1692,70 @@ export default function HrDashboardPage() {
 
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Employee Grievance Redressal, Standing Orders &amp; Performance Reviews
                 </h3>
-                <p className="text-base text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Floor-level worker grievance tracking, inquiry hearings, disciplinary documentation, and annual performance appraisal reviews.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewRelationModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md transition-colors"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 <span>+ Log Grievance / Case</span>
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-              <table className="w-full text-left text-base">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-sm uppercase tracking-wider">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-5">Case Number / Type</th>
-                    <th className="py-4 px-5">Employee &amp; Dept</th>
-                    <th className="py-4 px-5">Subject &amp; Description</th>
-                    <th className="py-4 px-5">Hearing Date</th>
-                    <th className="py-4 px-5">Resolution / Action</th>
-                    <th className="py-4 px-5">Status</th>
-                    <th className="py-4 px-5 text-right">Actions</th>
+                    <th className="py-2.5 px-3.5">Case Number / Type</th>
+                    <th className="py-2.5 px-3.5">Employee &amp; Dept</th>
+                    <th className="py-2.5 px-3.5">Subject &amp; Description</th>
+                    <th className="py-2.5 px-3.5">Hearing Date</th>
+                    <th className="py-2.5 px-3.5">Resolution / Action</th>
+                    <th className="py-2.5 px-3.5">Status</th>
+                    <th className="py-2.5 px-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {relationList.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">
+                      <td colSpan={7} className="py-5 text-center text-slate-500 dark:text-slate-400 font-medium">
                         No employee relations cases or grievances recorded. Click &quot;+ Log Grievance / Case&quot; to register a case.
                       </td>
                     </tr>
                   ) : relationList.map((r) => (
                     <tr key={r.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-bold text-slate-900 dark:text-white">{r.caseNumber}</div>
                         <span className="text-xs px-2 py-0.5 rounded-md font-mono font-bold bg-violet-50 text-violet-700 border border-violet-200">
                           {r.relationType}
                         </span>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{r.employeeName}</div>
                         <div className="text-xs text-slate-500 font-mono">{r.employeeId} &bull; {r.department}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="font-bold text-slate-900 dark:text-white text-sm">{r.subject}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="font-bold text-slate-900 dark:text-white text-xs">{r.subject}</div>
                         <div className="text-xs text-slate-600 dark:text-slate-400 max-w-sm line-clamp-2 mt-0.5">
                           {r.description}
                         </div>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-700 dark:text-slate-300 font-mono">{r.hearingDate || 'Pending'}</div>
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">{r.hearingDate || 'Pending'}</div>
                       </td>
-                      <td className="py-4 px-5">
-                        <div className="text-sm text-slate-700 dark:text-slate-300">
+                      <td className="py-2.5 px-3.5">
+                        <div className="text-xs text-slate-700 dark:text-slate-300">
                           {r.resolutionNotes || r.disciplinaryActionTaken || (r.appraisalRating ? `Rating: ${r.appraisalRating}/5.0` : 'Under Inquiry')}
                         </div>
                       </td>
-                      <td className="py-4 px-5">
+                      <td className="py-2.5 px-3.5">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                           r.status === 'RESOLVED' || r.status === 'CLOSED'
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -1764,12 +1764,12 @@ export default function HrDashboardPage() {
                           {r.status}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         {r.status === 'OPEN' && (
                           <button
                             type="button"
                             onClick={() => handleResolveRelation(r.id)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Resolve</span>
@@ -1792,14 +1792,14 @@ export default function HrDashboardPage() {
       {/* 1. Modal: Recruitment Requisition */}
       {isNewRecruitmentModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <UserPlus className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <UserPlus className="w-4 h-4 text-violet-600" />
                   <span>Log Manpower Requisition &amp; Candidate</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   Track hiring demand, candidate trade interviews, and joining formalities.
                 </p>
               </div>
@@ -1808,14 +1808,14 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewRecruitmentModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddRecruitment} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddRecruitment} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Job Title / Role
                   </label>
                   <input
@@ -1823,16 +1823,16 @@ export default function HrDashboardPage() {
                     name="jobTitle"
                     defaultValue="CNC Machine Operator Grade II"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Target Department
                   </label>
                   <select
                     name="department"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PRODUCTION">PRODUCTION</option>
                     <option value="QUALITY">QUALITY</option>
@@ -1845,7 +1845,7 @@ export default function HrDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Positions Count
                   </label>
                   <input
@@ -1853,58 +1853,58 @@ export default function HrDashboardPage() {
                     name="positionsCount"
                     defaultValue="2"
                     min="1"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Hiring Agency / Source
                   </label>
                   <input
                     type="text"
                     name="hiringAgency"
                     defaultValue="Apex Industrial Staffing Solutions"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Offered Salary (₹/mo)
                   </label>
                   <input
                     type="number"
                     name="offeredSalary"
                     defaultValue="38000"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-emerald-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Candidate Name
                   </label>
                   <input
                     type="text"
                     name="candidateName"
                     defaultValue="Rohan Patil"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Phone Number
                   </label>
                   <input
                     type="text"
                     name="candidatePhone"
                     defaultValue="+91 98230 11234"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Interview Score (out of 10)
                   </label>
                   <input
@@ -1912,7 +1912,7 @@ export default function HrDashboardPage() {
                     step="0.1"
                     name="interviewScore"
                     defaultValue="8.8"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-blue-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-blue-600"
                   />
                 </div>
               </div>
@@ -1921,13 +1921,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewRecruitmentModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Save Requisition
                 </button>
@@ -1940,14 +1940,14 @@ export default function HrDashboardPage() {
       {/* 2. Modal: Biometric Attendance & Payroll Wage */}
       {isNewAttendanceModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-violet-600" />
                   <span>Log Biometric Attendance &amp; Shift Wages</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   RFID turnstile synchronization, overtime, and monthly salary calculation.
                 </p>
               </div>
@@ -1956,14 +1956,14 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewAttendanceModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddAttendance} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddAttendance} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Employee ID
                   </label>
                   <input
@@ -1971,11 +1971,11 @@ export default function HrDashboardPage() {
                     name="employeeId"
                     defaultValue={`EMP-PROD-${Math.floor(10 + Math.random() * 90)}`}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Employee Name
                   </label>
                   <input
@@ -1983,19 +1983,19 @@ export default function HrDashboardPage() {
                     name="employeeName"
                     defaultValue="Rajesh Kumar Sharma"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Department
                   </label>
                   <select
                     name="department"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PRODUCTION">PRODUCTION</option>
                     <option value="QUALITY">QUALITY</option>
@@ -2004,12 +2004,12 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Shift Code
                   </label>
                   <select
                     name="shiftCode"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="GENERAL">GENERAL SHIFT</option>
                     <option value="SHIFT_A_MORNING">SHIFT A (MORNING 06-14)</option>
@@ -2018,21 +2018,21 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Days Present
                   </label>
                   <input
                     type="number"
                     name="daysPresent"
                     defaultValue="26"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Base Gross Salary (₹)
                   </label>
                   <input
@@ -2040,11 +2040,11 @@ export default function HrDashboardPage() {
                     name="baseGrossSalary"
                     defaultValue="32000"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-emerald-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Overtime Hours
                   </label>
                   <input
@@ -2052,18 +2052,18 @@ export default function HrDashboardPage() {
                     name="overtimeHours"
                     defaultValue="18.5"
                     step="0.5"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono text-blue-600 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono text-blue-600 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Shift Allowance (₹)
                   </label>
                   <input
                     type="number"
                     name="shiftAllowance"
                     defaultValue="1500"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
               </div>
@@ -2072,13 +2072,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewAttendanceModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Calculate &amp; Save Wage
                 </button>
@@ -2091,14 +2091,14 @@ export default function HrDashboardPage() {
       {/* 3. Modal: Statutory Compliance Filing */}
       {isNewComplianceModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Scale className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-violet-600" />
                   <span>Log Statutory Compliance &amp; Labor Remittance</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   PF, ESI, Factories Act 1948 registers, and Minimum Wages tracking.
                 </p>
               </div>
@@ -2107,19 +2107,19 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewComplianceModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddCompliance} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddCompliance} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Compliance Category
                   </label>
                   <select
                     name="complianceType"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PF_EPFO">PF / EPFO (Provident Fund ECR)</option>
                     <option value="ESI_ESIC">ESI / ESIC (Medical Insurance)</option>
@@ -2129,7 +2129,7 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Filing Period (Month/Quarter)
                   </label>
                   <input
@@ -2137,36 +2137,36 @@ export default function HrDashboardPage() {
                     name="period"
                     defaultValue="2026-11"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Covered Workers
                   </label>
                   <input
                     type="number"
                     name="totalEmployees"
                     defaultValue="142"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Remittance Amount (₹)
                   </label>
                   <input
                     type="number"
                     name="amount"
                     defaultValue="426000"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-emerald-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Due Date
                   </label>
                   <input
@@ -2174,32 +2174,32 @@ export default function HrDashboardPage() {
                     name="dueDate"
                     defaultValue="2026-12-15"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Challan / ECR Reference Number
                   </label>
                   <input
                     type="text"
                     name="challanNumber"
                     defaultValue={`EPFO-TRRN-${Math.floor(10000000 + Math.random() * 90000000)}`}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Compliance Officer / Inspector Name
                   </label>
                   <input
                     type="text"
                     name="inspectorName"
                     defaultValue="S. K. Joshi (Regional PF Commissioner)"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
               </div>
@@ -2208,13 +2208,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewComplianceModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Save Statutory Record
                 </button>
@@ -2227,14 +2227,14 @@ export default function HrDashboardPage() {
       {/* 4. Modal: Plant Safety & Welfare Event */}
       {isNewSafetyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <HardHat className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <HardHat className="w-4 h-4 text-violet-600" />
                   <span>Log Plant Safety, PPE Issuance &amp; Welfare Event</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   Track safety drills, canteen audits, and personal protective equipment.
                 </p>
               </div>
@@ -2243,19 +2243,19 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewSafetyModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddSafety} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddSafety} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Event Category
                   </label>
                   <select
                     name="category"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PPE_ISSUANCE">PPE KIT ISSUANCE (Helmets, Shoes, Gloves)</option>
                     <option value="SAFETY_DRILL">SAFETY DRILL (Fire Evacuation, Spill Containment)</option>
@@ -2265,12 +2265,12 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Department
                   </label>
                   <select
                     name="department"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PRODUCTION">PRODUCTION</option>
                     <option value="QUALITY">QUALITY</option>
@@ -2282,31 +2282,31 @@ export default function HrDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   PPE Items / Drill Specifics
                 </label>
                 <input
                   type="text"
                   name="ppeItems"
                   defaultValue="Industrial Hard Hat (IS 2925), Heat-Resistant Kevlar Gloves, Steel Toe Shoes"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Employee Name (if individual)
                   </label>
                   <input
                     type="text"
                     name="employeeName"
                     defaultValue="Rajesh Kumar Sharma"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Canteen / Audit Score (out of 100)
                   </label>
                   <input
@@ -2314,20 +2314,20 @@ export default function HrDashboardPage() {
                     step="0.5"
                     name="canteenScore"
                     defaultValue="96.5"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-emerald-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Welfare Amenity &amp; Notes
                 </label>
                 <input
                   type="text"
                   name="welfareDetails"
                   defaultValue="Drinking water RO purifiers sanitized; first aid box replenish verified."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                 />
               </div>
 
@@ -2335,13 +2335,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewSafetyModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Save Safety Record
                 </button>
@@ -2354,14 +2354,14 @@ export default function HrDashboardPage() {
       {/* 5. Modal: Training & OJT Certification */}
       {isNewTrainingModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-violet-600" />
                   <span>Schedule Workforce Training &amp; OJT Certification</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   Shopfloor safety induction, machine operator licensing, and Lean 5S.
                 </p>
               </div>
@@ -2370,14 +2370,14 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewTrainingModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddTraining} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddTraining} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Training Course Title
                   </label>
                   <input
@@ -2385,16 +2385,16 @@ export default function HrDashboardPage() {
                     name="courseTitle"
                     defaultValue="High-Tonnage Hydraulic Press &amp; Die Clamping Certification"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Training Type
                   </label>
                   <select
                     name="trainingType"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="MACHINE_CERTIFICATION">MACHINE OPERATION CERTIFICATION</option>
                     <option value="SAFETY_INDUCTION">MANDATORY SAFETY INDUCTION</option>
@@ -2407,7 +2407,7 @@ export default function HrDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Lead Trainer
                   </label>
                   <input
@@ -2415,16 +2415,16 @@ export default function HrDashboardPage() {
                     name="trainerName"
                     defaultValue="K. V. Raman (Master Toolmaker)"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Target Department
                   </label>
                   <select
                     name="targetDepartment"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PRODUCTION">PRODUCTION</option>
                     <option value="QUALITY">QUALITY</option>
@@ -2433,32 +2433,32 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Attendees Count
                   </label>
                   <input
                     type="number"
                     name="attendeesCount"
                     defaultValue="6"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     OJT Mentor Name
                   </label>
                   <input
                     type="text"
                     name="ojtMentor"
                     defaultValue="Dilip Rane (Production Foreman)"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Test Score (%)
                   </label>
                   <input
@@ -2466,7 +2466,7 @@ export default function HrDashboardPage() {
                     step="0.5"
                     name="assessmentScore"
                     defaultValue="91.5"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono font-bold text-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-bold text-emerald-600"
                   />
                 </div>
               </div>
@@ -2475,13 +2475,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewTrainingModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Save Training Program
                 </button>
@@ -2494,14 +2494,14 @@ export default function HrDashboardPage() {
       {/* 6. Modal: Employee Relations Case */}
       {isNewRelationModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-violet-600" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-violet-600" />
                   <span>Log Employee Grievance / Standing Order Case</span>
                 </h3>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500">
                   Worker concerns, inquiry hearings, disciplinary records, or appraisals.
                 </p>
               </div>
@@ -2510,19 +2510,19 @@ export default function HrDashboardPage() {
                 onClick={() => setIsNewRelationModal(false)}
                 className="p-2 text-slate-400 hover:text-slate-600 rounded-xl"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAddRelation} className="p-6 space-y-4 overflow-y-auto">
+            <form onSubmit={handleAddRelation} className="p-4 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Case Classification
                   </label>
                   <select
                     name="relationType"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="GRIEVANCE">FLOOR GRIEVANCE</option>
                     <option value="PERFORMANCE_APPRAISAL">PERFORMANCE APPRAISAL REVIEW</option>
@@ -2531,12 +2531,12 @@ export default function HrDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Department
                   </label>
                   <select
                     name="department"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   >
                     <option value="PRODUCTION">PRODUCTION</option>
                     <option value="QUALITY">QUALITY</option>
@@ -2548,7 +2548,7 @@ export default function HrDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Employee Name
                   </label>
                   <input
@@ -2556,24 +2556,24 @@ export default function HrDashboardPage() {
                     name="employeeName"
                     defaultValue="Ganesh More"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Employee ID
                   </label>
                   <input
                     type="text"
                     name="employeeId"
                     defaultValue="EMP-PROD-033"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Subject / Topic
                 </label>
                 <input
@@ -2581,19 +2581,19 @@ export default function HrDashboardPage() {
                   name="subject"
                   defaultValue="Shift rotation fairness and weekend overtime allocation"
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base font-semibold"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Detailed Case Description
                 </label>
                 <textarea
                   name="description"
                   rows={3}
                   defaultValue="Employee raised concern regarding fair distribution of shift C allowances and weekend overtime allocation between line crews."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-base"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
                 />
               </div>
 
@@ -2601,13 +2601,13 @@ export default function HrDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewRelationModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-700 dark:text-slate-300"
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-base font-bold shadow-md"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
                 >
                   Register Case
                 </button>
@@ -2620,16 +2620,16 @@ export default function HrDashboardPage() {
       {/* 7. Printable Certificate of Competency & Safety Induction Pass */}
       {selectedTrainingCert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-3xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto">
+          <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4 max-h-[92vh] overflow-y-auto">
             {/* Header */}
             <div className="text-center pb-5 border-b border-slate-200 dark:border-slate-800">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 border border-violet-200 dark:border-violet-800 mb-3">
-                <Award className="w-7 h-7" />
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 border border-violet-200 dark:border-violet-800 mb-3">
+                <Award className="w-5 h-5" />
               </div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                 STATUTORY CERTIFICATE OF TECHNICAL COMPETENCY &amp; SAFETY AUTHORIZATION
               </h2>
-              <p className="text-sm font-semibold text-slate-500 uppercase tracking-widest mt-1">
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest mt-1">
                 FACTORIES ACT 1948 &bull; ON-THE-JOB APPRENTICESHIP (OJT) &bull; MACHINE CERTIFICATION
               </p>
               <p className="text-xs text-slate-400 mt-1">
@@ -2638,7 +2638,7 @@ export default function HrDashboardPage() {
             </div>
 
             {/* Details Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs">
               <div>
                 <span className="text-slate-400 block font-semibold">Certificate Number:</span>
                 <span className="font-mono font-bold text-violet-700 dark:text-violet-300">{selectedTrainingCert.trainingCode}</span>
@@ -2662,7 +2662,7 @@ export default function HrDashboardPage() {
               <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Course Curriculum &amp; Examination Sign-off:
               </div>
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 text-sm">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 text-xs">
                 <div className="font-bold text-slate-900 dark:text-white">{selectedTrainingCert.courseTitle}</div>
                 <div className="text-xs text-slate-500">
                   Lead Instructor: {selectedTrainingCert.trainerName} &bull; OJT Practical Supervisor: {selectedTrainingCert.ojtMentorName || 'Senior Plant Engineer'}
@@ -2676,7 +2676,7 @@ export default function HrDashboardPage() {
             </div>
 
             {/* Quality Sign-off Authorization */}
-            <div className="p-4 rounded-2xl border border-violet-300 dark:border-violet-800/80 bg-violet-50/60 dark:bg-violet-950/30 text-xs space-y-2">
+            <div className="p-4 rounded-xl border border-violet-300 dark:border-violet-800/80 bg-violet-50/60 dark:bg-violet-950/30 text-xs space-y-2">
               <span className="font-bold uppercase text-violet-800 dark:text-violet-300 block">
                 Statutory Shopfloor Equipment Operation Sign-off:
               </span>
@@ -2698,14 +2698,14 @@ export default function HrDashboardPage() {
               <button
                 type="button"
                 onClick={() => setSelectedTrainingCert(null)}
-                className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-md"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-md"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Official Certificate</span>
