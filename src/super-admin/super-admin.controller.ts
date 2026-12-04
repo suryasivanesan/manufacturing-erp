@@ -9,6 +9,7 @@ import {
   Param,
   Query,
   Request,
+  Response,
   UseGuards,
   HttpCode,
   HttpStatus,
@@ -44,6 +45,7 @@ export class SuperAdminController {
       id: req?.user?.id || 'super-admin-root',
       email: req?.user?.email || 'admin@plant-enterprise.com',
       role: req?.user?.role || 'SUPER_ADMIN',
+      department: req?.user?.department || null,
       companyId: req?.user?.companyId || 'company_isolated_01',
       firstName: req?.user?.firstName || 'Super Admin',
     };
@@ -233,6 +235,60 @@ export class SuperAdminController {
   // =========================================================================
   // 6. DEPARTMENT-WISE EXCEL EXPORT SERVICE
   // =========================================================================
+
+  @Get('reports/department-preview')
+  async previewDepartmentReport(
+    @Request() req: any,
+    @Query('department') department?: string,
+    @Query('mode') mode?: string,
+    @Query('date') date?: string,
+    @Query('fromDate') fromDate?: string,
+    @Query('toDate') toDate?: string,
+    @Query('month') month?: string,
+    @Query('year') year?: string,
+  ) {
+    const user = this.extractUser(req);
+    return this.superAdminService.getDepartmentReportPreview(user, {
+      department,
+      mode,
+      date,
+      fromDate,
+      toDate,
+      month,
+      year,
+    });
+  }
+
+  @Get('reports/department-export')
+  async exportDepartmentReportXlsx(
+    @Request() req: any,
+    @Response() res: any,
+    @Query('department') department?: string,
+    @Query('mode') mode?: string,
+    @Query('date') date?: string,
+    @Query('fromDate') fromDate?: string,
+    @Query('toDate') toDate?: string,
+    @Query('month') month?: string,
+    @Query('year') year?: string,
+  ) {
+    const user = this.extractUser(req);
+    const result = await this.superAdminService.exportDepartmentReportXlsx(
+      user,
+      { department, mode, date, fromDate, toDate, month, year },
+    );
+
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${result.fileName}"`,
+    );
+    res.setHeader('Content-Length', String(result.buffer.length));
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition');
+    res.status(HttpStatus.OK).send(result.buffer);
+  }
 
   @Get('export/department-employees')
   async exportDepartmentEmployees(

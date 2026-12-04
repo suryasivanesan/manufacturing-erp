@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
+import * as ExcelJS from 'exceljs';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRawMaterialDto } from './dto/create-raw-material.dto';
 import { UpdateRawMaterialDto } from './dto/update-raw-material.dto';
@@ -24,6 +25,7 @@ export interface UserContext {
   id: string;
   email: string;
   role: string;
+  department?: string | null;
   companyId?: string | null;
   firstName?: string | null;
 }
@@ -1528,8 +1530,605 @@ export class SuperAdminService {
   }
 
   // =========================================================================
-  // 6. DEPARTMENT-WISE EXCEL EXPORT SERVICE (With Date-Time Stamp)
+  // 6. DEPARTMENT-WISE EXCEL EXPORT SERVICE (Single Day / Range / Month / Year)
   // =========================================================================
+
+  private parseIsoDatePart(raw: string | undefined, label: string): { year: number; month: number; day: number } {
+    const cleaned = String(raw || '').trim();
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(cleaned);
+    if (!match) {
+      throw new BadRequestException(`Valid ${label} in YYYY-MM-DD format is required.`);
+    }
+    const year = parseInt(match[1], 10);
+    const month = parseInt(match[2], 10);
+    const day = parseInt(match[3], 10);
+    const probe = new Date(Date.UTC(year, month - 1, day));
+    if (
+      probe.getUTCFullYear() !== year ||
+      probe.getUTCMonth() !== month - 1 ||
+      probe.getUTCDate() !== day
+    ) {
+      throw new BadRequestException(`Invalid calendar date provided for ${label}.`);
+    }
+    return { year, month, day };
+  }
+
+  private resolveDepartmentReportBounds(query: {
+    mode?: string;
+    date?: string;
+    fromDate?: string;
+    toDate?: string;
+    month?: string | number;
+    year?: string | number;
+  }) {
+    const rawMode = String(query.mode || 'monthly').trim().toLowerCase();
+    const allowedModes = new Set(['single-day', 'date-range', 'monthly', 'yearly']);
+    if (!allowedModes.has(rawMode)) {
+      throw new BadRequestException(
+        'Invalid export mode. Supported modes: single-day, date-range, monthly, yearly.',
+      );
+    }
+
+    const mode = rawMode as 'single-day' | 'date-range' | 'monthly' | 'yearly';
+    const now = new Date();
+    const monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ];
+
+    let start: Date;
+    let end: Date;
+    let periodLabel: string;
+    let periodSlug: string;
+    let monthKeyFilter: string | undefined;
+    let yearFilter: number | undefined;
+
+    if (mode === 'single-day') {
+      const targetStr = query.date || query.fromDate || now.toISOString().slice(0, 10);
+      const { year, month, day } = this.parseIsoDatePart(targetStr, 'date');
+      start = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));
+      end = new Date(Date.UTC(year, month - 1, day, 23, 59, 59, 999));
+      const isoDay = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      periodLabel = `Single Day (${isoDay})`;
+      periodSlug = isoDay;
+    } else if (mode === 'date-range') {
+      const fromStr = query.fromDate || query.date || now.toISOString().slice(0, 10);
+      const toStr = query.toDate || query.fromDate || fromStr;
+      const fromParts = this.parseIsoDatePart(fromStr, 'fromDate');
+      const toParts = this.parseIsoDatePart(toStr, 'toDate');
+      start = new Date(Date.UTC(fromParts.year, fromParts.month - 1, fromParts.day, 0, 0, 0, 0));
+      end = new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 23, 59, 59, 999));
+      if (end.getTime() < start.getTime()) {
+        throw new BadRequestException('End Date (toDate) must be on or after Start Date (fromDate).');
+      }
+      const fromIso = `${fromParts.year}-${String(fromParts.month).padStart(2, '0')}-${String(fromParts.day).padStart(2, '0')}`;
+      const toIso = `${toParts.year}-${String(toParts.month).padStart(2, '0')}-${String(toParts.day).padStart(2, '0')}`;
+      periodLabel = `Custom Range (${fromIso} to ${toIso})`;
+      periodSlug = `${fromIso}_to_${toIso}`;
+    } else if (mode === 'monthly') {
+      const monthNum = query.month !== undefined && query.month !== ''
+        ? parseInt(String(query.month), 10)
+        : now.getUTCMonth() + 1;
+      const yearNum = query.year !== undefined && query.year !== ''
+        ? parseInt(String(query.year), 10)
+        : now.getUTCFullYear();
+      if (isNaN(monthNum) || monthNum < 1 || monthNum > 12) {
+        throw new BadRequestException('Month must be between 1 and 12.');
+      }
+      if (isNaN(yearNum) || yearNum < 1970 || yearNum > 2100) {
+        throw new BadRequestException('Please specify a valid 4-digit year.');
+      }
+      start = new Date(Date.UTC(yearNum, monthNum - 1, 1, 0, 0, 0, 0));
+      end = new Date(Date.UTC(yearNum, monthNum, 0, 23, 59, 59, 999));
+      monthKeyFilter = `${yearNum}-${String(monthNum).padStart(2, '0')}`;
+      periodLabel = `Monthly (${monthNames[monthNum - 1]} ${yearNum})`;
+      periodSlug = monthKeyFilter;
+    } else {
+      const yearNum = query.year !== undefined && query.year !== ''
+        ? parseInt(String(query.year), 10)
+        : now.getUTCFullYear();
+      if (isNaN(yearNum) || yearNum < 1970 || yearNum > 2100) {
+        throw new BadRequestException('Please specify a valid 4-digit year.');
+      }
+      start = new Date(Date.UTC(yearNum, 0, 1, 0, 0, 0, 0));
+      end = new Date(Date.UTC(yearNum, 11, 31, 23, 59, 59, 999));
+      yearFilter = yearNum;
+      periodLabel = `Yearly (${yearNum})`;
+      periodSlug = String(yearNum);
+    }
+
+    return {
+      mode,
+      start,
+      end,
+      periodLabel,
+      periodSlug,
+      monthKeyFilter,
+      yearFilter,
+    };
+  }
+
+  private resolveAuthorizedDepartment(user: UserContext, requestedDept?: string): {
+    targetDepartment: string;
+    isMultiDepartment: boolean;
+  } {
+    const roleUpper = String(user.role || '').toUpperCase();
+    const isMultiDepartment = [
+      'SUPER_ADMIN',
+      'CEO',
+      'MD',
+      'OWNER',
+      'EXECUTIVE',
+      'HR',
+      'HR_MANAGER',
+      'HR_ASSISTANT_MANAGER',
+      'FINANCE',
+      'FINANCE_MANAGER',
+    ].includes(roleUpper);
+
+    const reqDeptClean = requestedDept?.trim().toUpperCase();
+    const userDeptClean = (user.department || 'PRODUCTION').trim().toUpperCase();
+
+    if (isMultiDepartment) {
+      return {
+        targetDepartment: reqDeptClean || 'ALL',
+        isMultiDepartment: true,
+      };
+    }
+
+    if (reqDeptClean && reqDeptClean !== 'ALL' && reqDeptClean !== userDeptClean) {
+      throw new ForbiddenException(
+        `Access denied: role "${roleUpper}" is only permitted to export "${userDeptClean}" department reports.`,
+      );
+    }
+
+    return {
+      targetDepartment: userDeptClean,
+      isMultiDepartment: false,
+    };
+  }
+
+  private async queryDepartmentReportDataset(
+    user: UserContext,
+    query: {
+      department?: string;
+      mode?: string;
+      date?: string;
+      fromDate?: string;
+      toDate?: string;
+      month?: string | number;
+      year?: string | number;
+    },
+  ) {
+    if (!user?.companyId) {
+      throw new BadRequestException('Company association required for department export.');
+    }
+    const companyId = user.companyId;
+    const { targetDepartment, isMultiDepartment } = this.resolveAuthorizedDepartment(
+      user,
+      query.department,
+    );
+    const bounds = this.resolveDepartmentReportBounds(query);
+
+    const company = await this.prisma.company.findUnique({
+      where: { id: companyId },
+      select: { id: true, name: true, subCategory: true },
+    });
+
+    // 1. Employees scoped by companyId, department, and exact date/period bounds
+    const employeeWhere: any = {
+      companyId,
+      ...(targetDepartment !== 'ALL' ? { department: targetDepartment } : {}),
+      OR: [
+        { createdAt: { gte: bounds.start, lte: bounds.end } },
+        { updatedAt: { gte: bounds.start, lte: bounds.end } },
+        { terminatedAt: { gte: bounds.start, lte: bounds.end } },
+      ],
+    };
+
+    const employees = await this.prisma.employee.findMany({
+      where: employeeWhere,
+      orderBy: [{ department: 'asc' }, { employeeCode: 'asc' }],
+    });
+
+    // 2. EmployeePayroll entries matching exact date bounds (or month/year for monthly/yearly)
+    const payrollOrConditions: any[] = [
+      { createdAt: { gte: bounds.start, lte: bounds.end } },
+      { updatedAt: { gte: bounds.start, lte: bounds.end } },
+    ];
+    if (bounds.monthKeyFilter) {
+      payrollOrConditions.push({ month: bounds.monthKeyFilter });
+    }
+    if (bounds.yearFilter) {
+      payrollOrConditions.push({ year: bounds.yearFilter });
+    }
+
+    const payrollRecords = await this.prisma.employeePayroll.findMany({
+      where: {
+        companyId,
+        OR: payrollOrConditions,
+        ...(targetDepartment !== 'ALL'
+          ? { user: { department: targetDepartment } }
+          : {}),
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            employeeCode: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            department: true,
+            role: true,
+            isActive: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    // Merge Employee & Payroll records cleanly without duplicates
+    const seenUserOrCodes = new Set<string>();
+    const combinedRows: Array<{
+      employeeCode: string;
+      name: string;
+      email: string;
+      department: string;
+      role: string;
+      attendanceDays: number;
+      totalWorkingDays: number;
+      attendancePercent: number;
+      baseSalary: number;
+      increments: number;
+      deductions: number;
+      netPayout: number;
+      status: string;
+      periodRef: string;
+      timestamp: Date;
+    }> = [];
+
+    for (const emp of employees) {
+      const key = emp.userId || emp.employeeCode;
+      seenUserOrCodes.add(key);
+      combinedRows.push({
+        employeeCode: emp.employeeCode,
+        name: emp.name,
+        email: emp.email || '-',
+        department: emp.department,
+        role: emp.role,
+        attendanceDays: Number(emp.attendanceDays ?? 26),
+        totalWorkingDays: Number(emp.totalWorkingDays ?? 26),
+        attendancePercent: Number(emp.attendancePercent ?? 100),
+        baseSalary: Number(emp.baseSalary ?? 0),
+        increments: Number(emp.increments ?? 0),
+        deductions: Number(emp.deductions ?? 0),
+        netPayout: Number(emp.netPayout ?? 0),
+        status: String(emp.status || 'ACTIVE').toUpperCase(),
+        periodRef: bounds.periodSlug,
+        timestamp: emp.updatedAt || emp.createdAt,
+      });
+    }
+
+    for (const pr of payrollRecords) {
+      if (pr.userId && seenUserOrCodes.has(pr.userId)) continue;
+      if (pr.userId) seenUserOrCodes.add(pr.userId);
+      const uName =
+        [pr.user?.firstName, pr.user?.lastName].filter(Boolean).join(' ').trim() ||
+        pr.user?.email ||
+        pr.userId;
+      const totalDays = Number(pr.totalWorkingDays || 26);
+      const attDays = Number(pr.attendanceDays ?? totalDays);
+      const attPct = totalDays > 0 ? Math.round((attDays / totalDays) * 1000) / 10 : 100;
+      combinedRows.push({
+        employeeCode: pr.user?.employeeCode || pr.userId,
+        name: uName,
+        email: pr.user?.email || '-',
+        department: pr.user?.department || targetDepartment,
+        role: pr.user?.role || 'EMPLOYEE',
+        attendanceDays: attDays,
+        totalWorkingDays: totalDays,
+        attendancePercent: attPct,
+        baseSalary: Number(pr.baseSalary || 0),
+        increments: Number(pr.increments || 0),
+        deductions: Number(pr.deductions || 0),
+        netPayout: Number(pr.netSalary || 0),
+        status: String(pr.status || 'ACTIVE').toUpperCase(),
+        periodRef: pr.month || bounds.periodSlug,
+        timestamp: pr.updatedAt || pr.createdAt,
+      });
+    }
+
+    // 3. Department operational AuditLog trail inside [start, end]
+    const auditLogs = await this.prisma.auditLog.findMany({
+      where: {
+        companyId,
+        createdAt: { gte: bounds.start, lte: bounds.end },
+        ...(targetDepartment !== 'ALL'
+          ? {
+              OR: [
+                { module: { contains: targetDepartment, mode: 'insensitive' } },
+                { performedByRole: { contains: targetDepartment, mode: 'insensitive' } },
+                { details: { contains: targetDepartment, mode: 'insensitive' } },
+              ],
+            }
+          : {}),
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 2000,
+    });
+
+    const totalBaseSalary = combinedRows.reduce((s, r) => s + r.baseSalary, 0);
+    const totalIncrements = combinedRows.reduce((s, r) => s + r.increments, 0);
+    const totalDeductions = combinedRows.reduce((s, r) => s + r.deductions, 0);
+    const totalNetPayout = combinedRows.reduce((s, r) => s + r.netPayout, 0);
+    const avgAttendancePercent =
+      combinedRows.length > 0
+        ? Math.round(
+            (combinedRows.reduce((s, r) => s + r.attendancePercent, 0) /
+              combinedRows.length) *
+              10,
+          ) / 10
+        : 0;
+
+    return {
+      companyId,
+      companyName: company?.name || 'Enterprise Facility',
+      targetDepartment,
+      isMultiDepartment,
+      bounds,
+      employeeRows: combinedRows,
+      auditLogs,
+      summary: {
+        department: targetDepartment,
+        isMultiDepartment,
+        mode: bounds.mode,
+        periodLabel: bounds.periodLabel,
+        periodSlug: bounds.periodSlug,
+        startDate: bounds.start.toISOString(),
+        endDate: bounds.end.toISOString(),
+        totalEmployees: combinedRows.length,
+        activeEmployees: combinedRows.filter((r) => r.status === 'ACTIVE').length,
+        terminatedEmployees: combinedRows.filter((r) => r.status === 'TERMINATED').length,
+        totalActivityLogs: auditLogs.length,
+        totalBaseSalary: Math.round(totalBaseSalary * 100) / 100,
+        totalIncrements: Math.round(totalIncrements * 100) / 100,
+        totalDeductions: Math.round(totalDeductions * 100) / 100,
+        totalNetPayout: Math.round(totalNetPayout * 100) / 100,
+        avgAttendancePercent,
+      },
+    };
+  }
+
+  async getDepartmentReportPreview(
+    user: UserContext,
+    query: {
+      department?: string;
+      mode?: string;
+      date?: string;
+      fromDate?: string;
+      toDate?: string;
+      month?: string | number;
+      year?: string | number;
+    },
+  ) {
+    const dataset = await this.queryDepartmentReportDataset(user, query);
+    return dataset.summary;
+  }
+
+  async exportDepartmentReportXlsx(
+    user: UserContext,
+    query: {
+      department?: string;
+      mode?: string;
+      date?: string;
+      fromDate?: string;
+      toDate?: string;
+      month?: string | number;
+      year?: string | number;
+    },
+  ) {
+    const dataset = await this.queryDepartmentReportDataset(user, query);
+    const {
+      companyId,
+      companyName,
+      targetDepartment,
+      bounds,
+      employeeRows,
+      auditLogs,
+      summary,
+    } = dataset;
+
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = 'Manufacturing ERP Platform';
+    workbook.created = new Date();
+
+    // Sheet 1: Department Workforce & Payroll
+    const ws = workbook.addWorksheet('Department Report');
+    ws.addRow([
+      `Department Report — ${companyName} (${
+        targetDepartment === 'ALL' ? 'All Departments' : targetDepartment
+      })`,
+    ]);
+    ws.addRow([
+      `Mode: ${bounds.mode.toUpperCase()} | Period: ${bounds.periodLabel} | Range (UTC): ${bounds.start.toISOString()} to ${bounds.end.toISOString()}`,
+    ]);
+    ws.addRow([
+      `Company Tenant ID: ${companyId} | Exported At: ${new Date().toISOString()}`,
+    ]);
+    ws.addRow([]);
+
+    ws.getRow(1).font = { bold: true, size: 13 };
+    ws.getRow(2).font = { size: 10, color: { argb: 'FF475569' } };
+    ws.getRow(3).font = { size: 10, color: { argb: 'FF475569' } };
+
+    const headers = [
+      'Sl. No',
+      'Employee Code',
+      'Employee Name',
+      'Email',
+      'Department',
+      'Role',
+      'Attendance (Days)',
+      'Working Days',
+      'Attendance %',
+      'Base Salary (INR)',
+      'Increments (INR)',
+      'Deductions (INR)',
+      'Net Payout (INR)',
+      'Status',
+      'Period / Record Date',
+    ];
+
+    const headerRow = ws.addRow(headers);
+    headerRow.eachCell((cell) => {
+      cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10 };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'FF1E293B' },
+      };
+      cell.alignment = { vertical: 'middle', horizontal: 'left' };
+      cell.border = {
+        bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      };
+    });
+
+    employeeRows.forEach((row, idx) => {
+      const added = ws.addRow([
+        idx + 1,
+        row.employeeCode,
+        row.name,
+        row.email,
+        row.department,
+        row.role,
+        row.attendanceDays,
+        row.totalWorkingDays,
+        row.attendancePercent,
+        row.baseSalary,
+        row.increments,
+        row.deductions,
+        row.netPayout,
+        row.status,
+        new Date(row.timestamp).toISOString().split('T')[0],
+      ]);
+      [10, 11, 12, 13].forEach((colIdx) => {
+        added.getCell(colIdx).numFmt = '#,##0.00';
+      });
+      added.getCell(9).numFmt = '0.0';
+    });
+
+    const summaryRow = ws.addRow([
+      '',
+      'TOTAL / SUMMARY',
+      `${summary.totalEmployees} Employee(s)`,
+      `Active: ${summary.activeEmployees} | Terminated: ${summary.terminatedEmployees}`,
+      targetDepartment,
+      '',
+      '',
+      '',
+      summary.avgAttendancePercent,
+      summary.totalBaseSalary,
+      summary.totalIncrements,
+      summary.totalDeductions,
+      summary.totalNetPayout,
+      '',
+      bounds.periodSlug,
+    ]);
+    summaryRow.eachCell((cell) => {
+      cell.font = { bold: true, size: 10 };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'FFF1F5F9' },
+      };
+      cell.border = {
+        top: { style: 'medium', color: { argb: 'FF94A3B8' } },
+      };
+    });
+    [10, 11, 12, 13].forEach((colIdx) => {
+      summaryRow.getCell(colIdx).numFmt = '#,##0.00';
+    });
+
+    const colWidths = [8, 18, 24, 26, 18, 22, 16, 14, 14, 18, 18, 18, 18, 14, 18];
+    colWidths.forEach((w, i) => {
+      ws.getColumn(i + 1).width = w;
+    });
+
+    // Sheet 2: Department Activity & Audit Trail
+    const auditWs = workbook.addWorksheet('Department Activity');
+    auditWs.addRow([
+      `Department Operational Activity & Audit Trail — ${
+        targetDepartment === 'ALL' ? 'All Departments' : targetDepartment
+      }`,
+    ]);
+    auditWs.addRow([`Period: ${bounds.periodLabel} | Company ID: ${companyId}`]);
+    auditWs.addRow([]);
+    auditWs.getRow(1).font = { bold: true, size: 12 };
+
+    const auditHeaderRow = auditWs.addRow([
+      'Sl. No',
+      'Timestamp (UTC)',
+      'Module',
+      'Action',
+      'Movement Type',
+      'Performed By Role',
+      'Details',
+    ]);
+    auditHeaderRow.eachCell((cell) => {
+      cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10 };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'FF1E293B' },
+      };
+    });
+
+    auditLogs.forEach((log: any, idx: number) => {
+      auditWs.addRow([
+        idx + 1,
+        new Date(log.createdAt).toISOString(),
+        log.module || '-',
+        log.action || '-',
+        log.movementType || '-',
+        log.performedByRole || '-',
+        log.details || '-',
+      ]);
+    });
+
+    const auditTotals = auditWs.addRow([
+      '',
+      'TOTAL EVENTS',
+      `${auditLogs.length} Record(s)`,
+      '',
+      '',
+      '',
+      bounds.periodLabel,
+    ]);
+    auditTotals.font = { bold: true };
+    [8, 26, 18, 26, 18, 22, 56].forEach((w, i) => {
+      auditWs.getColumn(i + 1).width = w;
+    });
+
+    const arrayBuf = await workbook.xlsx.writeBuffer();
+    const buffer = Buffer.from(arrayBuf);
+    const safeDept = targetDepartment.replace(/[^A-Z0-9_-]/gi, '_');
+    const safeSlug = bounds.periodSlug.replace(/[^A-Z0-9_-]/gi, '_');
+    const fileName = `Department_Report_${safeDept}_${bounds.mode}_${safeSlug}.xlsx`;
+
+    await this.recordAuditMovement(user, {
+      action: 'DEPARTMENT_EXCEL_EXPORTED',
+      module: 'HR_PAYROLL',
+      details: `Exported ${fileName} (${bounds.periodLabel}) with ${summary.totalEmployees} workforce records and ${summary.totalActivityLogs} audit events.`,
+      movementType: 'OUTWARD',
+    });
+
+    return {
+      fileName,
+      buffer,
+      summary,
+    };
+  }
 
   async exportDepartmentEmployeesExcel(user: UserContext, department?: string) {
     if (!user?.companyId) {

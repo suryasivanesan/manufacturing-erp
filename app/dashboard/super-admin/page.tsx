@@ -43,6 +43,7 @@ import {
 import { UserPayload } from '../../../types/auth';
 import RolePermissionsMatrix from '../../../components/rbac/RolePermissionsMatrix';
 import ProductionCompletionPanel from '../../../components/production/ProductionCompletionPanel';
+import DepartmentExcelExportPanel from '../../../components/reports/DepartmentExcelExportPanel';
 
 interface RawMaterialItem {
   id: string;
@@ -3312,57 +3313,13 @@ export default function SuperAdminDashboardPage() {
         {/* =================================================================== */}
         {activeTab === 'export' && (
           <main className="max-w-7xl mx-auto px-4 py-4 space-y-4 w-full">
-            <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">
-                Department-wise Excel Spreadsheet Export
-              </h2>
-              <p className="text-sm text-slate-500">
-                Generate and download comprehensive personnel records formatted for Microsoft Excel with verified timestamps and tenant isolation checks.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm max-w-2xl space-y-4">
-              <div>
-                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
-                  Select Target Department
-                </label>
-                <select
-                  value={exportDepartment}
-                  onChange={(e) => setExportDepartment(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="ALL">All Departments (Plant-Wide Workforce)</option>
-                  <option value="PRODUCTION">Production Line Personnel</option>
-                  <option value="QUALITY">Quality &amp; Lab QA/QC</option>
-                  <option value="INVENTORY">Inventory &amp; Stores</option>
-                  <option value="PACKING">Packing &amp; Dispatch</option>
-                  <option value="LOGISTICS">Logistics &amp; Weighbridge</option>
-                  <option value="MACHINE_MAINTENANCE">Machine Maintenance</option>
-                  <option value="HR">Human Resources</option>
-                  <option value="SALES">Sales &amp; Distribution</option>
-                  <option value="FINANCE">Finance &amp; Accounts</option>
-                  <option value="SECURITY">Security &amp; EHS Safety</option>
-                </select>
-              </div>
-
-              <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/30 text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                <div className="font-bold text-blue-700 dark:text-blue-300">
-                  Export Format Specification:
-                </div>
-                <div>&bull; Output: Excel CSV / Spreadsheet XML formatted</div>
-                <div>&bull; Includes: Employee Code, Name, Email, Department, Designation, Role, Salary, Status</div>
-                <div>&bull; Security: Watermarked with Company ID #{tenantId} and exact timestamp</div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleDownloadExcel}
-                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-3 shadow-lg shadow-emerald-600/20 transition-all hover:scale-[1.01]"
-              >
-                <Download className="w-5 h-5" />
-                <span>Download Department Excel Spreadsheet</span>
-              </button>
-            </div>
+            <DepartmentExcelExportPanel
+              companyName={companyName}
+              tenantId={tenantId}
+              userRole={currentUser?.role}
+              userDepartment={currentUser?.department}
+              departments={companyDepartments}
+            />
           </main>
         )}
 
