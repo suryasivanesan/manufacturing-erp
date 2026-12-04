@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { SuperAdminController } from './super-admin.controller';
+import { RawMaterialsController } from './raw-materials.controller';
 import { SuperAdminService } from './super-admin.service';
 import { PrismaModule } from '../prisma/prisma.module';
 
 @Module({
   imports: [PrismaModule],
-  controllers: [SuperAdminController],
+  controllers: [SuperAdminController, RawMaterialsController],
   providers: [SuperAdminService],
   exports: [SuperAdminService],
 })

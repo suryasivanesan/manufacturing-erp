@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { SuperAdminService, UserContext } from './super-admin.service';
 import { CreateRawMaterialDto } from './dto/create-raw-material.dto';
+import { UpdateRawMaterialDto } from './dto/update-raw-material.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PayrollAdjustmentDto } from './dto/payroll-adjustment.dto';
 import { RbacToggleDto } from './dto/rbac-toggle.dto';
@@ -83,7 +84,17 @@ export class SuperAdminController {
   async updateRawMaterial(
     @Request() req: any,
     @Param('id') id: string,
-    @Body() dto: Partial<CreateRawMaterialDto>,
+    @Body() dto: UpdateRawMaterialDto,
+  ) {
+    const user = this.extractUser(req);
+    return this.superAdminService.updateRawMaterial(user, id, dto);
+  }
+
+  @Patch('raw-materials/:id')
+  async patchRawMaterial(
+    @Request() req: any,
+    @Param('id') id: string,
+    @Body() dto: UpdateRawMaterialDto,
   ) {
     const user = this.extractUser(req);
     return this.superAdminService.updateRawMaterial(user, id, dto);

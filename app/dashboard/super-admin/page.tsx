@@ -57,6 +57,7 @@ interface RawMaterialItem {
   reorderLevel: number;
   supplierName?: string;
   storageLocation?: string;
+  notes?: string;
 }
 
 interface ProductItem {
@@ -187,10 +188,21 @@ export default function SuperAdminDashboardPage() {
   const [isApprovalModalOpen, setIsApprovalModalOpen] = useState<boolean>(false);
   const [isRejectModalOpen, setIsRejectModalOpen] = useState<boolean>(false);
 
-  // Direct Raw Material Rate Override Modal
+  // Edit Raw Material & Rate Override Modal State
   const [selectedRmForRateEdit, setSelectedRmForRateEdit] = useState<RawMaterialItem | null>(null);
+  const [editRmName, setEditRmName] = useState<string>('');
+  const [editRmCode, setEditRmCode] = useState<string>('');
+  const [editRmCategory, setEditRmCategory] = useState<string>('');
+  const [editRmUnit, setEditRmUnit] = useState<string>('');
   const [directRateInput, setDirectRateInput] = useState<string>('');
+  const [editRmSellingPrice, setEditRmSellingPrice] = useState<string>('');
+  const [editRmStock, setEditRmStock] = useState<string>('');
+  const [editRmReorderLevel, setEditRmReorderLevel] = useState<string>('');
+  const [editRmSupplier, setEditRmSupplier] = useState<string>('');
+  const [editRmLocation, setEditRmLocation] = useState<string>('');
+  const [editRmNotes, setEditRmNotes] = useState<string>('');
   const [directRateReason, setDirectRateReason] = useState<string>('');
+  const [isSavingFullRm, setIsSavingFullRm] = useState<boolean>(false);
   const [isDirectRateModalOpen, setIsDirectRateModalOpen] = useState<boolean>(false);
 
   // Inline Raw Material Rate Quick-Edit State
@@ -459,36 +471,89 @@ export default function SuperAdminDashboardPage() {
     }
   };
 
-  const handleDirectRateOverride = async (e: React.FormEvent) => {
+  const populateEditRmForm = (rm: RawMaterialItem) => {
+    setSelectedRmForRateEdit(rm);
+    setEditRmName(rm.name || '');
+    setEditRmCode(rm.materialCode || '');
+    setEditRmCategory(rm.category || 'Raw Material');
+    setEditRmUnit(rm.unit || 'KG');
+    setDirectRateInput(String(rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0));
+    setEditRmSellingPrice(String(rm.sellingPrice ?? rm.rate ?? rm.costPrice ?? 0));
+    setEditRmStock(String(rm.currentStock ?? 0));
+    setEditRmReorderLevel(String(rm.reorderLevel ?? 10));
+    setEditRmSupplier(rm.supplierName || '');
+    setEditRmLocation(rm.storageLocation || '');
+    setEditRmNotes(rm.notes || '');
+    setDirectRateReason('');
+  };
+
+  const openEditRawMaterialModal = (rm: RawMaterialItem) => {
+    populateEditRmForm(rm);
+    setIsDirectRateModalOpen(true);
+  };
+
+  const handleUpdateRawMaterial = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedRmForRateEdit) return;
+    if (!selectedRmForRateEdit || isSavingFullRm) return;
+
+    const trimmedName = editRmName.trim();
+    const trimmedCode = editRmCode.trim();
+    const trimmedCategory = editRmCategory.trim();
+    const trimmedUnit = editRmUnit.trim();
     const newRate = parseFloat(directRateInput);
+    const newSellingPrice = parseFloat(editRmSellingPrice || '0');
+    const newStock = parseFloat(editRmStock || '0');
+    const newReorder = parseFloat(editRmReorderLevel || '0');
+
+    if (!trimmedName || !trimmedCode) {
+      setFeedbackError('Material Name and SKU / Code are required.');
+      return;
+    }
     if (isNaN(newRate) || newRate < 0) {
-      setFeedbackError('Please enter a valid non-negative rate.');
+      setFeedbackError('Please enter a valid non-negative active rate.');
+      return;
+    }
+    if (isNaN(newSellingPrice) || newSellingPrice < 0 || isNaN(newStock) || newStock < 0 || isNaN(newReorder) || newReorder < 0) {
+      setFeedbackError('Valuation price, stock, and threshold values must be non-negative.');
       return;
     }
 
     const token = localStorage.getItem('access_token');
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    setIsSavingFullRm(true);
+    setFeedbackError('');
 
     try {
-      const res = await fetch(`${apiUrl}/super-admin/raw-materials/${selectedRmForRateEdit.id}/rate`, {
+      const res = await fetch(`${apiUrl}/super-admin/raw-materials/${selectedRmForRateEdit.id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
+          name: trimmedName,
+          materialCode: trimmedCode,
+          category: trimmedCategory || 'General',
+          unit: trimmedUnit || 'KG',
           rate: newRate,
-          reason: directRateReason || 'Super Admin direct rate override',
+          unitPrice: newRate,
+          costPrice: newRate,
+          sellingPrice: newSellingPrice,
+          currentStock: newStock,
+          reorderLevel: newReorder,
+          supplierName: editRmSupplier.trim() || undefined,
+          storageLocation: editRmLocation.trim() || undefined,
+          notes: editRmNotes.trim() || undefined,
+          reason: directRateReason.trim() || undefined,
         }),
       });
 
       if (res.ok) {
         const data = await res.json();
-        setFeedbackSuccess(
-          `Raw material ${selectedRmForRateEdit.name} rate updated to ₹${newRate}. Recalculated cost prices for ${data.affectedProductsCount} products.`,
-        );
+        const recalculatedMsg = data.rateChanged
+          ? ` Recalculated BOM cost prices for ${data.affectedProductsCount ?? 0} product(s).`
+          : '';
+        setFeedbackSuccess(`Raw material "${trimmedName}" updated successfully.${recalculatedMsg}`);
         setIsDirectRateModalOpen(false);
         setSelectedRmForRateEdit(null);
         setDirectRateInput('');
@@ -496,10 +561,12 @@ export default function SuperAdminDashboardPage() {
         loadInitialData();
       } else {
         const err = await res.json().catch(() => ({}));
-        setFeedbackError(err.message || 'Failed to override raw material rate.');
+        setFeedbackError(err.message || 'Failed to update raw material details.');
       }
     } catch {
-      setFeedbackError('Network error overriding rate.');
+      setFeedbackError('Network error updating raw material.');
+    } finally {
+      setIsSavingFullRm(false);
     }
   };
 
@@ -1607,16 +1674,15 @@ export default function SuperAdminDashboardPage() {
                   type="button"
                   onClick={() => {
                     if (rawMaterials.length > 0) {
-                      setSelectedRmForRateEdit(rawMaterials[0]);
-                      setDirectRateInput(String(rawMaterials[0].rate ?? rawMaterials[0].costPrice ?? 0));
+                      openEditRawMaterialModal(rawMaterials[0]);
+                    } else {
+                      setFeedbackError('No raw materials available to edit yet.');
                     }
-                    setDirectRateReason('');
-                    setIsDirectRateModalOpen(true);
                   }}
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
                 >
                   <Edit3 className="w-4 h-4" />
-                  <span>Direct Rate Override</span>
+                  <span>Edit Raw Material / Rate</span>
                 </button>
               </div>
             </div>
@@ -1789,10 +1855,18 @@ export default function SuperAdminDashboardPage() {
                                       setEditingRmId(rm.id);
                                       setEditingRmRate(String(currentRate));
                                     }}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 font-bold text-xs transition-all"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 font-bold text-xs transition-all"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
-                                    <span>Fix / Update Rate</span>
+                                    <span>Fix Rate</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => openEditRawMaterialModal(rm)}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-800 dark:text-blue-300 font-bold text-xs transition-all"
+                                    title="Edit all details of this raw material"
+                                  >
+                                    <span>Edit All</span>
                                   </button>
                                 </div>
                               )}
@@ -2345,17 +2419,12 @@ export default function SuperAdminDashboardPage() {
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               type="button"
-                              onClick={() => {
-                                setSelectedRmForRateEdit(rm);
-                                setDirectRateInput(String(rm.rate ?? rm.costPrice ?? 0));
-                                setDirectRateReason('');
-                                setIsDirectRateModalOpen(true);
-                              }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-xs font-bold transition-all"
-                              title="Direct Rate Override (Auto-recalculates products)"
+                              onClick={() => openEditRawMaterialModal(rm)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-800 dark:text-blue-300 text-xs font-bold transition-all"
+                              title="Edit all details of this raw material (rate changes auto-recalculate products)"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
-                              <span>Edit Rate</span>
+                              <span>Edit Material</span>
                             </button>
                             <button
                               type="button"
@@ -3652,79 +3721,217 @@ export default function SuperAdminDashboardPage() {
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 6: DIRECT RAW MATERIAL RATE OVERRIDE                          */}
+      {/* MODAL 6: EDIT RAW MATERIAL (FULL DETAILS + RATE OVERRIDE)           */}
       {/* =================================================================== */}
       {isDirectRateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-amber-600" />
-                <h3 className="text-base font-bold">Direct Raw Material Rate Override</h3>
+                <Edit3 className="w-4 h-4 text-blue-600" />
+                <div>
+                  <h3 className="text-base font-bold">Edit Raw Material</h3>
+                  <p className="text-xs text-slate-500">Update material specifications, stock, supplier, or active rate.</p>
+                </div>
               </div>
               <button type="button" onClick={() => setIsDirectRateModalOpen(false)}>
                 <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
 
-            <form onSubmit={handleDirectRateOverride} className="space-y-4">
+            <form onSubmit={handleUpdateRawMaterial} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold mb-1">Select Raw Material *</label>
+                <label className="block text-xs font-bold mb-1">Raw Material Record</label>
                 <select
                   value={selectedRmForRateEdit?.id || ''}
                   onChange={(e) => {
                     const found = rawMaterials.find((rm) => rm.id === e.target.value);
-                    if (found) {
-                      setSelectedRmForRateEdit(found);
-                      setDirectRateInput(String(found.rate ?? found.costPrice ?? 0));
-                    }
+                    if (found) populateEditRmForm(found);
                   }}
                   required
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+                  className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
                 >
                   {rawMaterials.map((rm) => (
                     <option key={rm.id} value={rm.id}>
-                      {rm.name} ({rm.materialCode}) - Current: ₹{rm.rate ?? rm.costPrice ?? 0}/{rm.unit}
+                      {rm.name} ({rm.materialCode}) — Current Rate: ₹{rm.rate ?? rm.costPrice ?? 0}/{rm.unit}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {selectedRmForRateEdit && (
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs flex justify-between">
-                  <span className="text-slate-500">Current Rate:</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">
-                    ₹{Number(selectedRmForRateEdit.rate ?? selectedRmForRateEdit.costPrice ?? 0).toFixed(2)} / {selectedRmForRateEdit.unit}
-                  </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Material Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editRmName}
+                    onChange={(e) => setEditRmName(e.target.value)}
+                    placeholder="e.g. Stainless Steel Coil 304"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
                 </div>
-              )}
-
-              <div>
-                <label className="block text-xs font-bold mb-1">New Active Rate (₹ per unit) *</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  required
-                  value={directRateInput}
-                  onChange={(e) => setDirectRateInput(e.target.value)}
-                  placeholder="e.g. 34500.00"
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-mono font-bold"
-                />
+                <div>
+                  <label className="block text-xs font-bold mb-1">Material Code / SKU *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editRmCode}
+                    onChange={(e) => setEditRmCode(e.target.value)}
+                    placeholder="e.g. RM-SS304"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold mb-1">Adjustment Reason / Audit Note</label>
-                <input
-                  type="text"
-                  value={directRateReason}
-                  onChange={(e) => setDirectRateReason(e.target.value)}
-                  placeholder="e.g. Q4 Executive contract adjustment / Bulk index revision"
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Category *</label>
+                  <input
+                    type="text"
+                    list="rm-category-options"
+                    required
+                    value={editRmCategory}
+                    onChange={(e) => setEditRmCategory(e.target.value)}
+                    placeholder="e.g. Metals & Scrap"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                  <datalist id="rm-category-options">
+                    <option value="Metals & Scrap" />
+                    <option value="Polymers & Resins" />
+                    <option value="Chemicals & Solvents" />
+                    <option value="Packaging" />
+                    <option value="Electrical Components" />
+                    <option value="General" />
+                  </datalist>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Unit *</label>
+                  <input
+                    type="text"
+                    list="rm-unit-options"
+                    required
+                    value={editRmUnit}
+                    onChange={(e) => setEditRmUnit(e.target.value)}
+                    placeholder="e.g. KG, MT, LTR, PCS"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                  <datalist id="rm-unit-options">
+                    <option value="KG" />
+                    <option value="MT" />
+                    <option value="LTR" />
+                    <option value="PCS" />
+                    <option value="TON" />
+                    <option value="MTR" />
+                    <option value="BOX" />
+                    <option value="BAG" />
+                  </datalist>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Active Rate / Cost Price (₹ per unit) *</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={directRateInput}
+                    onChange={(e) => setDirectRateInput(e.target.value)}
+                    placeholder="e.g. 34500.00"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Valuation / Reference Price (₹)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={editRmSellingPrice}
+                    onChange={(e) => setEditRmSellingPrice(e.target.value)}
+                    placeholder="e.g. 38500.00"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Current Stock Quantity *</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={editRmStock}
+                    onChange={(e) => setEditRmStock(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Low Stock Threshold (Reorder Level) *</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={editRmReorderLevel}
+                    onChange={(e) => setEditRmReorderLevel(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Supplier Name</label>
+                  <input
+                    type="text"
+                    value={editRmSupplier}
+                    onChange={(e) => setEditRmSupplier(e.target.value)}
+                    placeholder="e.g. Jindal Industrial Supply"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Storage Location</label>
+                  <input
+                    type="text"
+                    value={editRmLocation}
+                    onChange={(e) => setEditRmLocation(e.target.value)}
+                    placeholder="e.g. Rack A-04 / Bay 2"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Material Notes</label>
+                  <input
+                    type="text"
+                    value={editRmNotes}
+                    onChange={(e) => setEditRmNotes(e.target.value)}
+                    placeholder="Grade specs, batch details, or handling note"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Adjustment / Audit Reason</label>
+                  <input
+                    type="text"
+                    value={directRateReason}
+                    onChange={(e) => setDirectRateReason(e.target.value)}
+                    placeholder="e.g. Supplier contract update / inventory correction"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
               </div>
 
               <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-200">
-                Direct rate updates will immediately trigger automated recalculation of BOM Cost Prices across all products in {companyName}.
+                Any change to the Active Rate automatically recalculates downstream BOM Cost Prices for all linked products in {companyName}.
               </div>
 
               <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -3737,9 +3944,10 @@ export default function SuperAdminDashboardPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow"
+                  disabled={isSavingFullRm}
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow"
                 >
-                  Override &amp; Recalculate
+                  {isSavingFullRm ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
             </form>

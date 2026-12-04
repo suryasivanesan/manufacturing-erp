@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRawMaterialDto } from './dto/create-raw-material.dto';
+import { UpdateRawMaterialDto } from './dto/update-raw-material.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PayrollAdjustmentDto } from './dto/payroll-adjustment.dto';
 import { RbacToggleDto } from './dto/rbac-toggle.dto';
@@ -235,67 +236,125 @@ export class SuperAdminService {
     return this.inMemoryRawMaterials.filter((m: any) => m.companyId === companyId || !m.companyId);
   }
 
-  async updateRawMaterial(user: UserContext, id: string, dto: Partial<CreateRawMaterialDto>) {
+  async updateRawMaterial(user: UserContext, id: string, dto: UpdateRawMaterialDto) {
     if (!user?.companyId) {
       throw new BadRequestException('Company association required.');
     }
     const companyId = user.companyId;
 
-    const newRate =
-      dto.rate != null
-        ? Number(dto.rate)
-        : dto.costPrice != null
-        ? Number(dto.costPrice)
-        : dto.unitPrice != null
-        ? Number(dto.unitPrice)
-        : undefined;
+    const resolvedCode = (dto.materialCode ?? dto.code ?? dto.sku)?.trim();
+    const resolvedStockRaw = dto.currentStock ?? dto.stock ?? dto.quantity;
+    const resolvedReorderRaw = dto.reorderLevel ?? dto.minStock ?? dto.lowStockThreshold;
+    const resolvedRateRaw = dto.rate ?? dto.unitPrice ?? dto.costPrice;
+    const resolvedSellingRaw = dto.sellingPrice;
+
+    const newRate = resolvedRateRaw != null ? Number(resolvedRateRaw) : undefined;
+    if (newRate !== undefined && (isNaN(newRate) || newRate < 0)) {
+      throw new BadRequestException('Valid non-negative rate is required.');
+    }
+
+    const newStock = resolvedStockRaw != null ? Number(resolvedStockRaw) : undefined;
+    if (newStock !== undefined && (isNaN(newStock) || newStock < 0)) {
+      throw new BadRequestException('Valid non-negative stock quantity is required.');
+    }
+
+    const newReorder = resolvedReorderRaw != null ? Number(resolvedReorderRaw) : undefined;
+    if (newReorder !== undefined && (isNaN(newReorder) || newReorder < 0)) {
+      throw new BadRequestException('Valid non-negative low stock threshold is required.');
+    }
+
+    const newSelling = resolvedSellingRaw != null ? Number(resolvedSellingRaw) : undefined;
+    if (newSelling !== undefined && (isNaN(newSelling) || newSelling < 0)) {
+      throw new BadRequestException('Valid non-negative valuation price is required.');
+    }
 
     const updateData: any = {
-      ...dto,
       updatedAt: new Date(),
+      updatedByRole: String(user.role || 'SUPER_ADMIN'),
     };
+    if (dto.name !== undefined && dto.name.trim()) updateData.name = dto.name.trim();
+    if (resolvedCode) updateData.materialCode = resolvedCode;
+    if (dto.category !== undefined && dto.category.trim()) updateData.category = dto.category.trim();
+    if (dto.unit !== undefined && dto.unit.trim()) updateData.unit = dto.unit.trim();
+    if (newStock !== undefined) updateData.currentStock = newStock;
+    if (newReorder !== undefined) updateData.reorderLevel = newReorder;
+    if (newSelling !== undefined) updateData.sellingPrice = newSelling;
+    if (dto.supplierName !== undefined) updateData.supplierName = dto.supplierName.trim() || null;
+    if (dto.storageLocation !== undefined) updateData.storageLocation = dto.storageLocation.trim() || null;
+    if (dto.notes !== undefined) updateData.notes = dto.notes.trim() || null;
     if (newRate !== undefined) {
       updateData.rate = newRate;
       updateData.unitPrice = newRate;
       updateData.costPrice = newRate;
-      updateData.updatedByRole = 'SUPER_ADMIN';
     }
+
+    let previousRate: number | undefined;
+    let prismaUpdated: any = null;
 
     try {
       if ((this.prisma as any).rawMaterial) {
-        const updated = await (this.prisma as any).rawMaterial.update({
+        const existing = await (this.prisma as any).rawMaterial.findFirst({
           where: { id, companyId },
-          data: updateData,
         });
-        await this.recordAuditMovement(user, {
-          action: 'RAW_MATERIAL_UPDATED',
-          module: 'INVENTORY',
-          details: `Updated raw material ${id} pricing/stock${newRate !== undefined ? ` (New Rate: ₹${newRate})` : ''}`,
-          movementType: 'TRANSFER',
-        });
-
-        if (newRate !== undefined) {
-          await this.recalculateCompanyProductCosts(companyId, id);
+        if (existing) {
+          previousRate = Number(existing.rate ?? existing.unitPrice ?? existing.costPrice ?? 0);
+          prismaUpdated = await (this.prisma as any).rawMaterial.update({
+            where: { id },
+            data: updateData,
+          });
         }
-
-        return updated;
       }
     } catch (err: unknown) {
       this.logger.warn(`Prisma rawMaterial update fallback: ${this.errMsg(err)}`);
     }
 
-    const idx = this.inMemoryRawMaterials.findIndex((m: any) => m.id === id);
+    const idx = this.inMemoryRawMaterials.findIndex(
+      (m: any) => m.id === id && (m.companyId === companyId || !m.companyId),
+    );
+    if (!prismaUpdated && idx === -1) {
+      throw new NotFoundException(`Raw material ${id} not found in your organization.`);
+    }
+
     if (idx !== -1) {
+      if (previousRate === undefined) {
+        previousRate = Number(
+          this.inMemoryRawMaterials[idx].rate ??
+            this.inMemoryRawMaterials[idx].unitPrice ??
+            this.inMemoryRawMaterials[idx].costPrice ??
+            0,
+        );
+      }
       this.inMemoryRawMaterials[idx] = {
         ...this.inMemoryRawMaterials[idx],
         ...updateData,
       };
-      if (newRate !== undefined) {
-        await this.recalculateCompanyProductCosts(companyId, id);
-      }
-      return this.inMemoryRawMaterials[idx];
     }
-    throw new NotFoundException(`Raw material ${id} not found.`);
+
+    const resultRecord = prismaUpdated || this.inMemoryRawMaterials[idx];
+    const rateChanged =
+      newRate !== undefined && (previousRate === undefined || Number(previousRate) !== Number(newRate));
+
+    let affectedProductsCount = 0;
+    if (newRate !== undefined) {
+      affectedProductsCount = await this.recalculateCompanyProductCosts(companyId, id);
+    }
+
+    await this.recordAuditMovement(user, {
+      action: 'RAW_MATERIAL_UPDATED',
+      module: 'INVENTORY',
+      details: `Updated raw material ${resultRecord.name} (${resultRecord.materialCode})${
+        newRate !== undefined ? ` | Rate: ₹${newRate}` : ''
+      }${affectedProductsCount > 0 ? ` | Recalculated ${affectedProductsCount} linked product(s)` : ''}${
+        dto.reason ? ` | Note: ${dto.reason}` : ''
+      }`,
+      movementType: 'TRANSFER',
+    });
+
+    return {
+      ...resultRecord,
+      rateChanged,
+      affectedProductsCount,
+    };
   }
 
   async deleteRawMaterial(user: UserContext, id: string) {
