@@ -1,15 +1,22 @@
 import {
   Injectable,
   BadRequestException,
+  ConflictException,
   NotFoundException,
   ForbiddenException,
   Logger,
 } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRawMaterialDto } from './dto/create-raw-material.dto';
 import { UpdateRawMaterialDto } from './dto/update-raw-material.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PayrollAdjustmentDto } from './dto/payroll-adjustment.dto';
+import {
+  CreateEmployeeDto,
+  TerminateEmployeeDto,
+  UpdateEmployeeDto,
+} from './dto/employee-management.dto';
 import { RbacToggleDto } from './dto/rbac-toggle.dto';
 import { CreateAuditEntryDto } from './dto/create-audit-entry.dto';
 
@@ -736,6 +743,634 @@ export class SuperAdminService {
 
     this.inMemoryProducts = this.inMemoryProducts.filter((p: any) => p.id !== id);
     return { success: true, message: 'Product removed from catalog.' };
+  }
+
+  // =========================================================================
+  // 5B. SUPER ADMIN EMPLOYEE MANAGEMENT (Add, Edit, Terminate / Reactivate)
+  // =========================================================================
+
+  private assertSuperAdminGovernance(user: UserContext) {
+    if (!user?.companyId) {
+      throw new BadRequestException('Company association required for employee governance.');
+    }
+    if (String(user.role || '').toUpperCase() !== 'SUPER_ADMIN') {
+      throw new ForbiddenException(
+        'Strict Super Admin governance required to manage employee records.',
+      );
+    }
+  }
+
+  private calculateCompensationMetrics(
+    baseSalaryRaw: number | undefined,
+    incrementsRaw: number | undefined,
+    deductionsRaw: number | undefined,
+    attendanceDaysRaw: number | undefined,
+    totalWorkingDaysRaw: number | undefined,
+    explicitPercentRaw?: number | undefined,
+  ) {
+    const baseSalary = Math.max(0, Number(baseSalaryRaw ?? 0));
+    const increments = Math.max(0, Number(incrementsRaw ?? 0));
+    const deductions = Math.max(0, Number(deductionsRaw ?? 0));
+    const totalWorkingDays = Math.max(1, Math.round(Number(totalWorkingDaysRaw ?? 26)));
+
+    let attendanceDays =
+      attendanceDaysRaw !== undefined
+        ? Math.max(0, Math.round(Number(attendanceDaysRaw)))
+        : totalWorkingDays;
+    if (attendanceDays > totalWorkingDays) {
+      attendanceDays = totalWorkingDays;
+    }
+
+    const attendancePercent =
+      explicitPercentRaw !== undefined && !isNaN(Number(explicitPercentRaw))
+        ? Math.min(100, Math.max(0, Math.round(Number(explicitPercentRaw) * 10) / 10))
+        : Math.round((attendanceDays / totalWorkingDays) * 1000) / 10;
+
+    const netPayout = Math.round((baseSalary + increments - deductions) * 100) / 100;
+
+    return {
+      baseSalary,
+      increments,
+      deductions,
+      netPayout,
+      attendanceDays,
+      totalWorkingDays,
+      attendancePercent,
+    };
+  }
+
+  private formatEmployeeRecord(emp: any) {
+    const netPayout = Number(
+      emp.netPayout ??
+        Number(emp.baseSalary || 0) + Number(emp.increments || 0) - Number(emp.deductions || 0),
+    );
+    const totalWorkingDays = Number(emp.totalWorkingDays || 26);
+    const attendanceDays = Number(emp.attendanceDays ?? totalWorkingDays);
+    const attendancePercent = Number(
+      emp.attendancePercent ??
+        (totalWorkingDays > 0
+          ? Math.round((attendanceDays / totalWorkingDays) * 1000) / 10
+          : 100),
+    );
+
+    return {
+      id: emp.id,
+      companyId: emp.companyId,
+      employeeCode: emp.employeeCode,
+      name: emp.name,
+      employeeName: emp.name,
+      email: emp.email || emp.user?.email || null,
+      phone: emp.phone || emp.user?.phone || null,
+      department: emp.department || 'PRODUCTION',
+      role: emp.role || 'PRODUCTION',
+      designation: emp.designation || null,
+      attendanceDays,
+      totalWorkingDays,
+      attendancePercent,
+      baseSalary: Number(emp.baseSalary || 0),
+      increments: Number(emp.increments || 0),
+      deductions: Number(emp.deductions || 0),
+      netPayout,
+      netSalary: netPayout,
+      status: String(emp.status || 'ACTIVE').toUpperCase(),
+      terminatedAt: emp.terminatedAt || null,
+      terminationReason: emp.terminationReason || null,
+      userId: emp.userId || null,
+      hasLoginAccess: Boolean(emp.userId),
+      loginActive: emp.user ? Boolean(emp.user.isActive) : false,
+      createdAt: emp.createdAt,
+      updatedAt: emp.updatedAt,
+    };
+  }
+
+  async getEmployees(user: UserContext) {
+    this.assertSuperAdminGovernance(user);
+    const companyId = user.companyId as string;
+
+    // Fetch existing Employee rows and company Users to keep Workforce & Roles in sync
+    const [existingEmployees, companyUsers] = await Promise.all([
+      this.prisma.employee.findMany({
+        where: { companyId },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              phone: true,
+              isActive: true,
+              role: true,
+              department: true,
+              designation: true,
+              employeeCode: true,
+            },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.user.findMany({
+        where: { companyId },
+        include: {
+          employeePayrolls: {
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+          },
+        },
+      }),
+    ]);
+
+    const linkedUserIds = new Set(
+      existingEmployees.map((e: any) => e.userId).filter(Boolean),
+    );
+    const existingCodes = new Set(
+      existingEmployees.map((e: any) => String(e.employeeCode).toUpperCase()),
+    );
+
+    let syncedNew = false;
+    for (const u of companyUsers) {
+      if (linkedUserIds.has(u.id)) continue;
+
+      const fullName =
+        [u.firstName, u.lastName].filter(Boolean).join(' ').trim() ||
+        u.email.split('@')[0];
+      let code =
+        (u.employeeCode && u.employeeCode.trim()) ||
+        `EMP-${String(u.department || 'GEN').substring(0, 4).toUpperCase()}-${String(
+          Math.floor(1000 + Math.random() * 9000),
+        )}`;
+      while (existingCodes.has(code.toUpperCase())) {
+        code = `EMP-${String(Math.floor(10000 + Math.random() * 90000))}`;
+      }
+      existingCodes.add(code.toUpperCase());
+
+      const latestPayroll = u.employeePayrolls?.[0];
+      const metrics = this.calculateCompensationMetrics(
+        latestPayroll?.baseSalary ?? 0,
+        latestPayroll?.increments ?? 0,
+        latestPayroll?.deductions ?? 0,
+        latestPayroll?.attendanceDays ?? 26,
+        latestPayroll?.totalWorkingDays ?? 26,
+      );
+
+      const derivedStatus = !u.isActive || latestPayroll?.status === 'TERMINATED'
+        ? 'TERMINATED'
+        : 'ACTIVE';
+
+      try {
+        await this.prisma.employee.create({
+          data: {
+            companyId,
+            employeeCode: code,
+            name: fullName,
+            email: u.email,
+            phone: u.phone || null,
+            department: u.department || 'PRODUCTION',
+            role: u.role || 'PRODUCTION',
+            designation: u.designation || null,
+            ...metrics,
+            status: derivedStatus,
+            terminatedAt: derivedStatus === 'TERMINATED' ? new Date() : null,
+            userId: u.id,
+          },
+        });
+        syncedNew = true;
+      } catch (err: unknown) {
+        this.logger.warn(
+          `Employee sync skip for user ${u.id}: ${this.errMsg(err)}`,
+        );
+      }
+    }
+
+    const finalList = syncedNew
+      ? await this.prisma.employee.findMany({
+          where: { companyId },
+          include: {
+            user: {
+              select: {
+                id: true,
+                email: true,
+                phone: true,
+                isActive: true,
+                role: true,
+                department: true,
+                designation: true,
+                employeeCode: true,
+              },
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+        })
+      : existingEmployees;
+
+    return finalList.map((e: any) => this.formatEmployeeRecord(e));
+  }
+
+  async createEmployee(user: UserContext, dto: CreateEmployeeDto) {
+    this.assertSuperAdminGovernance(user);
+    const companyId = user.companyId as string;
+
+    const trimmedName = dto.name.trim();
+    if (!trimmedName) {
+      throw new BadRequestException('Employee name is required.');
+    }
+
+    const department = (dto.department || 'PRODUCTION').trim().toUpperCase();
+    const role = (dto.role || department || 'PRODUCTION').trim().toUpperCase();
+    const status =
+      dto.status && dto.status.trim().toUpperCase() === 'TERMINATED'
+        ? 'TERMINATED'
+        : 'ACTIVE';
+
+    const employeeCode =
+      dto.employeeCode?.trim() ||
+      `EMP-${department.substring(0, 4)}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const duplicateCode = await this.prisma.employee.findFirst({
+      where: { companyId, employeeCode },
+    });
+    if (duplicateCode) {
+      throw new ConflictException(
+        `Employee code "${employeeCode}" already exists in this company.`,
+      );
+    }
+
+    const normalizedEmail = dto.email?.trim().toLowerCase() || null;
+    const metrics = this.calculateCompensationMetrics(
+      dto.baseSalary,
+      dto.increments,
+      dto.deductions,
+      dto.attendanceDays ?? dto.attendance,
+      dto.totalWorkingDays,
+      dto.attendancePercent,
+    );
+
+    let linkedUserId: string | null = null;
+
+    if (normalizedEmail) {
+      const existingUser = await this.prisma.user.findUnique({
+        where: { email: normalizedEmail },
+      });
+
+      if (existingUser && existingUser.companyId !== companyId) {
+        throw new ConflictException(
+          `Email "${normalizedEmail}" is already registered under another company.`,
+        );
+      }
+
+      if (existingUser) {
+        linkedUserId = existingUser.id;
+        await this.prisma.user.update({
+          where: { id: existingUser.id },
+          data: {
+            department,
+            role,
+            phone: dto.phone?.trim() || existingUser.phone,
+            employeeCode: existingUser.employeeCode || employeeCode,
+            isActive: status === 'ACTIVE',
+          },
+        });
+      } else if (dto.createLogin === true || (dto.password && dto.password.trim().length > 0)) {
+        const rawPassword = dto.password?.trim() || 'Welcome@123';
+        if (rawPassword.length < 6) {
+          throw new BadRequestException('Login password must be at least 6 characters.');
+        }
+        const hashedPassword = await bcrypt.hash(rawPassword, 10);
+        const nameParts = trimmedName.split(/\s+/);
+        const firstName = nameParts[0] || trimmedName;
+        const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
+
+        const createdUser = await this.prisma.user.create({
+          data: {
+            email: normalizedEmail,
+            password: hashedPassword,
+            firstName,
+            lastName,
+            phone: dto.phone?.trim() || null,
+            employeeCode,
+            department,
+            designation: dto.designation?.trim() || 'ASSOCIATE_MANAGER',
+            role,
+            companyId,
+            isActive: status === 'ACTIVE',
+          },
+        });
+        linkedUserId = createdUser.id;
+      }
+    }
+
+    const created = await this.prisma.$transaction(async (tx) => {
+      const emp = await tx.employee.create({
+        data: {
+          companyId,
+          employeeCode,
+          name: trimmedName,
+          email: normalizedEmail,
+          phone: dto.phone?.trim() || null,
+          department,
+          role,
+          designation: dto.designation?.trim() || null,
+          ...metrics,
+          status,
+          terminatedAt: status === 'TERMINATED' ? new Date() : null,
+          userId: linkedUserId,
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              phone: true,
+              isActive: true,
+            },
+          },
+        },
+      });
+
+      if (linkedUserId) {
+        const currentMonth = `${new Date().getFullYear()}-${String(
+          new Date().getMonth() + 1,
+        ).padStart(2, '0')}`;
+        await tx.employeePayroll.create({
+          data: {
+            companyId,
+            userId: linkedUserId,
+            month: currentMonth,
+            year: new Date().getFullYear(),
+            baseSalary: metrics.baseSalary,
+            increments: metrics.increments,
+            deductions: metrics.deductions,
+            netSalary: metrics.netPayout,
+            attendanceDays: metrics.attendanceDays,
+            totalWorkingDays: metrics.totalWorkingDays,
+            status,
+            paymentStatus: 'PROCESSED',
+            remarks: 'Initialized by Super Admin Employee Management',
+          },
+        });
+      }
+
+      return emp;
+    });
+
+    await this.recordAuditMovement(user, {
+      action: 'EMPLOYEE_CREATED',
+      module: 'HR_PAYROLL',
+      details: `Added employee ${created.name} (${created.employeeCode}) in ${created.department} [${created.role}] | Net Payout: INR ${created.netPayout}${
+        linkedUserId ? ' | Login account linked' : ''
+      }`,
+      movementType: 'STATUS_CHANGE',
+      userId: linkedUserId || undefined,
+    });
+
+    return this.formatEmployeeRecord(created);
+  }
+
+  async updateEmployee(user: UserContext, id: string, dto: UpdateEmployeeDto) {
+    this.assertSuperAdminGovernance(user);
+    const companyId = user.companyId as string;
+
+    const existing = await this.prisma.employee.findFirst({
+      where: {
+        companyId,
+        OR: [{ id }, { userId: id }],
+      },
+      include: { user: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Employee record not found in your organization.');
+    }
+
+    const finalName = dto.name !== undefined ? dto.name.trim() || existing.name : existing.name;
+    const finalDepartment =
+      dto.department !== undefined
+        ? dto.department.trim().toUpperCase() || existing.department
+        : existing.department;
+    const finalRole =
+      dto.role !== undefined
+        ? dto.role.trim().toUpperCase() || existing.role
+        : existing.role;
+    const finalCode =
+      dto.employeeCode !== undefined && dto.employeeCode.trim()
+        ? dto.employeeCode.trim()
+        : existing.employeeCode;
+
+    if (finalCode !== existing.employeeCode) {
+      const conflict = await this.prisma.employee.findFirst({
+        where: { companyId, employeeCode: finalCode, id: { not: existing.id } },
+      });
+      if (conflict) {
+        throw new ConflictException(`Employee code "${finalCode}" is already assigned.`);
+      }
+    }
+
+    const finalStatus =
+      dto.status !== undefined
+        ? dto.status.trim().toUpperCase() === 'TERMINATED'
+          ? 'TERMINATED'
+          : 'ACTIVE'
+        : existing.status;
+
+    if (finalStatus === 'TERMINATED' && existing.userId === user.id) {
+      throw new BadRequestException('You cannot terminate your own active Super Admin account.');
+    }
+
+    const metrics = this.calculateCompensationMetrics(
+      dto.baseSalary ?? existing.baseSalary,
+      dto.increments ?? existing.increments,
+      dto.deductions ?? existing.deductions,
+      dto.attendanceDays ?? dto.attendance ?? existing.attendanceDays,
+      dto.totalWorkingDays ?? existing.totalWorkingDays,
+      dto.attendancePercent,
+    );
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const emp = await tx.employee.update({
+        where: { id: existing.id },
+        data: {
+          employeeCode: finalCode,
+          name: finalName,
+          email:
+            dto.email !== undefined
+              ? dto.email.trim().toLowerCase() || null
+              : existing.email,
+          phone:
+            dto.phone !== undefined ? dto.phone.trim() || null : existing.phone,
+          department: finalDepartment,
+          role: finalRole,
+          designation:
+            dto.designation !== undefined
+              ? dto.designation.trim() || null
+              : existing.designation,
+          ...metrics,
+          status: finalStatus,
+          terminatedAt:
+            finalStatus === 'TERMINATED'
+              ? existing.terminatedAt || new Date()
+              : null,
+          terminationReason:
+            finalStatus === 'TERMINATED'
+              ? dto.terminationReason ?? existing.terminationReason
+              : null,
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              phone: true,
+              isActive: true,
+            },
+          },
+        },
+      });
+
+      if (existing.userId) {
+        const nameParts = finalName.split(/\s+/);
+        const firstName = nameParts[0] || finalName;
+        const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
+
+        await tx.user.update({
+          where: { id: existing.userId },
+          data: {
+            firstName,
+            lastName,
+            phone:
+              dto.phone !== undefined ? dto.phone.trim() || null : undefined,
+            department: finalDepartment,
+            role: finalRole,
+            employeeCode: finalCode,
+            ...(existing.userId !== user.id
+              ? { isActive: finalStatus === 'ACTIVE' }
+              : {}),
+          },
+        });
+
+        const currentMonth = `${new Date().getFullYear()}-${String(
+          new Date().getMonth() + 1,
+        ).padStart(2, '0')}`;
+        await tx.employeePayroll.updateMany({
+          where: { userId: existing.userId, companyId, month: currentMonth },
+          data: {
+            baseSalary: metrics.baseSalary,
+            increments: metrics.increments,
+            deductions: metrics.deductions,
+            netSalary: metrics.netPayout,
+            attendanceDays: metrics.attendanceDays,
+            totalWorkingDays: metrics.totalWorkingDays,
+            status: finalStatus,
+          },
+        });
+      }
+
+      return emp;
+    });
+
+    await this.recordAuditMovement(user, {
+      action: 'EMPLOYEE_UPDATED',
+      module: 'HR_PAYROLL',
+      details: `Updated employee ${updated.name} (${updated.employeeCode}) [${updated.department}/${updated.role}] | Net Payout: INR ${updated.netPayout} | Status: ${updated.status}`,
+      movementType: 'STATUS_CHANGE',
+      userId: existing.userId || undefined,
+    });
+
+    return this.formatEmployeeRecord(updated);
+  }
+
+  async terminateEmployee(
+    user: UserContext,
+    id: string,
+    dto?: TerminateEmployeeDto,
+  ) {
+    this.assertSuperAdminGovernance(user);
+    const companyId = user.companyId as string;
+
+    const existing = await this.prisma.employee.findFirst({
+      where: {
+        companyId,
+        OR: [{ id }, { userId: id }],
+      },
+      include: { user: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Employee record not found in your organization.');
+    }
+
+    const requestedAction = (dto?.action || dto?.status || 'TERMINATED')
+      .trim()
+      .toUpperCase();
+    const isReactivate =
+      requestedAction === 'ACTIVE' ||
+      requestedAction === 'REACTIVATE' ||
+      requestedAction === 'HIRE';
+    const nextStatus = isReactivate ? 'ACTIVE' : 'TERMINATED';
+
+    if (nextStatus === 'TERMINATED' && existing.userId === user.id) {
+      throw new BadRequestException(
+        'Super Admin cannot terminate their own active login account.',
+      );
+    }
+
+    const reasonText =
+      (dto?.terminationReason || dto?.reason)?.trim() ||
+      (nextStatus === 'TERMINATED'
+        ? 'Terminated via Super Admin Governance'
+        : null);
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const emp = await tx.employee.update({
+        where: { id: existing.id },
+        data: {
+          status: nextStatus,
+          terminatedAt: nextStatus === 'TERMINATED' ? new Date() : null,
+          terminationReason: nextStatus === 'TERMINATED' ? reasonText : null,
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              phone: true,
+              isActive: true,
+            },
+          },
+        },
+      });
+
+      // Block or restore login access on linked User while keeping historical EmployeePayroll intact
+      if (existing.userId) {
+        await tx.user.update({
+          where: { id: existing.userId },
+          data: { isActive: nextStatus === 'ACTIVE' },
+        });
+      }
+
+      return emp;
+    });
+
+    await this.recordAuditMovement(user, {
+      action:
+        nextStatus === 'TERMINATED'
+          ? 'EMPLOYEE_TERMINATED'
+          : 'EMPLOYEE_REACTIVATED',
+      module: 'HR_PAYROLL',
+      details: `${nextStatus === 'TERMINATED' ? 'Terminated' : 'Reactivated'} employee ${
+        updated.name
+      } (${updated.employeeCode})${reasonText ? ` — Reason: ${reasonText}` : ''}${
+        existing.userId ? ' | Login access updated' : ''
+      }`,
+      movementType: 'STATUS_CHANGE',
+      userId: existing.userId || undefined,
+    });
+
+    return {
+      success: true,
+      message:
+        nextStatus === 'TERMINATED'
+          ? `Employee ${updated.name} marked TERMINATED${existing.userId ? ' and login access revoked' : ''}.`
+          : `Employee ${updated.name} reactivated cleanly.`,
+      employee: this.formatEmployeeRecord(updated),
+    };
   }
 
   // =========================================================================

@@ -144,6 +144,31 @@ interface PayrollItem {
   isActiveUser?: boolean;
 }
 
+interface EmployeeGovernanceItem {
+  id: string;
+  companyId: string;
+  employeeCode: string;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  department: string;
+  role: string;
+  designation?: string | null;
+  attendanceDays: number;
+  totalWorkingDays: number;
+  attendancePercent: number;
+  baseSalary: number;
+  increments: number;
+  deductions: number;
+  netPayout: number;
+  status: 'ACTIVE' | 'TERMINATED' | string;
+  terminatedAt?: string | null;
+  terminationReason?: string | null;
+  userId?: string | null;
+  hasLoginAccess?: boolean;
+  loginActive?: boolean;
+}
+
 interface AuditLogItem {
   id: string;
   action: string;
@@ -176,6 +201,9 @@ export default function SuperAdminDashboardPage() {
   const [rawMaterials, setRawMaterials] = useState<RawMaterialItem[]>([]);
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [payrolls, setPayrolls] = useState<PayrollItem[]>([]);
+  const [managedEmployees, setManagedEmployees] = useState<EmployeeGovernanceItem[]>([]);
+  const [companyDepartments, setCompanyDepartments] = useState<Array<{ key: string; label?: string; name?: string }>>([]);
+  const [companyRoles, setCompanyRoles] = useState<string[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
   const [employees, setEmployees] = useState<any[]>([]);
 
@@ -276,6 +304,30 @@ export default function SuperAdminDashboardPage() {
   const [adjAttendance, setAdjAttendance] = useState('26');
   const [adjRemarks, setAdjRemarks] = useState('Super Admin Performance Bonus');
 
+  // Employee Governance Modals State (Add / Edit / Terminate / Reactivate)
+  const [isEmployeeModalOpen, setIsEmployeeModalOpen] = useState(false);
+  const [editingEmployee, setEditingEmployee] = useState<EmployeeGovernanceItem | null>(null);
+  const [empCodeInput, setEmpCodeInput] = useState('');
+  const [empNameInput, setEmpNameInput] = useState('');
+  const [empEmailInput, setEmpEmailInput] = useState('');
+  const [empPhoneInput, setEmpPhoneInput] = useState('');
+  const [empDeptInput, setEmpDeptInput] = useState('PRODUCTION');
+  const [empRoleInput, setEmpRoleInput] = useState('PRODUCTION');
+  const [empAttendanceInput, setEmpAttendanceInput] = useState('26');
+  const [empTotalWorkingDaysInput, setEmpTotalWorkingDaysInput] = useState('26');
+  const [empBaseSalaryInput, setEmpBaseSalaryInput] = useState('35000');
+  const [empIncrementsInput, setEmpIncrementsInput] = useState('0');
+  const [empDeductionsInput, setEmpDeductionsInput] = useState('0');
+  const [empStatusInput, setEmpStatusInput] = useState<'ACTIVE' | 'TERMINATED'>('ACTIVE');
+  const [empCreateLogin, setEmpCreateLogin] = useState(false);
+  const [empPasswordInput, setEmpPasswordInput] = useState('');
+  const [isSavingEmployee, setIsSavingEmployee] = useState(false);
+
+  const [isTerminateModalOpen, setIsTerminateModalOpen] = useState(false);
+  const [terminatingEmployee, setTerminatingEmployee] = useState<EmployeeGovernanceItem | null>(null);
+  const [terminationReasonInput, setTerminationReasonInput] = useState('');
+  const [isUpdatingTermStatus, setIsUpdatingTermStatus] = useState(false);
+
   useEffect(() => {
     setMounted(true);
     const savedTheme = localStorage.getItem('theme');
@@ -367,6 +419,34 @@ export default function SuperAdminDashboardPage() {
           setRateRequests(Array.isArray(reqData) ? reqData : []);
         }
 
+        // Fetch Employees & Governance Compensation List (SUPER_ADMIN scoped)
+        const empRes = await fetch(`${apiUrl}/super-admin/employees`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (empRes.ok) {
+          const empData = await empRes.json();
+          setManagedEmployees(Array.isArray(empData) ? empData : []);
+        }
+
+        // Fetch Company Departments & Allowed Roles Hierarchy
+        const hierarchyRes = await fetch(`${apiUrl}/users/hierarchy`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (hierarchyRes.ok) {
+          const hierarchyData = await hierarchyRes.json();
+          if (Array.isArray(hierarchyData?.departments)) {
+            setCompanyDepartments(
+              hierarchyData.departments.map((d: any) => ({
+                key: d.key || d.department || String(d),
+                label: d.label || d.name || String(d.key || d).replace(/_/g, ' '),
+              })),
+            );
+          }
+          if (Array.isArray(hierarchyData?.roles)) {
+            setCompanyRoles(hierarchyData.roles);
+          }
+        }
+
         // Fetch Payrolls
         const payRes = await fetch(`${apiUrl}/super-admin/payroll`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -408,6 +488,9 @@ export default function SuperAdminDashboardPage() {
     setRawMaterials([]);
     setProducts([]);
     setPayrolls([]);
+    setManagedEmployees([]);
+    setCompanyDepartments([]);
+    setCompanyRoles([]);
     setAuditLogs([]);
     setEmployees([]);
     setNotifications([]);
@@ -1080,6 +1163,270 @@ export default function SuperAdminDashboardPage() {
       setFeedbackSuccess('Product removed from catalog.');
     } catch {
       setFeedbackError('Failed to delete product.');
+    }
+  };
+
+  // =========================================================================
+  // ACTIONS: EMPLOYEE GOVERNANCE & PAYROLL (Add, Edit, Terminate / Reactivate)
+  // =========================================================================
+
+  const isStrictSuperAdmin =
+    String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN';
+
+  const openAddEmployeeModal = () => {
+    setEditingEmployee(null);
+    setEmpCodeInput('');
+    setEmpNameInput('');
+    setEmpEmailInput('');
+    setEmpPhoneInput('');
+    const defaultDept = companyDepartments[0]?.key || 'PRODUCTION';
+    setEmpDeptInput(defaultDept);
+    setEmpRoleInput(defaultDept);
+    setEmpAttendanceInput('26');
+    setEmpTotalWorkingDaysInput('26');
+    setEmpBaseSalaryInput('35000');
+    setEmpIncrementsInput('0');
+    setEmpDeductionsInput('0');
+    setEmpStatusInput('ACTIVE');
+    setEmpCreateLogin(false);
+    setEmpPasswordInput('');
+    setIsEmployeeModalOpen(true);
+  };
+
+  const openEditEmployeeModal = (emp: EmployeeGovernanceItem) => {
+    setEditingEmployee(emp);
+    setEmpCodeInput(emp.employeeCode || '');
+    setEmpNameInput(emp.name || '');
+    setEmpEmailInput(emp.email || '');
+    setEmpPhoneInput(emp.phone || '');
+    setEmpDeptInput(emp.department || 'PRODUCTION');
+    setEmpRoleInput(emp.role || emp.department || 'PRODUCTION');
+    setEmpAttendanceInput(String(emp.attendanceDays ?? 26));
+    setEmpTotalWorkingDaysInput(String(emp.totalWorkingDays ?? 26));
+    setEmpBaseSalaryInput(String(emp.baseSalary ?? 0));
+    setEmpIncrementsInput(String(emp.increments ?? 0));
+    setEmpDeductionsInput(String(emp.deductions ?? 0));
+    setEmpStatusInput(emp.status === 'TERMINATED' ? 'TERMINATED' : 'ACTIVE');
+    setEmpCreateLogin(false);
+    setEmpPasswordInput('');
+    setIsEmployeeModalOpen(true);
+  };
+
+  const handleSaveEmployee = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!empNameInput.trim()) {
+      setFeedbackError('Employee Name is required.');
+      return;
+    }
+
+    const baseSalary = parseFloat(empBaseSalaryInput || '0');
+    const increments = parseFloat(empIncrementsInput || '0');
+    const deductions = parseFloat(empDeductionsInput || '0');
+    const attendanceDays = parseInt(empAttendanceInput || '26', 10);
+    const totalWorkingDays = Math.max(1, parseInt(empTotalWorkingDaysInput || '26', 10));
+
+    if (
+      isNaN(baseSalary) ||
+      baseSalary < 0 ||
+      isNaN(increments) ||
+      increments < 0 ||
+      isNaN(deductions) ||
+      deductions < 0 ||
+      isNaN(attendanceDays) ||
+      attendanceDays < 0
+    ) {
+      setFeedbackError('Salary, increments, deductions, and attendance must be non-negative.');
+      return;
+    }
+
+    const token = localStorage.getItem('access_token');
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    setIsSavingEmployee(true);
+    setFeedbackError(null);
+
+    try {
+      if (editingEmployee) {
+        const res = await fetch(
+          `${apiUrl}/super-admin/employees/${editingEmployee.id}`,
+          {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              employeeCode: empCodeInput.trim() || undefined,
+              name: empNameInput.trim(),
+              email: empEmailInput.trim() || undefined,
+              phone: empPhoneInput.trim() || undefined,
+              department: empDeptInput,
+              role: empRoleInput,
+              attendanceDays,
+              totalWorkingDays,
+              baseSalary,
+              increments,
+              deductions,
+              status: empStatusInput,
+            }),
+          },
+        );
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          setFeedbackError(err.message || 'Failed to update employee details.');
+          return;
+        }
+        const updated = await res.json();
+        setManagedEmployees((prev) =>
+          prev.map((item) => (item.id === updated.id ? updated : item)),
+        );
+        setFeedbackSuccess(
+          `Updated employee ${updated.name} (${updated.employeeCode}) — Net Payout ₹${Number(updated.netPayout || 0).toLocaleString()}.`,
+        );
+        setIsEmployeeModalOpen(false);
+        setEditingEmployee(null);
+      } else {
+        const res = await fetch(`${apiUrl}/super-admin/employees`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            employeeCode: empCodeInput.trim() || undefined,
+            name: empNameInput.trim(),
+            email: empEmailInput.trim() || undefined,
+            phone: empPhoneInput.trim() || undefined,
+            department: empDeptInput,
+            role: empRoleInput,
+            attendanceDays,
+            totalWorkingDays,
+            baseSalary,
+            increments,
+            deductions,
+            status: 'ACTIVE',
+            createLogin: Boolean(empEmailInput.trim() && empCreateLogin),
+            password:
+              empCreateLogin && empPasswordInput.trim()
+                ? empPasswordInput.trim()
+                : undefined,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          setFeedbackError(err.message || 'Failed to add employee.');
+          return;
+        }
+        const created = await res.json();
+        setManagedEmployees((prev) => [created, ...prev]);
+        setFeedbackSuccess(
+          `Added employee ${created.name} (${created.employeeCode}) to ${created.department}.`,
+        );
+        setIsEmployeeModalOpen(false);
+      }
+      loadInitialData();
+    } catch {
+      setFeedbackError('Network error saving employee governance record.');
+    } finally {
+      setIsSavingEmployee(false);
+    }
+  };
+
+  const openTerminateModal = (emp: EmployeeGovernanceItem) => {
+    setTerminatingEmployee(emp);
+    setTerminationReasonInput('');
+    setIsTerminateModalOpen(true);
+  };
+
+  const handleConfirmTerminate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!terminatingEmployee) return;
+
+    const token = localStorage.getItem('access_token');
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    setIsUpdatingTermStatus(true);
+    setFeedbackError(null);
+
+    try {
+      const res = await fetch(
+        `${apiUrl}/super-admin/employees/${terminatingEmployee.id}/terminate`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            status: 'TERMINATED',
+            action: 'TERMINATE',
+            reason: terminationReasonInput.trim() || undefined,
+          }),
+        },
+      );
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setFeedbackError(err.message || 'Failed to terminate employee.');
+        return;
+      }
+      const data = await res.json();
+      if (data?.employee) {
+        setManagedEmployees((prev) =>
+          prev.map((item) => (item.id === data.employee.id ? data.employee : item)),
+        );
+      }
+      setFeedbackSuccess(
+        data?.message || `Employee ${terminatingEmployee.name} marked as TERMINATED.`,
+      );
+      setIsTerminateModalOpen(false);
+      setTerminatingEmployee(null);
+      setTerminationReasonInput('');
+      loadInitialData();
+    } catch {
+      setFeedbackError('Network error updating employee termination status.');
+    } finally {
+      setIsUpdatingTermStatus(false);
+    }
+  };
+
+  const handleReactivateEmployee = async (emp: EmployeeGovernanceItem) => {
+    const token = localStorage.getItem('access_token');
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    setIsUpdatingTermStatus(true);
+    setFeedbackError(null);
+
+    try {
+      const res = await fetch(
+        `${apiUrl}/super-admin/employees/${emp.id}/terminate`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            status: 'ACTIVE',
+            action: 'REACTIVATE',
+          }),
+        },
+      );
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setFeedbackError(err.message || 'Failed to re-activate employee.');
+        return;
+      }
+      const data = await res.json();
+      if (data?.employee) {
+        setManagedEmployees((prev) =>
+          prev.map((item) => (item.id === data.employee.id ? data.employee : item)),
+        );
+      }
+      setFeedbackSuccess(
+        data?.message || `Employee ${emp.name} reactivated to ACTIVE.`,
+      );
+      loadInitialData();
+    } catch {
+      setFeedbackError('Network error reactivating employee.');
+    } finally {
+      setIsUpdatingTermStatus(false);
     }
   };
 
@@ -2799,21 +3146,31 @@ export default function SuperAdminDashboardPage() {
                 <h2 className="text-lg font-black text-slate-900 dark:text-white">
                   Employee Attendance &amp; Payroll Governance
                 </h2>
-                <p className="text-sm text-slate-500">
-                  Track monthly attendance, authorize increments/deductions, and enforce <strong>Hire / Terminate</strong> status flags.
+                <p className="text-xs text-slate-500">
+                  Manage company workforce, monthly attendance, salary increments/deductions, and <strong>Edit / Terminate / Re-activate</strong> lifecycle governance for {companyName}.
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold">
-                  Period: November 2026
+              <div className="flex items-center gap-2.5">
+                <span className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold">
+                  Period: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </span>
+                {isStrictSuperAdmin && (
+                  <button
+                    type="button"
+                    onClick={openAddEmployeeModal}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>+ Add Employee</span>
+                  </button>
+                )}
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-sm border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto shadow-sm">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="py-2.5 px-3">Employee</th>
                     <th className="py-2.5 px-3">Department</th>
@@ -2827,73 +3184,123 @@ export default function SuperAdminDashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
-                  {payrolls.map((p) => {
-                    const isTerminated = p.status === 'TERMINATED';
-                    return (
-                      <tr key={p.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                        <td className="py-2.5 px-3">
-                          <div className="font-bold text-slate-900 dark:text-white">
-                            {p.employeeName || 'Plant Personnel'}
-                          </div>
-                          <div className="text-xs font-mono text-slate-400">
-                            {p.employeeCode || p.userId}
-                          </div>
-                        </td>
-                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
-                          {p.department || 'OPERATIONS'}
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <span className="font-bold">{p.attendanceDays}</span> / {p.totalWorkingDays} days
-                        </td>
-                        <td className="py-2.5 px-3 font-mono">₹{p.baseSalary.toLocaleString()}</td>
-                        <td className="py-2.5 px-3 font-mono text-emerald-600 font-bold">+₹{p.increments.toLocaleString()}</td>
-                        <td className="py-2.5 px-3 font-mono text-red-500 font-bold">-₹{p.deductions.toLocaleString()}</td>
-                        <td className="py-2.5 px-3 font-mono font-black text-slate-900 dark:text-white">
-                          ₹{p.netSalary.toLocaleString()}
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-black ${
-                              isTerminated
-                                ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'
-                                : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
-                            }`}
-                          >
-                            {p.status}
-                          </span>
-                        </td>
-                        <td className="py-2.5 px-3 text-right space-x-2">
-                          {/* Adjust Increment / Salary button */}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedPayrollUser(p);
-                              setAdjIncrement(String(p.increments));
-                              setAdjDeduction(String(p.deductions));
-                              setAdjAttendance(String(p.attendanceDays));
-                              setIsAdjustmentModalOpen(true);
-                            }}
-                            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-bold transition-all"
-                          >
-                            Adjust
-                          </button>
+                  {managedEmployees.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} className="py-8 text-center text-xs text-slate-500">
+                        {isStrictSuperAdmin
+                          ? 'No employees recorded for this company yet. Click "+ Add Employee" to add personnel.'
+                          : 'Employee governance is restricted to Super Admin accounts.'}
+                      </td>
+                    </tr>
+                  ) : (
+                    managedEmployees.map((emp) => {
+                      const isTerminated = emp.status === 'TERMINATED';
+                      return (
+                        <tr key={emp.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                          <td className="py-2.5 px-3">
+                            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>{emp.name}</span>
+                              {emp.hasLoginAccess && (
+                                <span
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                    emp.loginActive
+                                      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                                      : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                                  }`}
+                                >
+                                  {emp.loginActive ? 'Login Active' : 'Login Revoked'}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] font-mono text-slate-400">
+                              {emp.employeeCode}
+                              {emp.email ? ` • ${emp.email}` : emp.phone ? ` • ${emp.phone}` : ''}
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <div className="font-semibold text-slate-700 dark:text-slate-200">
+                              {emp.department}
+                            </div>
+                            <div className="text-[11px] text-slate-400 font-mono">
+                              {emp.role}
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <span className="font-bold">{emp.attendanceDays}</span> / {emp.totalWorkingDays} days
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-600 dark:text-slate-300">
+                              {Number(emp.attendancePercent ?? 100).toFixed(0)}%
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 font-mono">₹{Number(emp.baseSalary || 0).toLocaleString()}</td>
+                          <td className="py-2.5 px-3 font-mono text-emerald-600 font-bold">+₹{Number(emp.increments || 0).toLocaleString()}</td>
+                          <td className="py-2.5 px-3 font-mono text-red-500 font-bold">-₹{Number(emp.deductions || 0).toLocaleString()}</td>
+                          <td className="py-2.5 px-3 font-mono font-black text-slate-900 dark:text-white">
+                            ₹{Number(emp.netPayout || 0).toLocaleString()}
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <span
+                              title={emp.terminationReason || undefined}
+                              className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                                isTerminated
+                                  ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'
+                                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+                              }`}
+                            >
+                              {emp.status}
+                            </span>
+                            {isTerminated && emp.terminationReason && (
+                              <div className="text-[10px] text-red-500 mt-0.5 max-w-[140px] truncate" title={emp.terminationReason}>
+                                {emp.terminationReason}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-2.5 px-3 text-right">
+                            {isStrictSuperAdmin ? (
+                              <div className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => openEditEmployeeModal(emp)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-bold transition-all"
+                                >
+                                  <Edit3 className="w-3 h-3 text-blue-600" />
+                                  <span>Edit</span>
+                                </button>
 
-                          {/* Hire / Terminate Toggle Button */}
-                          <button
-                            type="button"
-                            onClick={() => handleToggleHireTerminate(p.userId, p.status)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all ${
-                              isTerminated
-                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                : 'bg-red-600 hover:bg-red-700 text-white'
-                            }`}
-                          >
-                            {isTerminated ? 'Re-Hire' : 'Terminate'}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                                {isTerminated ? (
+                                  <button
+                                    type="button"
+                                    disabled={isUpdatingTermStatus}
+                                    onClick={() => handleReactivateEmployee(emp)}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-black transition-all"
+                                  >
+                                    <UserCheck className="w-3 h-3" />
+                                    <span>Re-activate</span>
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    disabled={emp.userId === currentUser?.id}
+                                    onClick={() => openTerminateModal(emp)}
+                                    title={
+                                      emp.userId === currentUser?.id
+                                        ? 'Cannot terminate your own active Super Admin session'
+                                        : 'Terminate Employee & Revoke Login Access'
+                                    }
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white text-xs font-black transition-all"
+                                  >
+                                    <UserX className="w-3 h-3" />
+                                    <span>Terminate</span>
+                                  </button>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="text-[11px] text-slate-400">Super Admin Only</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
                 </tbody>
               </table>
             </div>
@@ -4343,6 +4750,419 @@ export default function SuperAdminDashboardPage() {
                 >
                   <Check className="w-4 h-4" />
                   <span>{isUpdatingPrice ? 'Saving...' : 'Save Selling Price'}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 8: ADD / EDIT EMPLOYEE (SUPER ADMIN GOVERNANCE)               */}
+      {/* =================================================================== */}
+      {isEmployeeModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="flex items-center gap-2">
+                <Users className="w-4 h-4 text-blue-600" />
+                <div>
+                  <h3 className="text-base font-black text-slate-900 dark:text-white">
+                    {editingEmployee ? 'Edit Employee Details & Payroll' : 'Add Company Employee'}
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {editingEmployee
+                      ? `Update ${editingEmployee.name} (${editingEmployee.employeeCode}) compensation, role, or status.`
+                      : `Register a new employee strictly inside ${companyName}.`}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsEmployeeModalOpen(false);
+                  setEditingEmployee(null);
+                }}
+              >
+                <X className="w-4 h-4 text-slate-400" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEmployee} className="space-y-3.5">
+              {/* Row 1: Name & Employee Code */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Employee Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Rajesh Kulkarni"
+                    value={empNameInput}
+                    onChange={(e) => setEmpNameInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Employee Code
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. EMP-PROD-104 (auto if blank)"
+                    value={empCodeInput}
+                    onChange={(e) => setEmpCodeInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              {/* Row 2: Email & Phone */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Email (Optional)
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="employee@company.com"
+                    value={empEmailInput}
+                    onChange={(e) => setEmpEmailInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Phone (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="+91 98765 43210"
+                    value={empPhoneInput}
+                    onChange={(e) => setEmpPhoneInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              {/* Optional Portal Login Provisioning when Adding with Email */}
+              {!editingEmployee && empEmailInput.trim().length > 0 && (
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                  <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={empCreateLogin}
+                      onChange={(e) => setEmpCreateLogin(e.target.checked)}
+                      className="rounded border-slate-300"
+                    />
+                    <span>Create portal login account with assigned Department &amp; Role</span>
+                  </label>
+                  {empCreateLogin && (
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Initial Password (min 6 chars, defaults to Welcome@123 if blank)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Welcome@123"
+                        value={empPasswordInput}
+                        onChange={(e) => setEmpPasswordInput(e.target.value)}
+                        className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Row 3: Department & Role */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Department *
+                  </label>
+                  <select
+                    value={empDeptInput}
+                    onChange={(e) => setEmpDeptInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                  >
+                    {(companyDepartments.length > 0
+                      ? companyDepartments
+                      : [
+                          { key: 'PRODUCTION', label: 'Production' },
+                          { key: 'QUALITY', label: 'Quality Control' },
+                          { key: 'INVENTORY', label: 'Inventory & Stores' },
+                          { key: 'PROCUREMENT', label: 'Procurement' },
+                          { key: 'SALES', label: 'Sales & Marketing' },
+                          { key: 'FINANCE', label: 'Finance & Accounts' },
+                          { key: 'HR', label: 'Human Resources' },
+                          { key: 'MACHINE_MAINTENANCE', label: 'Machine Maintenance' },
+                          { key: 'LOGISTICS', label: 'Logistics' },
+                          { key: 'GATE_SECURITY', label: 'Gate Security' },
+                          { key: 'EXECUTIVE', label: 'Executive Management' },
+                        ]
+                    ).map((dept) => (
+                      <option key={dept.key} value={dept.key}>
+                        {dept.label || dept.key}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Role *
+                  </label>
+                  <select
+                    value={empRoleInput}
+                    onChange={(e) => setEmpRoleInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                  >
+                    {(companyRoles.length > 0
+                      ? companyRoles
+                      : [
+                          'PRODUCTION',
+                          'PRODUCTION_MANAGER',
+                          'QUALITY',
+                          'INVENTORY',
+                          'PROCUREMENT',
+                          'SALES',
+                          'FINANCE',
+                          'HR',
+                          'MACHINE_MAINTENANCE',
+                          'LOGISTICS',
+                          'GATE_SECURITY',
+                          'EXECUTIVE',
+                          'SUPER_ADMIN',
+                        ]
+                    ).map((r) => (
+                      <option key={r} value={r}>
+                        {r.replace(/_/g, ' ')}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Row 4: Attendance & Working Days (+ Status on Edit) */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Attendance (Days) *
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    max={parseInt(empTotalWorkingDaysInput || '26', 10) || 31}
+                    required
+                    value={empAttendanceInput}
+                    onChange={(e) => setEmpAttendanceInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Scheduled Working Days
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="31"
+                    required
+                    value={empTotalWorkingDaysInput}
+                    onChange={(e) => setEmpTotalWorkingDaysInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
+                  />
+                </div>
+                {editingEmployee ? (
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                      Status *
+                    </label>
+                    <select
+                      value={empStatusInput}
+                      onChange={(e) =>
+                        setEmpStatusInput(e.target.value as 'ACTIVE' | 'TERMINATED')
+                      }
+                      className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                    >
+                      <option value="ACTIVE">ACTIVE</option>
+                      <option value="TERMINATED">TERMINATED</option>
+                    </select>
+                  </div>
+                ) : (
+                  <div className="flex flex-col justify-end">
+                    <div className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs font-mono flex items-center justify-between">
+                      <span className="text-slate-500">Attendance %</span>
+                      <span className="font-bold text-blue-600">
+                        {(
+                          ((parseFloat(empAttendanceInput || '0') || 0) /
+                            Math.max(1, parseFloat(empTotalWorkingDaysInput || '26') || 26)) *
+                          100
+                        ).toFixed(1)}
+                        %
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Row 5: Base Salary, Increments, Deductions */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Base Salary (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={empBaseSalaryInput}
+                    onChange={(e) => setEmpBaseSalaryInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Increments (₹)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={empIncrementsInput}
+                    onChange={(e) => setEmpIncrementsInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono text-emerald-600 font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Deductions (₹)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={empDeductionsInput}
+                    onChange={(e) => setEmpDeductionsInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono text-red-500 font-bold"
+                  />
+                </div>
+              </div>
+
+              {/* Live Net Payout Summary */}
+              {(() => {
+                const b = parseFloat(empBaseSalaryInput || '0') || 0;
+                const inc = parseFloat(empIncrementsInput || '0') || 0;
+                const ded = parseFloat(empDeductionsInput || '0') || 0;
+                const liveNet = b + inc - ded;
+                return (
+                  <div className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-between text-xs">
+                    <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                      Calculated Net Payout (Base + Increments &minus; Deductions):
+                    </span>
+                    <span className="font-mono text-sm font-black text-emerald-700 dark:text-emerald-300">
+                      ₹{liveNet.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                  </div>
+                );
+              })()}
+
+              <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsEmployeeModalOpen(false);
+                    setEditingEmployee(null);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSavingEmployee}
+                  className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow"
+                >
+                  {isSavingEmployee
+                    ? 'Saving...'
+                    : editingEmployee
+                      ? 'Save Employee Changes'
+                      : 'Add Employee'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 9: CONFIRM TERMINATE EMPLOYEE                                 */}
+      {/* =================================================================== */}
+      {isTerminateModalOpen && terminatingEmployee && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl border border-red-200 dark:border-red-900 shadow-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="flex items-center gap-2 text-red-600">
+                <UserX className="w-4 h-4" />
+                <h3 className="text-base font-black">Confirm Employee Termination</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsTerminateModalOpen(false);
+                  setTerminatingEmployee(null);
+                }}
+              >
+                <X className="w-4 h-4 text-slate-400" />
+              </button>
+            </div>
+
+            <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs space-y-1">
+              <div className="font-bold text-slate-900 dark:text-white">
+                {terminatingEmployee.name} ({terminatingEmployee.employeeCode})
+              </div>
+              <div className="text-slate-600 dark:text-slate-300">
+                Department: {terminatingEmployee.department} &bull; Role: {terminatingEmployee.role}
+              </div>
+              {terminatingEmployee.hasLoginAccess && (
+                <div className="text-red-700 dark:text-red-300 font-semibold pt-1">
+                  Warning: Linked portal login access ({terminatingEmployee.email}) will be revoked immediately while historical payroll records remain preserved.
+                </div>
+              )}
+            </div>
+
+            <form onSubmit={handleConfirmTerminate} className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  Termination Reason (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  placeholder="e.g. Resignation accepted / End of contract / Policy violation"
+                  value={terminationReasonInput}
+                  onChange={(e) => setTerminationReasonInput(e.target.value)}
+                  className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsTerminateModalOpen(false);
+                    setTerminatingEmployee(null);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isUpdatingTermStatus}
+                  className="px-4 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-black shadow"
+                >
+                  {isUpdatingTermStatus ? 'Terminating...' : 'Confirm Terminate'}
                 </button>
               </div>
             </form>

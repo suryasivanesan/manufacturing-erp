@@ -170,6 +170,7 @@ model Company {
   rawMaterialRateRequests    RawMaterialRateRequest[]
   notifications              Notification[]
   employeePayrolls           EmployeePayroll[]
+  employees                  Employee[]
   auditLogs                  AuditLog[]
   approvalRequests           ApprovalRequest[]
   rolePermissions            RolePermission[]
@@ -337,6 +338,7 @@ model User {
 
   // Super Admin Governance & Payroll Relations
   employeePayrolls   EmployeePayroll[]
+  employeeProfile    Employee?
   auditLogs          AuditLog[]
   requestedApprovals ApprovalRequest[] @relation("RequesterApprovals")
   reviewedApprovals  ApprovalRequest[] @relation("ReviewerApprovals")
@@ -2304,6 +2306,51 @@ model EmployeePayroll {
   @@index([month])
   @@index([status])
   @@map("employee_payrolls")
+}
+
+//
+// Employee Master, Attendance, Payroll & Lifecycle Governance
+// Strictly scoped by companyId and governed by SUPER_ADMIN
+//
+model Employee {
+  id                String    @id @default(uuid())
+  companyId         String
+  company           Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  employeeCode      String
+  name              String
+  email             String?
+  phone             String?
+  department        String    @default("PRODUCTION")
+  role              String    @default("PRODUCTION")
+  designation       String?
+
+  // Attendance & Compensation
+  attendanceDays    Int       @default(26)
+  totalWorkingDays  Int       @default(26)
+  attendancePercent Float     @default(100.0)
+  baseSalary        Float     @default(0.0)
+  increments        Float     @default(0.0)
+  deductions        Float     @default(0.0)
+  netPayout         Float     @default(0.0) // baseSalary + increments - deductions
+
+  // Lifecycle Status
+  status            String    @default("ACTIVE") // ACTIVE, TERMINATED
+  terminatedAt      DateTime?
+  terminationReason String?
+
+  // Optional linked login User (revoked automatically when terminated)
+  userId            String?   @unique
+  user              User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([companyId, employeeCode])
+  @@index([companyId])
+  @@index([status])
+  @@index([department])
+  @@map("employees")
 }
 
 // 

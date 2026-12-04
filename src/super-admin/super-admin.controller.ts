@@ -12,12 +12,19 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  UsePipes,
+  ValidationPipe,
 } from '@nestjs/common';
 import { SuperAdminService, UserContext } from './super-admin.service';
 import { CreateRawMaterialDto } from './dto/create-raw-material.dto';
 import { UpdateRawMaterialDto } from './dto/update-raw-material.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PayrollAdjustmentDto } from './dto/payroll-adjustment.dto';
+import {
+  CreateEmployeeDto,
+  TerminateEmployeeDto,
+  UpdateEmployeeDto,
+} from './dto/employee-management.dto';
 import { RbacToggleDto } from './dto/rbac-toggle.dto';
 import { CreateAuditEntryDto } from './dto/create-audit-entry.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -147,8 +154,58 @@ export class SuperAdminController {
   }
 
   // =========================================================================
-  // 5. HR / PAYROLL & EMPLOYEE STATUS (Attendance, Adjustments, Hire/Terminate)
+  // 5. HR / PAYROLL & EMPLOYEE GOVERNANCE (SUPER_ADMIN Only, companyId Scoped)
   // =========================================================================
+
+  @Get('employees')
+  @SuperAdminOnly()
+  async getEmployees(@Request() req: any) {
+    const user = this.extractUser(req);
+    return this.superAdminService.getEmployees(user);
+  }
+
+  @Post('employees')
+  @SuperAdminOnly()
+  @HttpCode(HttpStatus.CREATED)
+  @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
+  async createEmployee(@Request() req: any, @Body() dto: CreateEmployeeDto) {
+    const user = this.extractUser(req);
+    return this.superAdminService.createEmployee(user, dto);
+  }
+
+  @Patch('employees/:id')
+  @SuperAdminOnly()
+  @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
+  async updateEmployee(
+    @Request() req: any,
+    @Param('id') id: string,
+    @Body() dto: UpdateEmployeeDto,
+  ) {
+    const user = this.extractUser(req);
+    return this.superAdminService.updateEmployee(user, id, dto);
+  }
+
+  @Patch('employees/:id/terminate')
+  @SuperAdminOnly()
+  @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
+  async terminateEmployee(
+    @Request() req: any,
+    @Param('id') id: string,
+    @Body() dto: TerminateEmployeeDto,
+  ) {
+    const user = this.extractUser(req);
+    return this.superAdminService.terminateEmployee(user, id, dto);
+  }
+
+  @Patch('employees/:id/reactivate')
+  @SuperAdminOnly()
+  async reactivateEmployee(@Request() req: any, @Param('id') id: string) {
+    const user = this.extractUser(req);
+    return this.superAdminService.terminateEmployee(user, id, {
+      status: 'ACTIVE',
+      action: 'REACTIVATE',
+    });
+  }
 
   @Get('payroll')
   async getPayrolls(@Request() req: any, @Query('month') month?: string) {
