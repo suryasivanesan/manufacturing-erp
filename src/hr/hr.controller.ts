@@ -68,14 +68,14 @@ export class HrController {
   // =========================================================================
 
   @Get('recruitment')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
   async getRecruitmentRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getRecruitmentRecords(user, query);
   }
 
   @Post('recruitment')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createRecruitmentRecord(
     @Request() req: any,
@@ -86,7 +86,7 @@ export class HrController {
   }
 
   @Patch('recruitment/:id/status')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   async updateRecruitmentStatus(
     @Request() req: any,
     @Param('id') id: string,
@@ -101,14 +101,14 @@ export class HrController {
   // =========================================================================
 
   @Get('attendance-payroll')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
   async getAttendancePayrollRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getAttendancePayrollRecords(user, query);
   }
 
   @Post('attendance-payroll')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createAttendancePayroll(
     @Request() req: any,
@@ -119,7 +119,7 @@ export class HrController {
   }
 
   @Patch('attendance-payroll/:id/process')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
   async processPayrollWage(
     @Request() req: any,
     @Param('id') id: string,
@@ -134,14 +134,14 @@ export class HrController {
   // =========================================================================
 
   @Get('compliance')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.FINANCE, Role.FINANCE_MANAGER)
   async getStatutoryComplianceRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getStatutoryComplianceRecords(user, query);
   }
 
   @Post('compliance')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createStatutoryCompliance(
     @Request() req: any,
@@ -152,7 +152,7 @@ export class HrController {
   }
 
   @Patch('compliance/:id/status')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   async updateComplianceStatus(
     @Request() req: any,
     @Param('id') id: string,
@@ -167,14 +167,14 @@ export class HrController {
   // =========================================================================
 
   @Get('safety-welfare')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.PRODUCTION, Role.PRODUCTION_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.PRODUCTION, Role.PRODUCTION_MANAGER)
   async getSafetyWelfareRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getSafetyWelfareRecords(user, query);
   }
 
   @Post('safety-welfare')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createSafetyWelfare(
     @Request() req: any,
@@ -185,7 +185,7 @@ export class HrController {
   }
 
   @Patch('safety-welfare/:id/status')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   async updateSafetyWelfareStatus(
     @Request() req: any,
     @Param('id') id: string,
@@ -200,14 +200,14 @@ export class HrController {
   // =========================================================================
 
   @Get('training')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.PRODUCTION, Role.PRODUCTION_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER, Role.PRODUCTION, Role.PRODUCTION_MANAGER)
   async getTrainingCertificationRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getTrainingCertificationRecords(user, query);
   }
 
   @Post('training')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createTrainingCertification(
     @Request() req: any,
@@ -218,7 +218,7 @@ export class HrController {
   }
 
   @Patch('training/:id/certify')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   async certifyTraining(
     @Request() req: any,
     @Param('id') id: string,
@@ -233,14 +233,14 @@ export class HrController {
   // =========================================================================
 
   @Get('employee-relations')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
   async getEmployeeRelationRecords(@Request() req: any, @Query() query: any) {
     const user = this.extractUser(req);
     return await this.hrService.getEmployeeRelationRecords(user, query);
   }
 
   @Post('employee-relations')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER)
   @HttpCode(HttpStatus.CREATED)
   async createEmployeeRelation(
     @Request() req: any,
@@ -251,7 +251,7 @@ export class HrController {
   }
 
   @Patch('employee-relations/:id/resolve')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER)
   async resolveEmployeeRelation(
     @Request() req: any,
     @Param('id') id: string,
@@ -266,7 +266,7 @@ export class HrController {
   // =========================================================================
 
   @Get('dashboard-kpis')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
+  @Roles(Role.SUPER_ADMIN, Role.HR, Role.HR_MANAGER, Role.HR_ASSISTANT_MANAGER, Role.HR_ASSOCIATE_MANAGER)
   async getHrDashboardKpis(@Request() req: any) {
     const user = this.extractUser(req);
     return await this.hrService.getHrDashboardKpis(user);

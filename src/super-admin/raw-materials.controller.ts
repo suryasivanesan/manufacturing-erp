@@ -28,7 +28,6 @@ import { Role } from '../auth/constants/rbac.constants';
   Role.CEO,
   Role.MD,
   Role.OWNER,
-  Role.EXECUTIVE,
   Role.INVENTORY,
   Role.INVENTORY_MANAGER,
   Role.INVENTORY_ASSISTANT_MANAGER,

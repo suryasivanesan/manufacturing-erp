@@ -252,7 +252,7 @@ model User {
 
   // RBAC Department, Designation & Role Hierarchy
   // Strict Multi-Tenancy Roles (Each registered company has its own independent, fully isolated set of these roles):
-  // - Common Tenant Roles: SUPER_ADMIN, EXECUTIVE, PRODUCTION, QUALITY, INVENTORY, PROCUREMENT, SALES, FINANCE, HR, MACHINE_MAINTENANCE, LOGISTICS, GATE_SECURITY
+  // - Common Tenant Roles: SUPER_ADMIN, CEO, MD, OWNER, PRODUCTION, QUALITY, INVENTORY, PROCUREMENT, SALES, FINANCE, HR, MACHINE_MAINTENANCE, LOGISTICS, GATE_SECURITY
   // Standard 10 core manufacturing departments + 34 sector-specific specialized roles:
   // Heavy & Raw Materials / Steel & Heavy metals:
   // 1. WEIGHBRIDGE_LOGISTICS_MANAGER
@@ -2420,7 +2420,7 @@ model ApprovalRequest {
   
   requesterId         String
   requester           User      @relation("RequesterApprovals", fields: [requesterId], references: [id], onDelete: Cascade)
-  requesterRole       String    @default("EXECUTIVE")
+  requesterRole       String    @default("SUPER_ADMIN")
 
   reviewerId          String?
   reviewer            User?     @relation("ReviewerApprovals", fields: [reviewerId], references: [id], onDelete: SetNull)

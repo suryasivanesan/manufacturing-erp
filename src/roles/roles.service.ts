@@ -192,7 +192,7 @@ export class RolesService {
         ...companyUserRoles,
         ...Object.keys(savedMap),
       ]),
-    );
+    ).filter((r) => r !== 'EXECUTIVE');
 
     const permissions: Record<string, ErpModuleKey[]> = {};
     for (const rk of allRoleKeys) {

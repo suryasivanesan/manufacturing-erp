@@ -70,7 +70,6 @@ export class LogisticsController {
   @Get('inbound')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -86,7 +85,6 @@ export class LogisticsController {
   @Post('inbound')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -104,7 +102,6 @@ export class LogisticsController {
   @Patch('inbound/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
   )
@@ -124,7 +121,6 @@ export class LogisticsController {
   @Get('outbound')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -140,7 +136,6 @@ export class LogisticsController {
   @Post('outbound')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -157,7 +152,6 @@ export class LogisticsController {
   @Patch('outbound/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
   )
@@ -177,7 +171,6 @@ export class LogisticsController {
   @Get('handling')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -192,7 +185,6 @@ export class LogisticsController {
   @Post('handling')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -209,7 +201,6 @@ export class LogisticsController {
   @Patch('handling/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
   )
@@ -229,7 +220,6 @@ export class LogisticsController {
   @Get('statutory')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -245,7 +235,6 @@ export class LogisticsController {
   @Post('statutory')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -262,7 +251,6 @@ export class LogisticsController {
   @Patch('statutory/:id/verify')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.GATE_SECURITY,
@@ -283,7 +271,6 @@ export class LogisticsController {
   @Get('fleet')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -297,7 +284,6 @@ export class LogisticsController {
   @Post('fleet')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -314,7 +300,6 @@ export class LogisticsController {
   @Patch('fleet/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
   )
@@ -334,7 +319,6 @@ export class LogisticsController {
   @Get('audits')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,
@@ -349,7 +333,6 @@ export class LogisticsController {
   @Post('audits')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.FINANCE,
@@ -366,7 +349,6 @@ export class LogisticsController {
   @Patch('audits/:id/settle')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS_MANAGER,
     Role.FINANCE,
   )
@@ -386,7 +368,6 @@ export class LogisticsController {
   @Get('dashboard-kpis')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.LOGISTICS,
     Role.LOGISTICS_MANAGER,
     Role.LOGISTICS_ASSISTANT_MANAGER,

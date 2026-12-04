@@ -61,7 +61,6 @@ const DEFAULT_DEPARTMENTS: DepartmentOption[] = [
   { key: 'SALES', label: 'Sales & Distribution' },
   { key: 'FINANCE', label: 'Finance & Accounts' },
   { key: 'GATE_SECURITY', label: 'Gate Security & EHS Safety' },
-  { key: 'EXECUTIVE', label: 'Executive Management' },
 ];
 
 const MONTHS = [
@@ -96,7 +95,6 @@ export default function DepartmentExcelExportPanel({
     'CEO',
     'MD',
     'OWNER',
-    'EXECUTIVE',
     'HR',
     'HR_MANAGER',
     'HR_ASSISTANT_MANAGER',

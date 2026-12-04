@@ -20,7 +20,6 @@ export enum Designation {
   CEO = 'CEO',
   MD = 'MD',
   OWNER = 'OWNER',
-  EXECUTIVE = 'EXECUTIVE',
   MANAGER = 'MANAGER',
   ASSISTANT_MANAGER = 'ASSISTANT_MANAGER',
   ASSOCIATE_MANAGER = 'ASSOCIATE_MANAGER',
@@ -134,12 +133,11 @@ export enum Designation {
 }
 
 export enum Role {
-  // Executive Leadership (Strictly company-level multi-tenant scope)
+  // Leadership Governance (Strictly company-level multi-tenant scope)
   SUPER_ADMIN = 'SUPER_ADMIN',
   CEO = 'CEO',
   MD = 'MD',
   OWNER = 'OWNER',
-  EXECUTIVE = 'EXECUTIVE',
 
   // Common Company Tenant Roles (Independent and isolated per company)
   PRODUCTION = 'PRODUCTION',
@@ -330,7 +328,6 @@ export const EXECUTIVE_ROLES: Role[] = [
   Role.CEO,
   Role.MD,
   Role.OWNER,
-  Role.EXECUTIVE,
 ];
 
 /**
@@ -339,7 +336,6 @@ export const EXECUTIVE_ROLES: Role[] = [
  */
 export const COMMON_TENANT_ROLES: Role[] = [
   Role.SUPER_ADMIN,
-  Role.EXECUTIVE,
   Role.CEO,
   Role.MD,
   Role.OWNER,
@@ -1830,7 +1826,6 @@ export const DESIGNATION_HIERARCHY_WEIGHT: Record<string, number> = {
   [Designation.OWNER]: 100,
   [Designation.CEO]: 100,
   [Designation.MD]: 95,
-  [Designation.EXECUTIVE]: 95,
   [Designation.MANAGER]: 70,
 
   // Steel Roles
@@ -1955,14 +1950,13 @@ export interface DepartmentDefinition {
 export const MANUFACTURING_DEPARTMENTS: DepartmentDefinition[] = [
   {
     key: Department.EXECUTIVE,
-    label: 'CEO / MD / Owner / Super Admin (Executive)',
+    label: 'CEO / MD / Owner / Super Admin',
     codePrefix: 'EXEC',
     allowedDesignations: [
       Designation.SUPER_ADMIN,
       Designation.CEO,
       Designation.MD,
       Designation.OWNER,
-      Designation.EXECUTIVE,
     ],
     permissionsSummary:
       'Full enterprise governance, company-level multi-tenant administration, financial sign-off & plant-wide RBAC control',
@@ -2693,9 +2687,7 @@ export function resolveRoleFromHierarchy(
       designation === Designation.MD ||
       (designation as string) === 'MD' ||
       designation === Designation.OWNER ||
-      (designation as string) === 'OWNER' ||
-      designation === Designation.EXECUTIVE ||
-      (designation as string) === 'EXECUTIVE'
+      (designation as string) === 'OWNER'
     ) {
       return (designation as unknown as Role) || Role.SUPER_ADMIN;
     }

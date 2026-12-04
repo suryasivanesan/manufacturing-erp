@@ -43,7 +43,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:wire_drawing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.WIRE_DRAWING_ANNEALING_MANAGER,
@@ -57,7 +56,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:wire_drawing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.WIRE_DRAWING_ANNEALING_MANAGER,
@@ -75,7 +73,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:bunching_stranding')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.BUNCHING_STRANDING_MANAGER,
@@ -89,7 +86,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:bunching_stranding')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.BUNCHING_STRANDING_MANAGER,
@@ -107,7 +103,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:insulation_sheathing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INSULATION_SHEATHING_MANAGER,
@@ -121,7 +116,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:insulation_sheathing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INSULATION_SHEATHING_MANAGER,
@@ -139,7 +133,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:armouring_bedding')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -155,7 +148,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:armouring_bedding')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -175,7 +167,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:spark_testing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.HV_SPARK_TESTING_QA_MANAGER,
@@ -189,7 +180,6 @@ export class CableWireOperationsController {
   @ModuleKey('ops:cable_wire:spark_testing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.HV_SPARK_TESTING_QA_MANAGER,
@@ -213,7 +203,6 @@ export class CableWireOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.QUALITY,
     Role.WIRE_DRAWING_ANNEALING_MANAGER,

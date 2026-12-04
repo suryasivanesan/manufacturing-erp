@@ -2201,7 +2201,7 @@ export default function GateSecurityDashboardPage() {
                     <option value="MAINTENANCE">Maintenance</option>
                     <option value="QUALITY">Quality</option>
                     <option value="HR">HR &amp; Admin</option>
-                    <option value="EXECUTIVE">Executive / MD</option>
+                    <option value="MD">MD / Management</option>
                   </select>
                 </div>
                 <div>

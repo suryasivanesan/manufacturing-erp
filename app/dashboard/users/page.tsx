@@ -1093,21 +1093,10 @@ export default function UserManagementPage() {
               <Link
                 href="/dashboard/super-admin"
                 className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
-                title="Super Admin Executive Control"
+                title="Super Admin Governance Control"
               >
                 <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Super Admin</span>
-              </Link>
-            )}
-
-            {(isSuperAdmin || effectiveUserModules.includes('executive')) && (
-              <Link
-                href="/dashboard/executive"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
-                title="Executive Leadership Portal"
-              >
-                <Award className="w-4 h-4 text-indigo-600 shrink-0" />
-                <span>Executive</span>
               </Link>
             )}
 
@@ -3188,7 +3177,7 @@ export default function UserManagementPage() {
                         setFormDepartment(newDept);
                         if (newDept === 'EXECUTIVE') {
                           setFormDesignation('SUPER_ADMIN');
-                        } else if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER', 'EXECUTIVE'].includes(formDesignation)) {
+                        } else if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER'].includes(formDesignation)) {
                           setFormDesignation('MANAGER');
                         }
                       }}

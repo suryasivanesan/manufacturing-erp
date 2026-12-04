@@ -2,7 +2,6 @@ export type CoreErpModuleKey =
   | 'dashboard'
   | 'users'
   | 'super-admin'
-  | 'executive'
   | 'quality'
   | 'inventory'
   | 'finance'
@@ -171,14 +170,6 @@ export const ERP_MODULES: ErpModuleMeta[] = [
     route: '/dashboard/super-admin',
     section: 'Core Administration',
     description: 'Rate governance, pricing, approvals, and enterprise controls',
-  },
-  {
-    key: 'executive',
-    label: 'Executive Portal',
-    shortLabel: 'Executive',
-    route: '/dashboard/executive',
-    section: 'Core Administration',
-    description: 'Executive KPIs and draft approval proposals',
   },
   {
     key: 'quality',
@@ -1118,7 +1109,6 @@ const OPS_KEYS_BY_DEPT = (dept: string): SpecializedOpsModuleKey[] =>
 
 export const STANDARD_BASE_ROLES: string[] = [
   'SUPER_ADMIN',
-  'EXECUTIVE',
   'CEO',
   'MD',
   'OWNER',
@@ -1138,7 +1128,6 @@ export const STANDARD_BASE_ROLES: string[] = [
 
 const LEADERSHIP_DEFAULT_MODULES: ErpModuleKey[] = [
   'dashboard',
-  'executive',
   'users',
   'quality',
   'inventory',
@@ -1156,7 +1145,6 @@ const DEFAULT_ROLE_MAP: Record<string, ErpModuleKey[]> = {
   CEO: [...LEADERSHIP_DEFAULT_MODULES],
   MD: [...LEADERSHIP_DEFAULT_MODULES],
   OWNER: [...LEADERSHIP_DEFAULT_MODULES],
-  EXECUTIVE: [...LEADERSHIP_DEFAULT_MODULES],
   QUALITY: ['dashboard', 'quality', ...OPS_KEYS_BY_DEPT('QUALITY')],
   INVENTORY: ['dashboard', 'inventory', ...OPS_KEYS_BY_DEPT('INVENTORY')],
   FINANCE: ['dashboard', 'finance'],
@@ -1271,7 +1259,7 @@ export function getBaseRoleGroupClient(role?: string | null): string | null {
     return null;
   }
 
-  if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER', 'EXECUTIVE'].includes(upper)) return upper;
+  if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER'].includes(upper)) return upper;
   if (upper.startsWith('QUALITY')) return 'QUALITY';
   if (upper.startsWith('INVENTORY')) return 'INVENTORY';
   if (upper.startsWith('FINANCE')) return 'FINANCE';
@@ -1319,7 +1307,6 @@ export function getRouteModuleKey(pathname: string): CoreErpModuleKey | 'roles-h
   if (pathname.startsWith('/dashboard/users')) return 'users';
   if (pathname.startsWith('/dashboard/roles')) return 'roles-hub';
   if (pathname.startsWith('/dashboard/super-admin')) return 'super-admin';
-  if (pathname.startsWith('/dashboard/executive')) return 'executive';
   if (pathname.startsWith('/dashboard/quality')) return 'quality';
   if (pathname.startsWith('/dashboard/inventory')) return 'inventory';
   if (pathname.startsWith('/dashboard/finance')) return 'finance';

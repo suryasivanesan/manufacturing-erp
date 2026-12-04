@@ -70,7 +70,6 @@ export class GateSecurityController {
   @Get('vehicles')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -88,7 +87,6 @@ export class GateSecurityController {
   @Post('vehicles')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -106,7 +104,6 @@ export class GateSecurityController {
   @Patch('vehicles/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -129,7 +126,6 @@ export class GateSecurityController {
   @Get('visitors')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -147,7 +143,6 @@ export class GateSecurityController {
   @Post('visitors')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -166,7 +161,6 @@ export class GateSecurityController {
   @Patch('visitors/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -189,7 +183,6 @@ export class GateSecurityController {
   @Get('inspections')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -210,7 +203,6 @@ export class GateSecurityController {
   @Post('inspections')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -228,7 +220,6 @@ export class GateSecurityController {
   @Patch('inspections/:id')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -249,7 +240,6 @@ export class GateSecurityController {
   @Get('traffic')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,
@@ -266,7 +256,6 @@ export class GateSecurityController {
   @Post('traffic')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -283,7 +272,6 @@ export class GateSecurityController {
   @Patch('traffic/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -304,7 +292,6 @@ export class GateSecurityController {
   @Get('emergency')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -318,7 +305,6 @@ export class GateSecurityController {
   @Post('emergency')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY_MANAGER,
   )
@@ -334,7 +320,6 @@ export class GateSecurityController {
   @Patch('emergency/:id/resolve')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY_MANAGER,
   )
@@ -354,7 +339,6 @@ export class GateSecurityController {
   @Get('patrol')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -374,7 +358,6 @@ export class GateSecurityController {
   @Post('patrol')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY,
@@ -391,7 +374,6 @@ export class GateSecurityController {
   @Patch('patrol/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY_MANAGER,
     Role.SECURITY_MANAGER,
   )
@@ -411,7 +393,6 @@ export class GateSecurityController {
   @Get('dashboard-kpis')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.GATE_SECURITY,
     Role.GATE_SECURITY_MANAGER,
     Role.GATE_SECURITY_ASSISTANT_MANAGER,

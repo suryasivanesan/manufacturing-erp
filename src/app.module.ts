@@ -20,7 +20,6 @@ import { FurnitureOperationsModule } from './furniture-operations/furniture-oper
 import { DairyOperationsModule } from './dairy-operations/dairy-operations.module';
 import { SuperAdminModule } from './super-admin/super-admin.module';
 import { ApprovalsModule } from './approvals/approvals.module';
-import { ExecutiveModule } from './executive/executive.module';
 import { QualityModule } from './quality/quality.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { ProductionModule } from './production/production.module';
@@ -46,7 +45,6 @@ import { RolesModule } from './roles/roles.module';
     UsersModule,
     SuperAdminModule,
     ApprovalsModule,
-    ExecutiveModule,
     QualityModule,
     InventoryModule,
     ProductionModule,

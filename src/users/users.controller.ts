@@ -52,7 +52,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR_ASSISTANT_MANAGER,
     Role.HR_ASSOCIATE_MANAGER,
@@ -79,7 +78,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR_ASSISTANT_MANAGER,
     Role.HR_ASSOCIATE_MANAGER,
@@ -100,7 +98,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR_ASSISTANT_MANAGER,
     Role.HR,
@@ -120,7 +117,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR,
   )
@@ -143,7 +139,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR,
   )
@@ -161,7 +156,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.HR_MANAGER,
     Role.HR,
   )
@@ -180,7 +174,6 @@ export class UsersController {
     Role.CEO,
     Role.MD,
     Role.OWNER,
-    Role.EXECUTIVE,
     Role.PRODUCTION_MANAGER,
     Role.PRODUCTION,
   )

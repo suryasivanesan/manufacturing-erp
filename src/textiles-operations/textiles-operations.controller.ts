@@ -45,7 +45,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:spinning_yarn')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SPINNING_YARN_MANAGER,
@@ -59,7 +58,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:spinning_yarn')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SPINNING_YARN_MANAGER,
@@ -77,7 +75,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:weaving_knitting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -92,7 +89,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:weaving_knitting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.WEAVING_KNITTING_MANAGER,
@@ -110,7 +106,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DYEING_PROCESS_MANAGER,
@@ -124,7 +119,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DYEING_PROCESS_MANAGER,
@@ -138,7 +132,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DYEING_PROCESS_MANAGER,
@@ -156,7 +149,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:garmenting_finishing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -171,7 +163,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:garmenting_finishing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.GARMENTING_FINISHING_MANAGER,
@@ -189,7 +180,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.FABRIC_QUALITY_INSPECTION_MANAGER,
@@ -203,7 +193,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.FABRIC_QUALITY_INSPECTION_MANAGER,
@@ -217,7 +206,6 @@ export class TextilesOperationsController {
   @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.FABRIC_QUALITY_INSPECTION_MANAGER,
@@ -241,7 +229,6 @@ export class TextilesOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.QUALITY,
     Role.SPINNING_YARN_MANAGER,

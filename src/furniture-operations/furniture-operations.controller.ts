@@ -49,7 +49,6 @@ export class FurnitureOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -77,7 +76,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.TIMBER_SEASONING_KILN_MANAGER,
@@ -93,7 +91,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.TIMBER_SEASONING_KILN_MANAGER,
@@ -108,7 +105,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.TIMBER_SEASONING_KILN_MANAGER,
@@ -127,7 +123,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DIMENSION_MILL_CNC_MANAGER,
@@ -141,7 +136,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DIMENSION_MILL_CNC_MANAGER,
@@ -155,7 +149,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.DIMENSION_MILL_CNC_MANAGER,
@@ -173,7 +166,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.UPHOLSTERY_FOAM_CUTTING_MANAGER,
@@ -188,7 +180,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.UPHOLSTERY_FOAM_CUTTING_MANAGER,
@@ -203,7 +194,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.UPHOLSTERY_FOAM_CUTTING_MANAGER,
@@ -222,7 +212,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SANDING_FINISHING_POLISHING_MANAGER,
@@ -238,7 +227,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SANDING_FINISHING_POLISHING_MANAGER,
@@ -253,7 +241,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SANDING_FINISHING_POLISHING_MANAGER,
@@ -272,7 +259,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PACKING,
     Role.PACKING_MANAGER,
     Role.KD_PACKAGING_HARDWARE_KITTING_MANAGER,
@@ -288,7 +274,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PACKING,
     Role.PACKING_MANAGER,
     Role.KD_PACKAGING_HARDWARE_KITTING_MANAGER,
@@ -304,7 +289,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PACKING,
     Role.PACKING_MANAGER,
     Role.KD_PACKAGING_HARDWARE_KITTING_MANAGER,
@@ -320,7 +304,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PACKING,
     Role.PACKING_MANAGER,
     Role.KD_PACKAGING_HARDWARE_KITTING_MANAGER,
@@ -335,7 +318,6 @@ export class FurnitureOperationsController {
   @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PACKING,
     Role.PACKING_MANAGER,
     Role.KD_PACKAGING_HARDWARE_KITTING_MANAGER,

@@ -71,7 +71,6 @@ export class ProcurementController {
   @Get('sourcing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -88,7 +87,6 @@ export class ProcurementController {
   @Post('sourcing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -107,7 +105,6 @@ export class ProcurementController {
   @Patch('sourcing/:id/finalize-arc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PURCHASING_SOURCING_MANAGER,
@@ -128,7 +125,6 @@ export class ProcurementController {
   @Get('purchase-orders')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -147,7 +143,6 @@ export class ProcurementController {
   @Post('purchase-orders')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -166,7 +161,6 @@ export class ProcurementController {
   @Patch('purchase-orders/:id/dispatch-status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -188,7 +182,6 @@ export class ProcurementController {
   @Get('material-inward')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -206,7 +199,6 @@ export class ProcurementController {
   @Post('material-inward')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -225,7 +217,6 @@ export class ProcurementController {
   @Patch('material-inward/:id/qc-status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.QUALITY,
@@ -247,7 +238,6 @@ export class ProcurementController {
   @Get('buffer-stock')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -263,7 +253,6 @@ export class ProcurementController {
   @Post('buffer-stock')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -281,7 +270,6 @@ export class ProcurementController {
   @Patch('buffer-stock/:id/stock-level')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.INVENTORY,
@@ -302,7 +290,6 @@ export class ProcurementController {
   @Get('reconciliations')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -318,7 +305,6 @@ export class ProcurementController {
   @Post('reconciliations')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -335,7 +321,6 @@ export class ProcurementController {
   @Patch('reconciliations/:id/settle-payment')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT_MANAGER,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
@@ -356,7 +341,6 @@ export class ProcurementController {
   @Get('scrap-disposals')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -372,7 +356,6 @@ export class ProcurementController {
   @Post('scrap-disposals')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -390,7 +373,6 @@ export class ProcurementController {
   @Patch('scrap-disposals/:id/finalize-sale')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.FINANCE,
@@ -411,7 +393,6 @@ export class ProcurementController {
   @Get('dashboard-kpis')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -432,7 +413,6 @@ export class ProcurementController {
   @Post('rate-requests')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -450,7 +430,6 @@ export class ProcurementController {
   @Get('rate-requests')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,
@@ -468,7 +447,6 @@ export class ProcurementController {
   @Get('raw-materials')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PROCUREMENT,
     Role.PROCUREMENT_MANAGER,
     Role.PROCUREMENT_ASSISTANT_MANAGER,

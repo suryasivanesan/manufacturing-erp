@@ -62,7 +62,6 @@ export class FinanceController {
   @Get('hierarchy')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -80,7 +79,6 @@ export class FinanceController {
   @Get('tasks')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -94,7 +92,6 @@ export class FinanceController {
   @Post('tasks')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
   )
@@ -106,7 +103,6 @@ export class FinanceController {
   @Patch('tasks/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -128,7 +124,6 @@ export class FinanceController {
   @Get('metrics')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -142,7 +137,6 @@ export class FinanceController {
   @Post('metrics')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
   )
@@ -154,7 +148,6 @@ export class FinanceController {
   @Get('profit-loss')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -172,7 +165,6 @@ export class FinanceController {
   @Get('payroll-requests')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -190,7 +182,6 @@ export class FinanceController {
   @Post('payroll-requests')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -201,7 +192,7 @@ export class FinanceController {
   }
 
   @Patch('payroll-requests/:id/approve')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN)
   async approvePayrollRequest(
     @Request() req: any,
     @Param('id') id: string,
@@ -214,7 +205,6 @@ export class FinanceController {
   @Post('payroll-requests/:id/disburse')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
   )
@@ -234,7 +224,6 @@ export class FinanceController {
   @Get('ledger')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -248,7 +237,6 @@ export class FinanceController {
   @Post('ledger')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
   )
@@ -260,7 +248,6 @@ export class FinanceController {
   @Patch('ledger/:id/balance')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -281,7 +268,6 @@ export class FinanceController {
   @Get('taxes')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -299,7 +285,6 @@ export class FinanceController {
   @Post('taxes')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,
@@ -310,7 +295,7 @@ export class FinanceController {
   }
 
   @Patch('taxes/:id/approve')
-  @Roles(Role.SUPER_ADMIN, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN)
   async approveTaxPayment(
     @Request() req: any,
     @Param('id') id: string,
@@ -323,7 +308,6 @@ export class FinanceController {
   @Patch('taxes/:id/pay')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
   )
@@ -343,7 +327,6 @@ export class FinanceController {
   @Get('export/excel')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.FINANCE,
     Role.FINANCE_MANAGER,
     Role.FINANCE_ASSISTANT_MANAGER,

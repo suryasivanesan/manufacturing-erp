@@ -515,8 +515,7 @@ export class FinanceService {
     const isManager =
       user.role === 'FINANCE_MANAGER' ||
       user.role === 'FINANCE' ||
-      user.role === 'SUPER_ADMIN' ||
-      user.role === 'EXECUTIVE';
+      user.role === 'SUPER_ADMIN';
 
     if (!isManager) {
       throw new ForbiddenException(
@@ -788,7 +787,7 @@ export class FinanceService {
     if (!user?.companyId) throw new BadRequestException('Company context required.');
 
     // STRICT GOVERNANCE: Only SUPER_ADMIN (or EXECUTIVE) can approve payroll fund release
-    const isSuperAdmin = user.role === 'SUPER_ADMIN' || user.role === 'EXECUTIVE';
+    const isSuperAdmin = user.role === 'SUPER_ADMIN' || user.role === 'CEO' || user.role === 'MD' || user.role === 'OWNER';
     if (!isSuperAdmin) {
       throw new ForbiddenException(
         'Unauthorized: Only Super Admin (or Executive Leadership) possesses authority to approve or reject payroll fund release requests.',
@@ -1101,7 +1100,7 @@ export class FinanceService {
     if (!user?.companyId) throw new BadRequestException('Company context required.');
 
     // Enforce Super Admin role governance
-    const isSuperAdmin = user.role === 'SUPER_ADMIN' || user.role === 'EXECUTIVE';
+    const isSuperAdmin = user.role === 'SUPER_ADMIN' || user.role === 'CEO' || user.role === 'MD' || user.role === 'OWNER';
     if (!isSuperAdmin) {
       throw new ForbiddenException(
         'Unauthorized: Only Super Admin (or Executive Leadership) possesses authority to approve or reject statutory tax payment requests.',

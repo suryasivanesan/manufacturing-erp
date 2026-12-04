@@ -36,7 +36,7 @@ import { Role } from '../auth/constants/rbac.constants';
 @Controller('super-admin')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @ModuleKey('super-admin')
-@Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+@Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
 export class SuperAdminController {
   constructor(private readonly superAdminService: SuperAdminService) {}
 
@@ -76,7 +76,7 @@ export class SuperAdminController {
   // =========================================================================
 
   @Get('raw-materials')
-  @ModuleKey('super-admin', 'executive')
+  @ModuleKey('super-admin')
   async getRawMaterials(@Request() req: any) {
     const user = this.extractUser(req);
     return this.superAdminService.getRawMaterials(user);
@@ -120,7 +120,7 @@ export class SuperAdminController {
   // =========================================================================
 
   @Get('products')
-  @ModuleKey('super-admin', 'executive')
+  @ModuleKey('super-admin')
   async getProducts(@Request() req: any) {
     const user = this.extractUser(req);
     return this.superAdminService.getProducts(user);

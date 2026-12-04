@@ -1670,7 +1670,7 @@ export default function SuperAdminDashboardPage() {
                     Super Admin Portal
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 whitespace-nowrap shrink-0">
-                    EXECUTIVE CONTROL
+                    TENANT GOVERNANCE
                   </span>
                 </div>
                 <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
@@ -1709,14 +1709,6 @@ export default function SuperAdminDashboardPage() {
                   </span>
                 )}
               </button>
-
-              <Link
-                href="/dashboard/executive"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-bold shadow-sm whitespace-nowrap shrink-0"
-              >
-                <Award className="w-4 h-4 text-indigo-600" />
-                <span>Executive</span>
-              </Link>
 
               <Link
                 href="/dashboard/quality"
@@ -4856,7 +4848,6 @@ export default function SuperAdminDashboardPage() {
                           { key: 'MACHINE_MAINTENANCE', label: 'Machine Maintenance' },
                           { key: 'LOGISTICS', label: 'Logistics' },
                           { key: 'GATE_SECURITY', label: 'Gate Security' },
-                          { key: 'EXECUTIVE', label: 'Executive Management' },
                         ]
                     ).map((dept) => (
                       <option key={dept.key} value={dept.key}>
@@ -4875,7 +4866,7 @@ export default function SuperAdminDashboardPage() {
                     className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
                   >
                     {(companyRoles.length > 0
-                      ? companyRoles
+                      ? companyRoles.filter((r) => String(r).toUpperCase() !== 'EXECUTIVE')
                       : [
                           'PRODUCTION',
                           'PRODUCTION_MANAGER',
@@ -4888,7 +4879,9 @@ export default function SuperAdminDashboardPage() {
                           'MACHINE_MAINTENANCE',
                           'LOGISTICS',
                           'GATE_SECURITY',
-                          'EXECUTIVE',
+                          'CEO',
+                          'MD',
+                          'OWNER',
                           'SUPER_ADMIN',
                         ]
                     ).map((r) => (

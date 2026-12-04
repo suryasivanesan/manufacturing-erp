@@ -294,7 +294,6 @@ export class UsersService {
       dto.designation === Designation.CEO ||
       dto.designation === Designation.MD ||
       dto.designation === Designation.OWNER ||
-      dto.designation === Designation.EXECUTIVE ||
       EXECUTIVE_ROLES.includes(resolvedRole);
 
     if (resolvedRole === Role.SUPER_ADMIN && actorRole !== Role.SUPER_ADMIN) {
@@ -455,7 +454,6 @@ export class UsersService {
       dto.designation === Designation.CEO ||
       dto.designation === Designation.MD ||
       dto.designation === Designation.OWNER ||
-      dto.designation === Designation.EXECUTIVE ||
       EXECUTIVE_ROLES.includes(resolvedRole);
     const isTargetExecutive =
       EXECUTIVE_ROLES.includes(targetCurrentRole) ||

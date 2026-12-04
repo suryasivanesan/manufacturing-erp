@@ -70,7 +70,6 @@ export class SalesController {
   @Get('leads')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -84,7 +83,6 @@ export class SalesController {
   @Post('leads')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -98,7 +96,6 @@ export class SalesController {
   @Patch('leads/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
   )
@@ -118,7 +115,6 @@ export class SalesController {
   @Get('quotations')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -133,7 +129,6 @@ export class SalesController {
   @Post('quotations')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -147,7 +142,6 @@ export class SalesController {
   @Patch('quotations/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
   )
@@ -167,7 +161,6 @@ export class SalesController {
   @Get('orders')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -183,7 +176,6 @@ export class SalesController {
   @Post('orders')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -197,7 +189,6 @@ export class SalesController {
   @Patch('orders/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.PRODUCTION,
@@ -218,7 +209,6 @@ export class SalesController {
   @Get('dispatches')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -234,7 +224,6 @@ export class SalesController {
   @Post('dispatches')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.LOGISTICS,
@@ -248,7 +237,6 @@ export class SalesController {
   @Patch('dispatches/:id/status')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.LOGISTICS,
@@ -269,7 +257,6 @@ export class SalesController {
   @Get('billings')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -284,7 +271,6 @@ export class SalesController {
   @Post('billings')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.FINANCE,
@@ -298,7 +284,6 @@ export class SalesController {
   @Patch('billings/:id/settle-payment')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES_MANAGER,
     Role.FINANCE,
   )
@@ -318,7 +303,6 @@ export class SalesController {
   @Get('feedbacks')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -333,7 +317,6 @@ export class SalesController {
   @Post('feedbacks')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,
@@ -347,7 +330,6 @@ export class SalesController {
   @Patch('feedbacks/:id/resolve')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES_MANAGER,
     Role.QUALITY,
   )
@@ -367,7 +349,6 @@ export class SalesController {
   @Get('dashboard-kpis')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SALES,
     Role.SALES_MANAGER,
     Role.SALES_ASSISTANT_MANAGER,

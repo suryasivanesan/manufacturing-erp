@@ -280,15 +280,6 @@ export default function DashboardLayout({
               : 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
           exact: true,
         },
-
-        {
-          moduleKey: 'executive' as ErpModuleKey,
-          name: 'Executive Portal',
-          href: '/dashboard/executive',
-          icon: Award,
-          badge: 'Leadership',
-          badgeColor: 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300',
-        },
       ],
     },
     {
@@ -553,7 +544,7 @@ export default function DashboardLayout({
               {currentUser?.firstName || 'Enterprise User'}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              {currentUser?.role || 'EXECUTIVE'}
+              {currentUser?.role || 'USER'}
             </div>
           </div>
         </div>

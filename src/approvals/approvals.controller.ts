@@ -21,7 +21,7 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('approvals')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('executive', 'super-admin')
+@ModuleKey('super-admin')
 export class ApprovalsController {
   constructor(private readonly approvalsService: ApprovalsService) {}
 
@@ -29,9 +29,9 @@ export class ApprovalsController {
     return {
       id: req?.user?.id || 'usr-default',
       email: req?.user?.email || 'user@company.com',
-      role: req?.user?.role || 'EXECUTIVE',
+      role: req?.user?.role || 'SUPER_ADMIN',
       companyId: req?.user?.companyId || 'company_isolated_01',
-      firstName: req?.user?.firstName || 'Enterprise Executive',
+      firstName: req?.user?.firstName || 'Admin User',
     };
   }
 
@@ -41,7 +41,7 @@ export class ApprovalsController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
   async submitApprovalRequest(
     @Request() req: any,
     @Body() dto: CreateApprovalRequestDto,
@@ -55,14 +55,14 @@ export class ApprovalsController {
   // =========================================================================
 
   @Get('pending')
-  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
   async getPendingApprovals(@Request() req: any) {
     const user = this.extractUser(req);
     return this.approvalsService.getPendingApprovals(user);
   }
 
   @Get()
-  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
   async getAllApprovals(
     @Request() req: any,
     @Query('status') status?: string,
@@ -72,7 +72,7 @@ export class ApprovalsController {
   }
 
   @Get(':id')
-  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+  @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
   async getApprovalById(@Request() req: any, @Param('id') id: string) {
     const user = this.extractUser(req);
     return this.approvalsService.getApprovalById(user, id);

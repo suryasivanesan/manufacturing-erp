@@ -49,7 +49,6 @@ export class DairyOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -75,7 +74,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.PRODUCTION,
@@ -91,7 +89,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.MILK_COLLECTION_RECEPTION_MANAGER,
@@ -105,7 +102,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.PRODUCTION,
@@ -125,7 +121,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.PASTEURIZATION_PROCESSING_MANAGER,
@@ -139,7 +134,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.PASTEURIZATION_PROCESSING_MANAGER,
@@ -153,7 +147,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.PASTEURIZATION_PROCESSING_MANAGER,
@@ -171,7 +164,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.FERMENTATION_CULTURE_MANAGER,
@@ -185,7 +177,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.FERMENTATION_CULTURE_MANAGER,
@@ -199,7 +190,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.FERMENTATION_CULTURE_MANAGER,
@@ -217,7 +207,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.QA_MBRT_ANTIBIOTIC_INCHARGE,
@@ -231,7 +220,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.QA_MBRT_ANTIBIOTIC_INCHARGE,
@@ -245,7 +233,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.QA_MBRT_ANTIBIOTIC_INCHARGE,
@@ -259,7 +246,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.QA_MBRT_ANTIBIOTIC_INCHARGE,
@@ -273,7 +259,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.QA_MBRT_ANTIBIOTIC_INCHARGE,
@@ -291,7 +276,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.COLD_CHAIN_EXPIRY_MANAGER,
@@ -305,7 +289,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.COLD_CHAIN_EXPIRY_MANAGER,
@@ -319,7 +302,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.COLD_CHAIN_EXPIRY_MANAGER,
@@ -333,7 +315,6 @@ export class DairyOperationsController {
   @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.INVENTORY,
     Role.INVENTORY_MANAGER,
     Role.COLD_CHAIN_EXPIRY_MANAGER,

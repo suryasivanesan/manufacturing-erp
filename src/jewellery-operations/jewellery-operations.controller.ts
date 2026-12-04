@@ -45,7 +45,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:bullion_vault')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SECURITY,
     Role.SECURITY_MANAGER,
     Role.INVENTORY,
@@ -61,7 +60,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:bullion_vault')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.SECURITY,
     Role.SECURITY_MANAGER,
     Role.INVENTORY,
@@ -81,7 +79,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:cad_cam')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.CAD_CAM_PROTOTYPING_MANAGER,
@@ -95,7 +92,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:cad_cam')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.CAD_CAM_PROTOTYPING_MANAGER,
@@ -113,7 +109,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:casting_melting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.CASTING_MELTING_MANAGER,
@@ -127,7 +122,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:casting_melting')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.CASTING_MELTING_MANAGER,
@@ -145,7 +139,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:karigar_jobwork')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.INVENTORY,
@@ -160,7 +153,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:karigar_jobwork')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.GOLDSMITH_KARIGAR_MANAGER,
@@ -178,7 +170,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.GEMSTONE_HALLMARKING_QC_MANAGER,
@@ -192,7 +183,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.GEMSTONE_HALLMARKING_QC_MANAGER,
@@ -206,7 +196,6 @@ export class JewelleryOperationsController {
   @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.GEMSTONE_HALLMARKING_QC_MANAGER,
@@ -230,7 +219,6 @@ export class JewelleryOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.BULLION_VAULT_SECURITY_MANAGER,
     Role.CAD_CAM_PROTOTYPING_MANAGER,
     Role.CASTING_MELTING_MANAGER,

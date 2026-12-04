@@ -15,7 +15,6 @@ export type DesignationKey =
   | 'CEO'
   | 'MD'
   | 'OWNER'
-  | 'EXECUTIVE'
   | 'MANAGER'
   | 'ASSISTANT_MANAGER'
   | 'ASSOCIATE_MANAGER'
@@ -153,7 +152,6 @@ export const DESIGNATION_LABELS: Record<DesignationKey, string> = {
   CEO: 'CEO',
   MD: 'Managing Director (MD)',
   OWNER: 'Owner',
-  EXECUTIVE: 'Executive Leadership',
   MANAGER: 'Manager',
   ASSISTANT_MANAGER: 'Assistant Manager',
   ASSOCIATE_MANAGER: 'Associate Manager',
@@ -1733,17 +1731,16 @@ export function getSectorCodeFromSubCategory(
 export const MANUFACTURING_DEPARTMENTS: DepartmentMeta[] = [
   {
     key: 'EXECUTIVE',
-    label: 'CEO / MD / Owner / Super Admin',
-    shortLabel: 'Executive',
+    label: 'Super Admin / CEO / MD / Owner',
+    shortLabel: 'Top Management',
     codePrefix: 'EXEC',
-    allowedDesignations: ['SUPER_ADMIN', 'CEO', 'MD', 'OWNER', 'EXECUTIVE'],
+    allowedDesignations: ['SUPER_ADMIN', 'CEO', 'MD', 'OWNER'],
     description: 'Top-level enterprise authority across all plant departments & multi-tenant administration',
     permissionsByLevel: {
       SUPER_ADMIN: 'Full root tenant ownership, company-level multi-tenant administration, user provisioning & enterprise sign-off',
       OWNER: 'Full root ownership, company settings, executive onboarding & plant-wide sign-off',
       CEO: 'Full enterprise governance, production order sign-off, HR & purchasing approval',
       MD: 'Plant-wide operational control, cross-department approvals & executive reporting',
-      EXECUTIVE: 'Executive operational control & cross-department governance',
     },
   },
   {

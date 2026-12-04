@@ -1658,7 +1658,6 @@ export class SuperAdminService {
       'CEO',
       'MD',
       'OWNER',
-      'EXECUTIVE',
       'HR',
       'HR_MANAGER',
       'HR_ASSISTANT_MANAGER',

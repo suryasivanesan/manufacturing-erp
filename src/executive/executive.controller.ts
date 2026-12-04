@@ -19,16 +19,16 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('executive')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('executive')
-@Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
+@ModuleKey('super-admin')
+@Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER)
 export class ExecutiveController {
   constructor(private readonly executiveService: ExecutiveService) {}
 
   private extractUser(req: any): UserContext {
     return {
-      id: req?.user?.id || 'usr-exec-01',
-      email: req?.user?.email || 'executive@company.com',
-      role: req?.user?.role || 'EXECUTIVE',
+      id: req?.user?.id || 'usr-admin-01',
+      email: req?.user?.email || 'admin@company.com',
+      role: req?.user?.role || 'SUPER_ADMIN',
       companyId: req?.user?.companyId || 'company_isolated_01',
       firstName: req?.user?.firstName || 'Chief Executive',
     };

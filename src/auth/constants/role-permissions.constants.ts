@@ -4,7 +4,6 @@ export type CoreErpModuleKey =
   | 'dashboard'
   | 'users'
   | 'super-admin'
-  | 'executive'
   | 'quality'
   | 'inventory'
   | 'finance'
@@ -1018,13 +1017,6 @@ export const CORE_MODULE_DEFINITIONS: ErpModuleDefinition[] = [
     description: 'Rate governance, pricing, approvals, and enterprise controls',
   },
   {
-    key: 'executive',
-    label: 'Executive Portal',
-    route: '/dashboard/executive',
-    section: 'Core Administration',
-    description: 'Executive KPIs and draft approval proposals',
-  },
-  {
     key: 'quality',
     label: 'Quality Department',
     route: '/dashboard/quality',
@@ -1120,7 +1112,6 @@ const OPS_KEYS_BY_DEPT = (dept: string): SpecializedOpsModuleKey[] =>
 
 export const STANDARD_BASE_ROLES: string[] = [
   'SUPER_ADMIN',
-  'EXECUTIVE',
   'CEO',
   'MD',
   'OWNER',
@@ -1182,7 +1173,6 @@ export const STANDARD_SUB_ROLES: string[] = [
 
 const LEADERSHIP_DEFAULT_MODULES: ErpModuleKey[] = [
   'dashboard',
-  'executive',
   'users',
   'quality',
   'inventory',
@@ -1200,7 +1190,6 @@ const BASE_ROLE_DEFAULTS: Record<string, ErpModuleKey[]> = {
   CEO: [...LEADERSHIP_DEFAULT_MODULES],
   MD: [...LEADERSHIP_DEFAULT_MODULES],
   OWNER: [...LEADERSHIP_DEFAULT_MODULES],
-  EXECUTIVE: [...LEADERSHIP_DEFAULT_MODULES],
   QUALITY: ['dashboard', 'quality', ...OPS_KEYS_BY_DEPT('QUALITY')],
   INVENTORY: ['dashboard', 'inventory', ...OPS_KEYS_BY_DEPT('INVENTORY')],
   FINANCE: ['dashboard', 'finance'],
@@ -1283,7 +1272,7 @@ export function getBaseRoleGroup(role: string): string | null {
     return null;
   }
 
-  if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER', 'EXECUTIVE'].includes(upper)) {
+  if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER'].includes(upper)) {
     return upper;
   }
   if (upper.startsWith('QUALITY')) return 'QUALITY';

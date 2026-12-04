@@ -45,7 +45,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:hide_wetblue')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.HIDE_WETBLUE_MANAGER,
@@ -61,7 +60,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:hide_wetblue')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.HIDE_WETBLUE_MANAGER,
@@ -82,7 +80,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:retanning_dyeing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.RETANNING_DYEING_CRUST_MANAGER,
@@ -98,7 +95,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:retanning_dyeing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.RETANNING_DYEING_CRUST_MANAGER,
@@ -119,7 +115,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:splitting_shaving')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SPLITTING_SHAVING_CALIBRATION_MANAGER,
@@ -135,7 +130,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:splitting_shaving')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.SPLITTING_SHAVING_CALIBRATION_MANAGER,
@@ -156,7 +150,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:finishing_embossing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.FINISHING_BUFFING_EMBOSSING_MANAGER,
@@ -170,7 +163,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:finishing_embossing')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.PRODUCTION,
     Role.PRODUCTION_MANAGER,
     Role.FINISHING_BUFFING_EMBOSSING_MANAGER,
@@ -191,7 +183,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.LEATHER_QC_AREA_MEASUREMENT_MANAGER,
@@ -207,7 +198,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.LEATHER_QC_AREA_MEASUREMENT_MANAGER,
@@ -224,7 +214,6 @@ export class LeatherOperationsController {
   @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.QUALITY,
     Role.QUALITY_MANAGER,
     Role.LEATHER_QC_AREA_MEASUREMENT_MANAGER,
@@ -251,7 +240,6 @@ export class LeatherOperationsController {
   )
   @Roles(
     Role.SUPER_ADMIN,
-    Role.EXECUTIVE,
     Role.HIDE_WETBLUE_MANAGER,
     Role.RETANNING_DYEING_CRUST_MANAGER,
     Role.SPLITTING_SHAVING_CALIBRATION_MANAGER,
