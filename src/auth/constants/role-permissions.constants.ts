@@ -10,6 +10,7 @@ export type CoreErpModuleKey =
   | 'hr'
   | 'procurement'
   | 'sales'
+  | 'billing'
   | 'logistics'
   | 'gate-security';
 
@@ -1059,6 +1060,13 @@ export const CORE_MODULE_DEFINITIONS: ErpModuleDefinition[] = [
     description: 'Leads, quotations, sales orders, dispatch, and billing',
   },
   {
+    key: 'billing',
+    label: 'Billing & Invoicing',
+    route: '/dashboard/billing',
+    section: 'Department Operations',
+    description: 'Customer invoices, tax/discounts, payment tracking, and product stock billing',
+  },
+  {
     key: 'logistics',
     label: 'Logistics Department',
     route: '/dashboard/logistics',
@@ -1180,6 +1188,7 @@ const LEADERSHIP_DEFAULT_MODULES: ErpModuleKey[] = [
   'hr',
   'procurement',
   'sales',
+  'billing',
   'logistics',
   'gate-security',
   ...ALL_SPECIALIZED_OPS_KEYS,
@@ -1192,11 +1201,11 @@ const BASE_ROLE_DEFAULTS: Record<string, ErpModuleKey[]> = {
   OWNER: [...LEADERSHIP_DEFAULT_MODULES],
   QUALITY: ['dashboard', 'quality', ...OPS_KEYS_BY_DEPT('QUALITY')],
   INVENTORY: ['dashboard', 'inventory', ...OPS_KEYS_BY_DEPT('INVENTORY')],
-  FINANCE: ['dashboard', 'finance'],
+  FINANCE: ['dashboard', 'finance', 'billing'],
   HR: ['dashboard', 'hr', 'users'],
   PROCUREMENT: ['dashboard', 'procurement'],
   PURCHASING_SOURCING: ['dashboard', 'procurement'],
-  SALES: ['dashboard', 'sales'],
+  SALES: ['dashboard', 'sales', 'billing'],
   LOGISTICS: ['dashboard', 'logistics'],
   GATE_SECURITY: ['dashboard', 'gate-security'],
   SECURITY: ['dashboard', 'gate-security', ...OPS_KEYS_BY_DEPT('SECURITY')],

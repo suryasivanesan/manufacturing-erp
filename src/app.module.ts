@@ -27,6 +27,7 @@ import { FinanceModule } from './finance/finance.module';
 import { HrModule } from './hr/hr.module';
 import { ProcurementModule } from './procurement/procurement.module';
 import { SalesModule } from './sales/sales.module';
+import { BillingModule } from './billing/billing.module';
 import { LogisticsModule } from './logistics/logistics.module';
 import { GateSecurityModule } from './gate-security/gate-security.module';
 import { DeveloperModule } from './developer/developer.module';
@@ -52,6 +53,7 @@ import { RolesModule } from './roles/roles.module';
     HrModule,
     ProcurementModule,
     SalesModule,
+    BillingModule,
     LogisticsModule,
     GateSecurityModule,
     SteelOperationsModule,

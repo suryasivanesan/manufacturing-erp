@@ -8,6 +8,7 @@ export type CoreErpModuleKey =
   | 'hr'
   | 'procurement'
   | 'sales'
+  | 'billing'
   | 'logistics'
   | 'gate-security';
 
@@ -218,6 +219,14 @@ export const ERP_MODULES: ErpModuleMeta[] = [
     route: '/dashboard/sales',
     section: 'Department Operations',
     description: 'Leads, quotations, sales orders, dispatch, and billing',
+  },
+  {
+    key: 'billing',
+    label: 'Billing & Invoicing',
+    shortLabel: 'Billing',
+    route: '/dashboard/billing',
+    section: 'Department Operations',
+    description: 'Customer invoices, tax/discounts, payment tracking, and product stock billing',
   },
   {
     key: 'logistics',
@@ -1135,6 +1144,7 @@ const LEADERSHIP_DEFAULT_MODULES: ErpModuleKey[] = [
   'hr',
   'procurement',
   'sales',
+  'billing',
   'logistics',
   'gate-security',
   ...ALL_SPECIALIZED_OPS_KEYS,
@@ -1147,11 +1157,11 @@ const DEFAULT_ROLE_MAP: Record<string, ErpModuleKey[]> = {
   OWNER: [...LEADERSHIP_DEFAULT_MODULES],
   QUALITY: ['dashboard', 'quality', ...OPS_KEYS_BY_DEPT('QUALITY')],
   INVENTORY: ['dashboard', 'inventory', ...OPS_KEYS_BY_DEPT('INVENTORY')],
-  FINANCE: ['dashboard', 'finance'],
+  FINANCE: ['dashboard', 'finance', 'billing'],
   HR: ['dashboard', 'hr', 'users'],
   PROCUREMENT: ['dashboard', 'procurement'],
   PURCHASING_SOURCING: ['dashboard', 'procurement'],
-  SALES: ['dashboard', 'sales'],
+  SALES: ['dashboard', 'sales', 'billing'],
   LOGISTICS: ['dashboard', 'logistics'],
   GATE_SECURITY: ['dashboard', 'gate-security'],
   SECURITY: ['dashboard', 'gate-security', ...OPS_KEYS_BY_DEPT('SECURITY')],
@@ -1313,6 +1323,7 @@ export function getRouteModuleKey(pathname: string): CoreErpModuleKey | 'roles-h
   if (pathname.startsWith('/dashboard/hr')) return 'hr';
   if (pathname.startsWith('/dashboard/procurement')) return 'procurement';
   if (pathname.startsWith('/dashboard/sales')) return 'sales';
+  if (pathname.startsWith('/dashboard/billing')) return 'billing';
   if (pathname.startsWith('/dashboard/logistics')) return 'logistics';
   if (pathname.startsWith('/dashboard/gate-security')) return 'gate-security';
   return null;

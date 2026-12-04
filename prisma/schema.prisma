@@ -167,6 +167,8 @@ model Company {
   productRawMaterials        ProductRawMaterial[]
   productionOrders           ProductionOrder[]
   stockMovements             StockMovement[]
+  invoices                   Invoice[]
+  invoiceItems               InvoiceItem[]
   rawMaterialRateRequests    RawMaterialRateRequest[]
   notifications              Notification[]
   employeePayrolls           EmployeePayroll[]
@@ -2112,6 +2114,7 @@ model Product {
   rawMaterials    ProductRawMaterial[]
   productionOrders ProductionOrder[]
   stockMovements  StockMovement[]
+  invoiceItems    InvoiceItem[]
 
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -5383,4 +5386,75 @@ model GateNightPatrol {
   @@index([patrolCheckpointZone])
   @@index([suspiciousActivityDetected])
   @@map("gate_night_patrols")
+}
+
+//
+// Billing / Invoicing Master & Line Items
+// Strictly scoped by companyId with transactional finished-product stock adjustments
+//
+model Invoice {
+  id              String        @id @default(uuid())
+  companyId       String
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  invoiceNumber   String
+  customerName    String
+  customerPhone   String?
+  customerEmail   String?
+  customerAddress String?
+  customerGstin   String?
+
+  status          String        @default("ISSUED") // DRAFT, ISSUED, PAID, PARTIAL, CANCELLED
+  stockAdjusted   Boolean       @default(false)
+
+  subtotal        Float         @default(0.0)
+  taxPercent      Float         @default(0.0)
+  taxAmount       Float         @default(0.0)
+  discountAmount  Float         @default(0.0)
+  totalAmount     Float         @default(0.0)
+  paidAmount      Float         @default(0.0)
+
+  notes           String?
+  createdByUserId String?
+  issuedAt        DateTime?
+  paidAt          DateTime?
+  cancelledAt     DateTime?
+
+  items           InvoiceItem[]
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@unique([companyId, invoiceNumber])
+  @@index([companyId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id          String   @id @default(uuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  productName String
+  productSku  String
+  unit        String   @default("Unit")
+  quantity    Float
+  unitPrice   Float
+  costPrice   Float    @default(0.0)
+  lineTotal   Float
+
+  createdAt   DateTime @default(now())
+
+  @@index([companyId])
+  @@index([invoiceId])
+  @@index([productId])
+  @@map("invoice_items")
 }

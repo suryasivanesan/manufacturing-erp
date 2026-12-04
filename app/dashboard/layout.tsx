@@ -13,6 +13,7 @@ import {
   Package,
   ShieldCheck,
   Landmark,
+  Receipt,
   UserCheck,
   ShoppingCart,
   TrendingUp,
@@ -332,6 +333,14 @@ export default function DashboardLayout({
           icon: TrendingUp,
           badge: 'Revenue',
           badgeColor: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
+        },
+        {
+          moduleKey: 'billing' as ErpModuleKey,
+          name: 'Billing & Invoicing',
+          href: '/dashboard/billing',
+          icon: Receipt,
+          badge: 'Invoices',
+          badgeColor: 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300',
         },
         {
           moduleKey: 'logistics' as ErpModuleKey,
