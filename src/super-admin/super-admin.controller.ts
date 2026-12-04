@@ -21,11 +21,12 @@ import { RbacToggleDto } from './dto/rbac-toggle.dto';
 import { CreateAuditEntryDto } from './dto/create-audit-entry.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey, SuperAdminOnly } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('super-admin')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('super-admin')
 @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
 export class SuperAdminController {
   constructor(private readonly superAdminService: SuperAdminService) {}
@@ -65,6 +66,7 @@ export class SuperAdminController {
   // =========================================================================
 
   @Get('raw-materials')
+  @ModuleKey('super-admin', 'executive')
   async getRawMaterials(@Request() req: any) {
     const user = this.extractUser(req);
     return this.superAdminService.getRawMaterials(user);
@@ -98,6 +100,7 @@ export class SuperAdminController {
   // =========================================================================
 
   @Get('products')
+  @ModuleKey('super-admin', 'executive')
   async getProducts(@Request() req: any) {
     const user = this.extractUser(req);
     return this.superAdminService.getProducts(user);
@@ -177,6 +180,7 @@ export class SuperAdminController {
   // =========================================================================
 
   @Patch('rbac/toggle-access/:userId')
+  @SuperAdminOnly()
   async togglePortalAccess(
     @Request() req: any,
     @Param('userId') targetUserId: string,

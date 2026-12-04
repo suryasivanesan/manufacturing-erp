@@ -780,7 +780,7 @@ export default function FinanceDashboardPage() {
                   'info',
                 );
               }}
-              className={`px-2.5 py-0.5.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                 isSuperAdminSimulator
                   ? 'bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20 animate-pulse'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:bg-slate-200'
@@ -1374,7 +1374,7 @@ export default function FinanceDashboardPage() {
                               <>
                                 <button
                                   onClick={() => handleSuperAdminPayrollDecision(p.id, 'APPROVED')}
-                                  className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
+                                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
                                   title="Approve Fund Release (Super Admin Authorization)"
                                 >
                                   Approve
@@ -1393,7 +1393,7 @@ export default function FinanceDashboardPage() {
                             {p.approvedBySuperAdmin && !p.fundDisbursed && (
                               <button
                                 onClick={() => handleDisbursePayroll(p)}
-                                className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all flex items-center gap-1"
+                                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all flex items-center gap-1"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Disburse Funds</span>
@@ -1594,7 +1594,7 @@ export default function FinanceDashboardPage() {
                               <>
                                 <button
                                   onClick={() => handleSuperAdminTaxDecision(t.id, 'APPROVED')}
-                                  className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
+                                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
                                   title="Approve Tax Payment (Super Admin Authorization)"
                                 >
                                   Approve
@@ -1616,7 +1616,7 @@ export default function FinanceDashboardPage() {
                                   setSelectedTax(t);
                                   setIsPayTaxModalOpen(true);
                                 }}
-                                className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center gap-1"
+                                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center gap-1"
                               >
                                 <Receipt className="w-3.5 h-3.5" />
                                 <span>Execute Payment</span>

@@ -27,6 +27,7 @@ export interface UserSummary {
   industryCategory?: string;
   subCategory?: string;
   isDeveloper?: boolean;
+  allowedModules?: string[];
   company?: {
     id: string;
     name: string;

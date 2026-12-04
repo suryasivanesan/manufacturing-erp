@@ -17,11 +17,12 @@ import { CreateKarigarJobWorkDto } from './dto/create-karigar-job-work.dto';
 import { CreateJewelleryHallmarkingQcDto } from './dto/create-jewellery-hallmarking-qc.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('jewellery')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class JewelleryOperationsController {
   constructor(private readonly jewelleryService: JewelleryOperationsService) {}
 

@@ -85,6 +85,7 @@ import {
   getSectorCodeFromSubCategory,
 } from '../../../types/rbac';
 import { UserPayload } from '../../../types/auth';
+import RolePermissionsMatrix from '../../../components/rbac/RolePermissionsMatrix';
 
 const DEPARTMENT_ICONS: Record<DepartmentKey, React.ComponentType<{ className?: string }>> = {
   EXECUTIVE: Crown,
@@ -218,7 +219,8 @@ export default function UserManagementPage() {
   const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   // Filters & Navigation
-  const [activeTab, setActiveTab] = useState<'directory' | 'matrix' | 'dairy_roles' | 'automobile_roles' | 'electronical_roles' | 'electric_equipment_roles' | 'cable_wire_roles' | 'textiles_roles' | 'jewellery_roles' | 'leather_roles' | 'furniture_roles' | 'pipes_roles' | 'rubber_roles' | 'paint_roles' | 'chemical_roles' | 'glass_roles' | 'steel_roles'>('directory');
+  const [activeTab, setActiveTab] = useState<'directory' | 'matrix' | 'permissions' | 'dairy_roles' | 'automobile_roles' | 'electronical_roles' | 'electric_equipment_roles' | 'cable_wire_roles' | 'textiles_roles' | 'jewellery_roles' | 'leather_roles' | 'furniture_roles' | 'pipes_roles' | 'rubber_roles' | 'paint_roles' | 'chemical_roles' | 'glass_roles' | 'steel_roles'>('directory');
+  const isSuperAdmin = String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN';
   const [selectedDepartment, setSelectedDepartment] = useState<DepartmentKey | 'ALL' | 'DAIRY_SPECIALIZED' | 'AUTOMOBILE_SPECIALIZED' | 'ELECTRONICAL_SPECIALIZED' | 'ELECTRIC_EQUIPMENT_SPECIALIZED' | 'CABLE_WIRE_SPECIALIZED' | 'TEXTILES_SPECIALIZED' | 'JEWELLERY_SPECIALIZED' | 'LEATHER_SPECIALIZED' | 'FURNITURE_SPECIALIZED' | 'PIPES_SPECIALIZED' | 'RUBBER_SPECIALIZED' | 'PAINT_SPECIALIZED' | 'CHEMICAL_SPECIALIZED' | 'STEEL_SPECIALIZED' | 'GLASS_SPECIALIZED'>('ALL');
   const [selectedDesignation, setSelectedDesignation] = useState<DesignationKey | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -1171,6 +1173,20 @@ export default function UserManagementPage() {
               >
                 10-Dept Matrix
               </button>
+              {isSuperAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('permissions')}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                    activeTab === 'permissions'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                  }`}
+                >
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  <span>Role Access &amp; Permissions</span>
+                </button>
+              )}
             </div>
 
             <button
@@ -1889,7 +1905,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('DAIRY');
                         handleSelectSpecializedRole(dairyRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -1962,7 +1978,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('AUTOMOBILE');
                         handleSelectSpecializedRole(autoRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2035,7 +2051,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('ELECTRONICAL');
                         handleSelectSpecializedRole(elecRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2108,7 +2124,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('ELECTRIC_EQUIPMENT');
                         handleSelectSpecializedRole(eqRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2181,7 +2197,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('CABLE_WIRE');
                         handleSelectSpecializedRole(cwRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2254,7 +2270,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('TEXTILES');
                         handleSelectSpecializedRole(txtRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2327,7 +2343,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('JEWELLERY');
                         handleSelectSpecializedRole(jwlRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2400,7 +2416,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('LEATHER');
                         handleSelectSpecializedRole(lthRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2473,7 +2489,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('FURNITURE');
                         handleSelectSpecializedRole(furnRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2546,7 +2562,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('PIPES');
                         handleSelectSpecializedRole(pirRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2619,7 +2635,7 @@ export default function UserManagementPage() {
                         handleSelectSpecializedCategory('RUBBER');
                         handleSelectSpecializedRole(rRole.role);
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-xs font-bold hover:bg-orange-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-xs font-bold hover:bg-orange-100 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Provision Role</span>
@@ -2880,6 +2896,12 @@ export default function UserManagementPage() {
               );
             })}
           </section>
+        ) : activeTab === 'permissions' && isSuperAdmin ? (
+          <RolePermissionsMatrix
+            currentUserRole={currentUser?.role}
+            companyName={currentUser?.company?.name || 'Manufacturing Enterprise'}
+            companySubCategory={companySubCategory}
+          />
         ) : (
           /* VIEW 4: 10-DEPARTMENT MATRIX */
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2910,7 +2932,7 @@ export default function UserManagementPage() {
                     {dept.allowedDesignations.map((lvl) => (
                       <div
                         key={lvl}
-                        className="p-2.5.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40"
+                        className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40"
                       >
                         <div className="text-xs font-bold text-blue-700 dark:text-blue-400">
                           {DESIGNATION_LABELS[lvl] || lvl}
@@ -3104,7 +3126,7 @@ export default function UserManagementPage() {
                           key={roleMeta.role}
                           type="button"
                           onClick={() => handleSelectSpecializedRole(roleMeta.role)}
-                          className={`p-2.5.5 rounded-xl border text-left transition-all ${
+                          className={`p-3 rounded-xl border text-left transition-all ${
                             isSelected
                               ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 ring-2 ring-blue-500/20'
                               : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300'
@@ -3165,7 +3187,9 @@ export default function UserManagementPage() {
                     >
                       {formDepartment === 'EXECUTIVE' ? (
                         <>
-                          <option value="SUPER_ADMIN">Super Administrator</option>
+                          {isSuperAdmin && (
+                            <option value="SUPER_ADMIN">Super Administrator</option>
+                          )}
                           <option value="CEO">Chief Executive Officer (CEO)</option>
                           <option value="MD">Managing Director (MD)</option>
                           <option value="OWNER">Owner</option>

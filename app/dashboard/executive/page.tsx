@@ -808,7 +808,7 @@ export default function ExecutivePortalPage() {
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
-                    className={`px-2.5 py-0.5.5 rounded-lg text-xs font-bold transition-all ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                       statusFilter === st
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -886,7 +886,7 @@ export default function ExecutivePortalPage() {
 
                       {/* Side by side diff preview */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
-                        <div className="p-2.5.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                           <span className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
                             Previous Baseline Values
                           </span>
@@ -904,7 +904,7 @@ export default function ExecutivePortalPage() {
                           </div>
                         </div>
 
-                        <div className="p-2.5.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50">
+                        <div className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50">
                           <span className="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-400 block mb-1.5">
                             Proposed Executive Changes
                           </span>

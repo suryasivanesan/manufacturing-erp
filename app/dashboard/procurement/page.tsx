@@ -1627,7 +1627,7 @@ export default function ProcurementPage() {
                               <button
                                 type="button"
                                 onClick={() => handleUpdatePoDispatch(p.id)}
-                                className="px-2.5 py-0.5.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
+                                className="px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-all"
                               >
                                 {p.dispatchStatus === 'ISSUED_TO_VENDOR' ? 'Mark Dispatched' : 'Mark Fulfilled'}
                               </button>
@@ -3203,7 +3203,7 @@ export default function ProcurementPage() {
               </div>
 
               {selectedMaterialForRequest && (
-                <div className="p-2.5.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                   <div>
                     <div className="text-xs text-slate-500 font-semibold uppercase">Active Approved Rate</div>
                     <div className="text-sm font-black font-mono text-slate-900 dark:text-white">

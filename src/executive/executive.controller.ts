@@ -14,11 +14,12 @@ import { UserContext } from '../approvals/approvals.service';
 import { DraftRawMaterialEditDto, DraftProductEditDto } from './dto/draft-edit.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('executive')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('executive')
 @Roles(Role.SUPER_ADMIN, Role.CEO, Role.MD, Role.OWNER, Role.EXECUTIVE)
 export class ExecutiveController {
   constructor(private readonly executiveService: ExecutiveService) {}

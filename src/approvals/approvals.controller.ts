@@ -16,11 +16,12 @@ import { CreateApprovalRequestDto } from './dto/create-approval-request.dto';
 import { DecideApprovalDto } from './dto/decide-approval.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('approvals')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('executive', 'super-admin')
 export class ApprovalsController {
   constructor(private readonly approvalsService: ApprovalsService) {}
 

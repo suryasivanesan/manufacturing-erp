@@ -15,11 +15,12 @@ import { CreateDairyQaMbrtRecordDto } from './dto/create-dairy-qa-mbrt-record.dt
 import { CreateColdChainLogisticsRecordDto } from './dto/create-cold-chain-logistics-record.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('dairy')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class DairyOperationsController {
   constructor(private readonly dairyService: DairyOperationsService) {}
 

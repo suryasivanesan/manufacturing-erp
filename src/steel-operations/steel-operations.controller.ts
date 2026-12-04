@@ -20,11 +20,12 @@ import { ReconcileJobworkDto } from './dto/reconcile-jobwork.dto';
 import { CreateEhsIncidentDto } from './dto/create-ehs-incident.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('steel-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class SteelOperationsController {
   constructor(private readonly steelService: SteelOperationsService) {}
 

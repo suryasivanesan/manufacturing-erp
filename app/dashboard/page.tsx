@@ -41,6 +41,11 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import { UserPayload } from '../../types/auth';
+import {
+  ALL_ERP_MODULE_KEYS,
+  ErpModuleKey,
+  getDefaultAllowedModulesClient,
+} from '../../lib/rolePermissions';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -51,6 +56,7 @@ export default function DashboardPage() {
 
   // Authenticated Tenant State
   const [currentUser, setCurrentUser] = useState<UserPayload | null>(null);
+  const [allowedModules, setAllowedModules] = useState<ErpModuleKey[]>(['dashboard']);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeNav, setActiveNav] = useState('overview');
 
@@ -71,13 +77,19 @@ export default function DashboardPage() {
     const storedUser = localStorage.getItem('auth_user');
     if (storedUser) {
       try {
-        setCurrentUser(JSON.parse(storedUser));
+        const parsed = JSON.parse(storedUser);
+        setCurrentUser(parsed);
+        setAllowedModules(
+          Array.isArray(parsed?.allowedModules) && parsed.allowedModules.length > 0
+            ? (parsed.allowedModules as ErpModuleKey[])
+            : getDefaultAllowedModulesClient(parsed?.role, parsed?.department),
+        );
       } catch {
         setCurrentUser(null);
       }
     }
 
-    // Refresh profile in background
+    // Refresh profile & permissions in background
     const token = localStorage.getItem('access_token');
     if (token) {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -89,11 +101,32 @@ export default function DashboardPage() {
           if (data) {
             setCurrentUser(data);
             localStorage.setItem('auth_user', JSON.stringify(data));
+            if (Array.isArray(data.allowedModules) && data.allowedModules.length > 0) {
+              setAllowedModules(data.allowedModules as ErpModuleKey[]);
+            }
+          }
+        })
+        .catch(() => {});
+
+      fetch(`${apiUrl}/roles/permissions`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((permData) => {
+          if (Array.isArray(permData?.allowedModules)) {
+            setAllowedModules(permData.allowedModules as ErpModuleKey[]);
           }
         })
         .catch(() => {});
     }
   }, []);
+
+  const canAccess = (mod: ErpModuleKey) => {
+    if (String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN') {
+      return ALL_ERP_MODULE_KEYS.includes(mod);
+    }
+    return allowedModules.includes(mod);
+  };
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -151,13 +184,15 @@ export default function DashboardPage() {
           </div>
 
           {/* Operations Hub Button */}
-          <Link
-            href="/dashboard/roles"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold transition-all whitespace-nowrap shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-            <span>Specialized Hub</span>
-          </Link>
+          {canAccess('roles') && (
+            <Link
+              href="/dashboard/roles"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold transition-all whitespace-nowrap shrink-0"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span>Specialized Hub</span>
+            </Link>
+          )}
 
           {/* Theme Toggle */}
           {mounted && (
@@ -176,13 +211,15 @@ export default function DashboardPage() {
           )}
 
           {/* Mobile Workforce Link */}
-          <Link
-            href="/dashboard/users"
-            className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0"
-          >
-            <Users className="w-3.5 h-3.5" />
-            <span>Workforce</span>
-          </Link>
+          {canAccess('users') && (
+            <Link
+              href="/dashboard/users"
+              className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0"
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>Workforce</span>
+            </Link>
+          )}
         </div>
       </header>
 
@@ -204,20 +241,24 @@ export default function DashboardPage() {
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href="/dashboard/users"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-blue-700 font-bold text-xs shadow hover:bg-blue-50 transition-all"
-                >
-                  <Users className="w-3.5 h-3.5" />
-                  <span>Manage Workforce &amp; Roles</span>
-                </Link>
-                <Link
-                  href="/dashboard/roles"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white font-bold text-xs border border-white/20 transition-all"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Launch {companySubCategory} Operations</span>
-                </Link>
+                {canAccess('users') && (
+                  <Link
+                    href="/dashboard/users"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-blue-700 font-bold text-xs shadow hover:bg-blue-50 transition-all"
+                  >
+                    <Users className="w-3.5 h-3.5" />
+                    <span>Manage Workforce &amp; Roles</span>
+                  </Link>
+                )}
+                {canAccess('roles') && (
+                  <Link
+                    href="/dashboard/roles"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white font-bold text-xs border border-white/20 transition-all"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Launch {companySubCategory} Operations</span>
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -349,13 +390,15 @@ export default function DashboardPage() {
                     No production runs or work orders are currently logged for {companyName}. Start a work order or log a batch in the Operations Hub to stream live telemetry.
                   </p>
                 </div>
-                <Link
-                  href="/dashboard/roles"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Launch {companySubCategory} Operations</span>
-                </Link>
+                {canAccess('roles') && (
+                  <Link
+                    href="/dashboard/roles"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Launch {companySubCategory} Operations</span>
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -407,37 +450,41 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <Link
-                    href="/dashboard/users"
-                    className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
-                  >
-                    <span>View Authorized Personnel</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                {canAccess('users') && (
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <Link
+                      href="/dashboard/users"
+                      className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-colors"
+                    >
+                      <span>View Authorized Personnel</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Quick Launch Card */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-tr from-slate-900 to-slate-800 text-white space-y-2.5 shadow-md">
-                <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Specialized Operational Workflows</span>
+              {canAccess('roles') && (
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-tr from-slate-900 to-slate-800 text-white space-y-2.5 shadow-md">
+                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Specialized Operational Workflows</span>
+                  </div>
+                  <div className="text-sm font-bold">
+                    {companySubCategory} Operations
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Access digital approvals, sensor logs, and statutory testing modules configured strictly for {companySubCategory}.
+                  </p>
+                  <Link
+                    href="/dashboard/roles"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all"
+                  >
+                    <span>Launch Operations Hub</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
-                <div className="text-sm font-bold">
-                  {companySubCategory} Operations
-                </div>
-                <p className="text-xs text-slate-300">
-                  Access digital approvals, sensor logs, and statutory testing modules configured strictly for {companySubCategory}.
-                </p>
-                <Link
-                  href="/dashboard/roles"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all"
-                >
-                  <span>Launch Operations Hub</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+              )}
             </div>
           </div>
         </main>

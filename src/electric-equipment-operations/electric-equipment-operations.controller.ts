@@ -20,11 +20,12 @@ import { CreateHvRoutineTestingRecordDto } from './dto/create-hv-test.dto';
 import { CreateBusbarEnclosureLogDto } from './dto/create-busbar-log.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('electric-equipment-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class ElectricEquipmentOperationsController {
   constructor(
     private readonly electricEquipmentService: ElectricEquipmentOperationsService,

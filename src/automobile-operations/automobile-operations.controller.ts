@@ -20,11 +20,12 @@ import { CreatePaintShopCorrosionLogDto } from './dto/create-paint-shop-log.dto'
 import { CreateEolVinTestingRecordDto } from './dto/create-eol-vin-test.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('automobile-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class AutomobileOperationsController {
   constructor(private readonly autoService: AutomobileOperationsService) {}
 

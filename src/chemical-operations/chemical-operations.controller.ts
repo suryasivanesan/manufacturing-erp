@@ -20,11 +20,12 @@ import { CreateReactorCycleDto } from './dto/create-reactor-cycle.dto';
 import { CreateDangerousGoodsDto } from './dto/create-dangerous-goods.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('chemical-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class ChemicalOperationsController {
   constructor(private readonly chemicalService: ChemicalOperationsService) {}
 

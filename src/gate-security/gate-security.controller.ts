@@ -38,11 +38,12 @@ import {
 } from './dto/create-night-patrol.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('gate-security')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('gate-security')
 export class GateSecurityController {
   constructor(private readonly gateSecurityService: GateSecurityService) {}
 

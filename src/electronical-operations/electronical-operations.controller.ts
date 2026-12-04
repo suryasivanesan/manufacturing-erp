@@ -20,11 +20,12 @@ import { CreateComponentEbomRecordDto } from './dto/create-ebom-record.dto';
 import { CreateEsdCleanroomAuditLogDto } from './dto/create-esd-audit.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('electronical-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class ElectronicalOperationsController {
   constructor(private readonly electronicalService: ElectronicalOperationsService) {}
 

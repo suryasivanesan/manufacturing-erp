@@ -9389,7 +9389,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleCertifyDairyQa(q.id)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                                   title="Certify and unlock packaging gate"
                                 >
                                   <BadgeCheck className="w-3.5 h-3.5" />
@@ -9400,7 +9400,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedDairyCoa(q)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors"
                                   title="View official statutory food safety release certificate"
                                 >
                                   <FileText className="w-3.5 h-3.5" />
@@ -9561,7 +9561,7 @@ export default function SpecializedOperationsHubPage() {
                             <button
                               type="button"
                               onClick={() => handleToggleColdChainBlock(c.id)}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-xl text-xs font-bold border transition-colors ${
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors ${
                                 c.dispatchBlocked
                                   ? 'bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800 hover:bg-rose-100'
                                   : 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100'
@@ -10405,7 +10405,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedFurnitureCoa(p)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 <span>View CoA</span>
@@ -10414,7 +10414,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCertifyPackagingRecord(p.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shadow-sm transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shadow-sm transition-all"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" />
                                 <span>Certify CoA</span>
@@ -11295,7 +11295,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedLeatherCoa(q)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 <span>View CoA</span>
@@ -11304,7 +11304,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCertifyLeatherQc(q.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-all"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" />
                                 <span>Re-Iron &amp; Certify</span>
@@ -12169,7 +12169,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedJewelleryCoa(q)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 <span>View CoA</span>
@@ -12178,7 +12178,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCertifyJewelleryQc(q.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-all"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-all"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" />
                                 <span>Re-Test &amp; Certify</span>
@@ -12933,7 +12933,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedFabricCert(insp)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-xs font-bold transition-all border border-emerald-200 dark:border-emerald-800"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-xs font-bold transition-all border border-emerald-200 dark:border-emerald-800"
                               >
                                 <FileText className="w-3.5 h-3.5" />
                                 <span>View CoA</span>
@@ -12942,7 +12942,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCertifyFabricInspection(insp.id)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" />
                                 <span>Re-certify</span>
@@ -13714,7 +13714,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedSparkCert(test)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:bg-indigo-100 transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:bg-indigo-100 transition-colors"
                                 >
                                   <FileCheck2 className="w-3.5 h-3.5" />
                                   <span>View Certificate</span>
@@ -13723,7 +13723,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleCertifySparkTest(test.id)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors shadow-sm"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors shadow-sm"
                                 >
                                   <BadgeCheck className="w-3.5 h-3.5" />
                                   <span>Unlock &amp; Certify</span>
@@ -14345,7 +14345,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedHvTestCert(test)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold text-xs hover:bg-amber-100 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold text-xs hover:bg-amber-100 transition-colors"
                               >
                                 <Printer className="w-3.5 h-3.5" />
                                 <span>Certificate</span>
@@ -14354,7 +14354,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCertifyHvTest(test.id)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold text-xs hover:bg-blue-100 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold text-xs hover:bg-blue-100 transition-colors"
                               >
                                 <BadgeCheck className="w-3.5 h-3.5" />
                                 <span>Authorize</span>
@@ -16157,7 +16157,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedGatePassRecord(test)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 text-xs font-bold rounded-xl bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-xl bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition-colors"
                                 >
                                   <FileText className="w-3.5 h-3.5" />
                                   <span>View Gate Pass</span>
@@ -16166,7 +16166,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleIssueGatePass(test.id)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors"
                                 >
                                   <CheckCircle2 className="w-3.5 h-3.5" />
                                   <span>Clear &amp; Issue Gate Pass</span>
@@ -16467,7 +16467,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleTogglePackagingGate(insp.id, true)}
-                                  className="px-2.5 py-0.5.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
+                                  className="px-2.5 py-1 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition-colors"
                                 >
                                   Override &amp; Clear
                                 </button>
@@ -16475,7 +16475,7 @@ export default function SpecializedOperationsHubPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleTogglePackagingGate(insp.id, false)}
-                                  className="px-2.5 py-0.5.5 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-bold hover:bg-red-100 transition-colors"
+                                  className="px-2.5 py-1 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-bold hover:bg-red-100 transition-colors"
                                 >
                                   Lock Packaging
                                 </button>
@@ -16589,7 +16589,7 @@ export default function SpecializedOperationsHubPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedHydroCertificate(t)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-colors"
                               >
                                 <FileText className="w-3.5 h-3.5" />
                                 <span>Certificate</span>
@@ -18097,7 +18097,7 @@ export default function SpecializedOperationsHubPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedMtcHeat(ht)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-0.5.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold text-xs hover:bg-blue-100"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold text-xs hover:bg-blue-100"
                             >
                               <FileCheck2 className="w-4 h-4" />
                               <span>View MTC</span>
@@ -18336,7 +18336,7 @@ export default function SpecializedOperationsHubPage() {
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"
                         />
                       </div>
-                      <div className="p-2.5.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                      <div className="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
                         <span className="text-xs text-slate-400 font-bold block">Stoichiometric Isolated Yield %</span>
                         <div className="text-lg font-black mt-0.5">
                           {calcTheoYield > 0 ? (
@@ -18483,7 +18483,7 @@ export default function SpecializedOperationsHubPage() {
                   {/* PPE Audit Scorecard Banner */}
                   <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="p-2.5.5 rounded-xl bg-rose-500/20 text-rose-700 dark:text-rose-300">
+                      <div className="p-3 rounded-xl bg-rose-500/20 text-rose-700 dark:text-rose-300">
                         <ShieldCheck className="w-8 h-8" />
                       </div>
                       <div>
@@ -18499,7 +18499,7 @@ export default function SpecializedOperationsHubPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">
                         SPCB Permit Active
                       </span>
                     </div>
@@ -22793,7 +22793,7 @@ export default function SpecializedOperationsHubPage() {
                 </div>
               </div>
 
-              <div className="p-2.5.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+              <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -23262,7 +23262,7 @@ export default function SpecializedOperationsHubPage() {
                 />
               </div>
 
-              <div className="space-y-2 p-2.5.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+              <div className="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -23711,7 +23711,7 @@ export default function SpecializedOperationsHubPage() {
                 </div>
               </div>
 
-              <div className="p-2.5.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Sub-Assembly Traceability Lots:</span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>
@@ -25852,7 +25852,7 @@ export default function SpecializedOperationsHubPage() {
                 </div>
               </div>
 
-              <div className="p-2.5.5 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 space-y-3">
+              <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 space-y-3">
                 <div className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   Statutory Test Rig Calibration Lock
@@ -27254,7 +27254,7 @@ export default function SpecializedOperationsHubPage() {
               </div>
 
               {/* Statutory Calibration Gate Check */}
-              <div className="p-2.5.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/40 space-y-2">
+              <div className="p-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/40 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase text-amber-900 dark:text-amber-300">
                     Statutory Instrument Calibration Verification
@@ -30088,20 +30088,20 @@ export default function SpecializedOperationsHubPage() {
                 ASTM D5430 4-Point Physical &amp; Dimensional Telemetry:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Defect Score / 100 yd&sup2;:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     {selectedFabricCert.pointsPer100SqYards} pts
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Standard Ceiling:</span>
                   <span className="font-bold text-slate-700 dark:text-slate-300">
                     &lt; {selectedFabricCert.maxPermissiblePoints} pts
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Weight (GSM):</span>
                   <span className="font-bold text-indigo-600">
                     {selectedFabricCert.measuredGsm} g/m&sup2; (Nom {selectedFabricCert.nominalGsm})
@@ -30110,19 +30110,19 @@ export default function SpecializedOperationsHubPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Warp Shrinkage:</span>
                   <span className={`font-bold ${selectedFabricCert.warpDimensionalShrinkagePct <= 3.0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {selectedFabricCert.warpDimensionalShrinkagePct}% (&le; 3.0%)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Weft Shrinkage:</span>
                   <span className={`font-bold ${selectedFabricCert.weftDimensionalShrinkagePct <= 3.0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {selectedFabricCert.weftDimensionalShrinkagePct}% (&le; 3.0%)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Color Fastness (Wash/Rub):</span>
                   <span className="font-bold text-emerald-600">
                     {selectedFabricCert.colorFastnessWashingRating} / {selectedFabricCert.colorFastnessRubbingRating} (Scale 1-5)
@@ -31112,7 +31112,7 @@ export default function SpecializedOperationsHubPage() {
           <div className="relative w-full max-w-3xl rounded-2xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-amber-200 dark:border-amber-800/80">
               <div className="flex items-center gap-3">
-                <div className="p-2.5.5 rounded-xl bg-amber-500/15 text-amber-600 border border-amber-500/30">
+                <div className="p-3 rounded-xl bg-amber-500/15 text-amber-600 border border-amber-500/30">
                   <Award className="w-8 h-8" />
                 </div>
                 <div>
@@ -31172,20 +31172,20 @@ export default function SpecializedOperationsHubPage() {
                 Thermo Niton XRF Assay &amp; Diamond 4Cs Laboratory Telemetry:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>XRF Measured Purity:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     {selectedJewelleryCoa.xrfSpectrometerPurityPct.toFixed(2)}% Au
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Laser Engraving:</span>
                   <span className="font-bold text-slate-700 dark:text-slate-300">
                     {selectedJewelleryCoa.laserEngravingVerified ? 'VERIFIED BIS TRIANGLE' : 'PENDING'}
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Diamond Carat:</span>
                   <span className="font-bold text-indigo-600">
                     {selectedJewelleryCoa.diamondCaratWeight > 0 ? `${selectedJewelleryCoa.diamondCaratWeight} Carats` : 'N/A (Plain Gold)'}
@@ -31195,15 +31195,15 @@ export default function SpecializedOperationsHubPage() {
 
               {selectedJewelleryCoa.diamondCaratWeight > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                  <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                  <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                     <span>Clarity Grade:</span>
                     <span className="font-bold text-emerald-600">{selectedJewelleryCoa.diamondClarityGrade}</span>
                   </div>
-                  <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                  <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                     <span>Color Grade:</span>
                     <span className="font-bold text-emerald-600">{selectedJewelleryCoa.diamondColorGrade}</span>
                   </div>
-                  <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                  <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                     <span>Cut Grade:</span>
                     <span className="font-bold text-emerald-600">{selectedJewelleryCoa.diamondCutGrade}</span>
                   </div>
@@ -32303,7 +32303,7 @@ export default function SpecializedOperationsHubPage() {
           <div className="relative w-full max-w-3xl rounded-2xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-amber-200 dark:border-amber-800/80">
               <div className="flex items-center gap-3">
-                <div className="p-2.5.5 rounded-xl bg-amber-500/15 text-amber-700 border border-amber-500/30">
+                <div className="p-3 rounded-xl bg-amber-500/15 text-amber-700 border border-amber-500/30">
                   <Award className="w-8 h-8" />
                 </div>
                 <div>
@@ -32363,21 +32363,21 @@ export default function SpecializedOperationsHubPage() {
                 Physical Fastness &amp; Surface Quality Laboratory Telemetry:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Usable Cuttable Area:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     {selectedLeatherCoa.usableCuttableAreaPct}%
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Veslic Wet Rub Test:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     PASSED (ISO 11640)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Bally Flexometer:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
@@ -33495,7 +33495,7 @@ export default function SpecializedOperationsHubPage() {
           <div className="relative w-full max-w-3xl rounded-2xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-amber-200 dark:border-amber-800/80">
               <div className="flex items-center gap-3">
-                <div className="p-2.5.5 rounded-xl bg-amber-800/15 text-amber-800 dark:text-amber-400 border border-amber-800/30">
+                <div className="p-3 rounded-xl bg-amber-800/15 text-amber-800 dark:text-amber-400 border border-amber-800/30">
                   <Award className="w-8 h-8" />
                 </div>
                 <div>
@@ -33555,21 +33555,21 @@ export default function SpecializedOperationsHubPage() {
                 Statutory Packaging &amp; Hardware Kitting Verification:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Hardware Blister Pack:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     100% COUNT VERIFIED
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Assembly Manual:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     ENCLOSED (MULTI-LINGUAL)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>ISTA Drop Test:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
@@ -34597,41 +34597,41 @@ export default function SpecializedOperationsHubPage() {
                 Statutory Laboratory Quality Clearance Verification:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>MBRT Decolorization Hold:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     PASSED ({selectedDairyCoa.mbrtReductionHours ?? selectedDairyCoa.mbrtDecolorizationHours ?? 5} hrs &ge; 4.5 hrs)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Beta-Lactam Residue:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     NEGATIVE (STRIP PASS)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Tetracycline Residue:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     NEGATIVE (STRIP PASS)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Aflatoxin M1 Ceiling:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     {selectedDairyCoa.aflatoxinM1Ppb} ppb (&le; 0.5 ppb)
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Somatic Cell Count (SCC):</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                     {selectedDairyCoa.somaticCellCountPerMl.toLocaleString()} / mL
                   </span>
                 </div>
-                <div className="p-2.5.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
                   <span>Total Coliform Bacteria:</span>
                   <span className="font-bold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />

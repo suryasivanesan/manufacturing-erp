@@ -297,6 +297,10 @@ export class UsersService {
       dto.designation === Designation.EXECUTIVE ||
       EXECUTIVE_ROLES.includes(resolvedRole);
 
+    if (resolvedRole === Role.SUPER_ADMIN && actorRole !== Role.SUPER_ADMIN) {
+      throw new ForbiddenException('Only SUPER_ADMIN can provision a SUPER_ADMIN account.');
+    }
+
     if (isTargetExecutive && !isActorExecutive) {
       throw new ForbiddenException(
         'Only Executive leadership (SUPER_ADMIN, CEO, MD, Owner) can provision or assign Executive leadership roles.',
@@ -456,6 +460,13 @@ export class UsersService {
     const isTargetExecutive =
       EXECUTIVE_ROLES.includes(targetCurrentRole) ||
       target.department === Department.EXECUTIVE;
+
+    if (
+      (resolvedRole === Role.SUPER_ADMIN || targetCurrentRole === Role.SUPER_ADMIN) &&
+      actorRole !== Role.SUPER_ADMIN
+    ) {
+      throw new ForbiddenException('Only SUPER_ADMIN can assign or modify a SUPER_ADMIN role.');
+    }
 
     if ((isPromotingToExecutive || isTargetExecutive) && !isActorExecutive) {
       throw new ForbiddenException(

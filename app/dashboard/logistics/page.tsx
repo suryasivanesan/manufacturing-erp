@@ -1087,7 +1087,7 @@ export default function LogisticsPage() {
                               <button
                                 type="button"
                                 onClick={() => handleAdvanceOutboundStatus(o.id)}
-                                className="px-2.5 py-0.5.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm transition-all"
+                                className="px-2.5 py-1 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm transition-all"
                               >
                                 {o.dispatchStatus === 'SCHEDULED' ? 'Dispatch' : 'Confirm POD'}
                               </button>

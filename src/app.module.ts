@@ -30,6 +30,7 @@ import { SalesModule } from './sales/sales.module';
 import { LogisticsModule } from './logistics/logistics.module';
 import { GateSecurityModule } from './gate-security/gate-security.module';
 import { DeveloperModule } from './developer/developer.module';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { DeveloperModule } from './developer/developer.module';
       envFilePath: '.env',
     }),
     PrismaModule,
+    RolesModule,
     DeveloperModule,
     AuthModule,
     UsersModule,

@@ -1362,7 +1362,7 @@ export default function SalesPage() {
                               <button
                                 type="button"
                                 onClick={() => handleAdvanceOrderStatus(o.id)}
-                                className="px-2.5 py-0.5.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+                                className="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
                               >
                                 Advance
                               </button>

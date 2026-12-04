@@ -17,11 +17,12 @@ import { CreateFinishingEmbossingLogDto } from './dto/create-finishing-embossing
 import { CreateLeatherQcAreaRecordDto } from './dto/create-leather-qc-area-record.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('leather')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class LeatherOperationsController {
   constructor(private readonly leatherService: LeatherOperationsService) {}
 

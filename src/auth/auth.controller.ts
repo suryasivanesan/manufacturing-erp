@@ -63,10 +63,15 @@ export class AuthController {
    */
   @Get('profile')
   @UseGuards(JwtAuthGuard)
-  getProfile(@Request() req: any) {
+  async getProfile(@Request() req: any) {
     const user = req.user;
     const subCategory = user?.company?.subCategory;
     const allowedSpecializedRoles = this.authService.getSpecializedRolesForSubCategory(subCategory);
+    const allowedModules = await this.authService.getAllowedModulesForUser(
+      user?.companyId,
+      String(user?.role || ''),
+      String(user?.department || ''),
+    );
 
     return {
       ...user,
@@ -74,6 +79,7 @@ export class AuthController {
       subCategory: user?.company?.subCategory,
       defaultUnit: user?.company?.defaultUnit,
       allowedSpecializedRoles,
+      allowedModules,
     };
   }
 

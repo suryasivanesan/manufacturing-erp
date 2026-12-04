@@ -20,11 +20,12 @@ import { CreateBellingSocketingLogDto } from './dto/create-belling-socketing-log
 import { CreatePvcDryBlendBatchDto } from './dto/create-pvc-dry-blend.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('pipes-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class PipesOperationsController {
   constructor(private readonly pipesService: PipesOperationsService) {}
 

@@ -1072,7 +1072,7 @@ export default function QualityDashboardPage() {
                       <button
                         key={st}
                         onClick={() => setTaskStatusFilter(st)}
-                        className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                        className={`px-2.5 py-1 rounded-lg transition-all ${
                           taskStatusFilter === st
                             ? 'bg-cyan-600 text-white shadow-sm font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1206,7 +1206,7 @@ export default function QualityDashboardPage() {
                   <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setCheckTypeFilter('ALL')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         checkTypeFilter === 'ALL'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1216,7 +1216,7 @@ export default function QualityDashboardPage() {
                     </button>
                     <button
                       onClick={() => setCheckTypeFilter('RAW_MATERIAL')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         checkTypeFilter === 'RAW_MATERIAL'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1226,7 +1226,7 @@ export default function QualityDashboardPage() {
                     </button>
                     <button
                       onClick={() => setCheckTypeFilter('FINISHED_PRODUCT')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         checkTypeFilter === 'FINISHED_PRODUCT'
                           ? 'bg-cyan-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1524,7 +1524,7 @@ export default function QualityDashboardPage() {
                         <td className="py-2.5 px-3 text-right">
                           <button
                             onClick={() => openLaborEditModal(lab)}
-                            className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                           >
                             Edit Wages
                           </button>

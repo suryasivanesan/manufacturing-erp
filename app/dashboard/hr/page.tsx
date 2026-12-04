@@ -952,7 +952,7 @@ export default function HrDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleAdvanceRecruitmentStatus(r.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
                           <span>Advance</span>
@@ -1124,7 +1124,7 @@ export default function HrDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleDisburseWage(a.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <Coins className="w-3.5 h-3.5" />
                             <span>Disburse</span>
@@ -1291,7 +1291,7 @@ export default function HrDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleMarkComplianceFiled(c.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Mark Filed</span>
@@ -1595,7 +1595,7 @@ export default function HrDashboardPage() {
                             <button
                               type="button"
                               onClick={() => handleCertifyTraining(t.id)}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                             >
                               <BadgeCheck className="w-3.5 h-3.5" />
                               <span>Certify OJT</span>
@@ -1604,7 +1604,7 @@ export default function HrDashboardPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedTrainingCert(t)}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors"
                             >
                               <Printer className="w-3.5 h-3.5" />
                               <span>View Certificate</span>
@@ -1769,7 +1769,7 @@ export default function HrDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleResolveRelation(r.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Resolve</span>

@@ -19,11 +19,12 @@ import { CreateCuringVulcanizationLogDto } from './dto/create-curing-log.dto';
 import { CreateTyreUniformityTestDto } from './dto/create-tyre-test.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('rubber-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('roles')
 export class RubberOperationsController {
   constructor(private readonly rubberService: RubberOperationsService) {}
 

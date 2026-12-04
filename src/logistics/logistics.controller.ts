@@ -38,11 +38,12 @@ import {
 } from './dto/create-freight-audit.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('logistics')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('logistics')
 export class LogisticsController {
   constructor(private readonly logisticsService: LogisticsService) {}
 

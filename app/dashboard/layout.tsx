@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -24,8 +24,16 @@ import {
   Menu,
   X,
   ChevronRight,
+  Lock,
+  ArrowLeft,
 } from 'lucide-react';
 import { UserPayload } from '../../types/auth';
+import {
+  ALL_ERP_MODULE_KEYS,
+  ErpModuleKey,
+  getDefaultAllowedModulesClient,
+  getRouteModuleKey,
+} from '../../lib/rolePermissions';
 
 export default function DashboardLayout({
   children,
@@ -38,8 +46,38 @@ export default function DashboardLayout({
   const [mounted, setMounted] = useState<boolean>(false);
   const [isDark, setIsDark] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<UserPayload | null>(null);
+  const [allowedModules, setAllowedModules] = useState<ErpModuleKey[]>(['dashboard']);
+  const [permissionsLoaded, setPermissionsLoaded] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [unreadNotifCount, setUnreadNotifCount] = useState<number>(0);
+
+  const fetchEffectivePermissions = useCallback(async (token: string, fallbackUser?: UserPayload | null) => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    try {
+      const res = await fetch(`${apiUrl}/roles/permissions`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data?.allowedModules)) {
+          setAllowedModules(data.allowedModules as ErpModuleKey[]);
+          setPermissionsLoaded(true);
+          return data.allowedModules as ErpModuleKey[];
+        }
+      }
+    } catch {
+      // ignore and fall back to user profile defaults
+    }
+
+    if (fallbackUser) {
+      const fallback = Array.isArray(fallbackUser.allowedModules) && fallbackUser.allowedModules.length > 0
+        ? (fallbackUser.allowedModules as ErpModuleKey[])
+        : getDefaultAllowedModulesClient(fallbackUser.role, fallbackUser.department);
+      setAllowedModules(fallback);
+    }
+    setPermissionsLoaded(true);
+    return null;
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -56,16 +94,25 @@ export default function DashboardLayout({
       }
     }
 
+    let parsedUser: UserPayload | null = null;
     const storedUser = localStorage.getItem('auth_user');
     if (storedUser) {
       try {
-        setCurrentUser(JSON.parse(storedUser));
+        parsedUser = JSON.parse(storedUser);
+        setCurrentUser(parsedUser);
+        if (parsedUser) {
+          const initialModules =
+            Array.isArray(parsedUser.allowedModules) && parsedUser.allowedModules.length > 0
+              ? (parsedUser.allowedModules as ErpModuleKey[])
+              : getDefaultAllowedModulesClient(parsedUser.role, parsedUser.department);
+          setAllowedModules(initialModules);
+        }
       } catch {
         setCurrentUser(null);
       }
     }
 
-    // Refresh profile in background if token exists
+    // Refresh profile & effective role permissions in background if token exists
     const token = localStorage.getItem('access_token');
     if (token) {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -77,23 +124,45 @@ export default function DashboardLayout({
           if (data) {
             setCurrentUser(data);
             localStorage.setItem('auth_user', JSON.stringify(data));
+            if (Array.isArray(data.allowedModules) && data.allowedModules.length > 0) {
+              setAllowedModules(data.allowedModules as ErpModuleKey[]);
+            }
+            const canSeeSuperAdmin =
+              String(data.role || '').toUpperCase() === 'SUPER_ADMIN' ||
+              (Array.isArray(data.allowedModules) && data.allowedModules.includes('super-admin'));
+            if (canSeeSuperAdmin) {
+              fetch(`${apiUrl}/super-admin/notifications`, {
+                headers: { Authorization: `Bearer ${token}` },
+              })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((notifData) => {
+                  if (notifData && typeof notifData.unreadCount === 'number') {
+                    setUnreadNotifCount(notifData.unreadCount);
+                  }
+                })
+                .catch(() => {});
+            }
           }
         })
         .catch(() => {});
 
-      // Fetch pending rate change notifications for Super Admin
-      fetch(`${apiUrl}/super-admin/notifications`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data && typeof data.unreadCount === 'number') {
-            setUnreadNotifCount(data.unreadCount);
-          }
-        })
-        .catch(() => {});
+      fetchEffectivePermissions(token, parsedUser);
+    } else {
+      setPermissionsLoaded(true);
     }
-  }, []);
+
+    const handlePermissionsRefresh = () => {
+      const activeToken = localStorage.getItem('access_token');
+      if (activeToken) {
+        fetchEffectivePermissions(activeToken, parsedUser);
+      }
+    };
+
+    window.addEventListener('erp-permissions-updated', handlePermissionsRefresh);
+    return () => {
+      window.removeEventListener('erp-permissions-updated', handlePermissionsRefresh);
+    };
+  }, [fetchEffectivePermissions]);
 
   // Close mobile drawer on route navigation
   useEffect(() => {
@@ -131,18 +200,26 @@ export default function DashboardLayout({
   const defaultUnit = currentUser?.company?.defaultUnit || 'MT';
   const tenantId = currentUser?.companyId || 'company_isolated_01';
 
-  // Navigation Links
+  const isSuperAdmin = String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN';
+  const effectiveModuleSet = useMemo(() => {
+    if (isSuperAdmin) return new Set<ErpModuleKey>(ALL_ERP_MODULE_KEYS);
+    return new Set<ErpModuleKey>(allowedModules);
+  }, [isSuperAdmin, allowedModules]);
+
+  // Navigation Links with module keys
   const navSections = [
     {
       title: 'Core Administration',
       items: [
         {
+          moduleKey: 'dashboard' as ErpModuleKey,
           name: 'Plant Dashboard',
           href: '/dashboard',
           icon: LayoutDashboard,
           exact: true,
         },
         {
+          moduleKey: 'users' as ErpModuleKey,
           name: 'Workforce & Roles',
           href: '/dashboard/users',
           icon: Users,
@@ -150,6 +227,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300',
         },
         {
+          moduleKey: 'roles' as ErpModuleKey,
           name: 'Specialized Operations',
           href: '/dashboard/roles',
           icon: Sparkles,
@@ -157,6 +235,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
         },
         {
+          moduleKey: 'super-admin' as ErpModuleKey,
           name: 'Super Admin Portal',
           href: '/dashboard/super-admin',
           icon: ShieldAlert,
@@ -169,6 +248,7 @@ export default function DashboardLayout({
         },
 
         {
+          moduleKey: 'executive' as ErpModuleKey,
           name: 'Executive Portal',
           href: '/dashboard/executive',
           icon: Award,
@@ -181,6 +261,7 @@ export default function DashboardLayout({
       title: 'Department Operations',
       items: [
         {
+          moduleKey: 'quality' as ErpModuleKey,
           name: 'Quality Department',
           href: '/dashboard/quality',
           icon: ShieldCheck,
@@ -188,6 +269,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300',
         },
         {
+          moduleKey: 'inventory' as ErpModuleKey,
           name: 'Inventory Department',
           href: '/dashboard/inventory',
           icon: Package,
@@ -195,6 +277,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300',
         },
         {
+          moduleKey: 'finance' as ErpModuleKey,
           name: 'Finance Department',
           href: '/dashboard/finance',
           icon: Landmark,
@@ -202,6 +285,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
         },
         {
+          moduleKey: 'hr' as ErpModuleKey,
           name: 'HR Department',
           href: '/dashboard/hr',
           icon: UserCheck,
@@ -209,6 +293,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300',
         },
         {
+          moduleKey: 'procurement' as ErpModuleKey,
           name: 'Procurement Dept',
           href: '/dashboard/procurement',
           icon: ShoppingCart,
@@ -216,6 +301,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
         },
         {
+          moduleKey: 'sales' as ErpModuleKey,
           name: 'Sales Department',
           href: '/dashboard/sales',
           icon: TrendingUp,
@@ -223,6 +309,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
         },
         {
+          moduleKey: 'logistics' as ErpModuleKey,
           name: 'Logistics Department',
           href: '/dashboard/logistics',
           icon: Truck,
@@ -230,6 +317,7 @@ export default function DashboardLayout({
           badgeColor: 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300',
         },
         {
+          moduleKey: 'gate-security' as ErpModuleKey,
           name: 'Gate Security',
           href: '/dashboard/gate-security',
           icon: ShieldAlert,
@@ -239,6 +327,23 @@ export default function DashboardLayout({
       ],
     },
   ];
+
+  // Dynamically filter sidebar items and hide empty sections for the logged-in user's role
+  const filteredNavSections = navSections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => effectiveModuleSet.has(item.moduleKey)),
+    }))
+    .filter((section) => section.items.length > 0);
+
+  const currentRouteModule = getRouteModuleKey(pathname);
+  const isRouteUnauthorized =
+    permissionsLoaded &&
+    Boolean(currentUser) &&
+    !isSuperAdmin &&
+    currentRouteModule !== null &&
+    currentRouteModule !== 'dashboard' &&
+    !effectiveModuleSet.has(currentRouteModule);
 
   const isLinkActive = (href: string, exact?: boolean) => {
     if (exact) {
@@ -268,7 +373,7 @@ export default function DashboardLayout({
 
       {/* Navigation Sections */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4 no-scrollbar">
-        {navSections.map((section) => (
+        {filteredNavSections.map((section) => (
           <div key={section.title}>
             <div className="px-2.5 mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
               {section.title}
@@ -451,10 +556,35 @@ export default function DashboardLayout({
       )}
 
       {/* ==================================================================== */}
-      {/* 3. DYNAMIC CONTENT AREA                                              */}
+      {/* 3. DYNAMIC CONTENT AREA (WITH ROUTE-LEVEL MODULE ENFORCEMENT)        */}
       {/* ==================================================================== */}
       <div className="flex-1 flex flex-col min-w-0 max-w-full overflow-x-hidden pt-14 md:pt-0">
-        {children}
+        {isRouteUnauthorized ? (
+          <div className="flex-1 flex items-center justify-center p-6">
+            <div className="max-w-md w-full rounded-xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-900 p-6 shadow-sm text-center space-y-4">
+              <div className="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
+                  Access Restricted (403)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Your assigned role (<span className="font-mono font-bold text-slate-700 dark:text-slate-300">{currentUser?.role}</span>) does not have permission to access the <span className="font-semibold">{currentRouteModule}</span> module in {companyName}. Contact your Super Admin if access is required.
+                </p>
+              </div>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Return to Plant Dashboard</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          children
+        )}
       </div>
     </div>
   );

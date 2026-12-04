@@ -19,11 +19,12 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { Roles, ModuleKey } from '../auth/decorators/roles.decorator';
 import { Department, Role } from '../auth/constants/rbac.constants';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@ModuleKey('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 

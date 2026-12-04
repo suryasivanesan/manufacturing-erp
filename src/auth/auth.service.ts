@@ -19,6 +19,7 @@ import {
   SUBCATEGORY_DEFAULT_UNIT_MAP,
 } from './constants/industry.constants';
 import { getSpecializedRolesForSubCategory } from './constants/rbac.constants';
+import { RolesService } from '../roles/roles.service';
 
 @Injectable()
 export class AuthService {
@@ -27,6 +28,7 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
+    private readonly rolesService: RolesService,
   ) {}
 
   /**
@@ -332,6 +334,12 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync(payload);
 
+    const { allowedModules } = await this.rolesService.getEffectiveAllowedModules(
+      user.companyId,
+      String(user.role),
+      String(user.department),
+    );
+
     const userSummary: UserSummary = {
       id: user.id,
       employeeCode: user.employeeCode,
@@ -345,6 +353,7 @@ export class AuthService {
       companyId: user.companyId,
       industryCategory: user.company?.industryCategory,
       subCategory: user.company?.subCategory,
+      allowedModules,
       company: user.company
         ? {
             id: user.company.id,
@@ -371,5 +380,13 @@ export class AuthService {
    */
   getSpecializedRolesForSubCategory(subCategory?: string) {
     return getSpecializedRolesForSubCategory(subCategory);
+  }
+
+  /**
+   * Resolve effective allowed module keys for a user within their companyId
+   */
+  async getAllowedModulesForUser(companyId: string | null | undefined, role: string, department?: string) {
+    const res = await this.rolesService.getEffectiveAllowedModules(companyId, role, department);
+    return res.allowedModules;
   }
 }

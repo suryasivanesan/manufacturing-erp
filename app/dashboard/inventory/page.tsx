@@ -1196,7 +1196,7 @@ export default function InventoryDashboardPage() {
                   <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setStorageTypeFilter('ALL')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         storageTypeFilter === 'ALL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1206,7 +1206,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setStorageTypeFilter('RAW_MATERIAL')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         storageTypeFilter === 'RAW_MATERIAL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1216,7 +1216,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setStorageTypeFilter('FINISHED_GOODS')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         storageTypeFilter === 'FINISHED_GOODS'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1321,7 +1321,7 @@ export default function InventoryDashboardPage() {
                   <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
                     <button
                       onClick={() => setTransferTypeFilter('ALL')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         transferTypeFilter === 'ALL'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1331,7 +1331,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setTransferTypeFilter('ISSUE_TO_PRODUCTION')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         transferTypeFilter === 'ISSUE_TO_PRODUCTION'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1341,7 +1341,7 @@ export default function InventoryDashboardPage() {
                     </button>
                     <button
                       onClick={() => setTransferTypeFilter('RECEIPT_FROM_PRODUCTION')}
-                      className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
                         transferTypeFilter === 'RECEIPT_FROM_PRODUCTION'
                           ? 'bg-indigo-600 text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400'
@@ -1450,7 +1450,7 @@ export default function InventoryDashboardPage() {
                       <button
                         key={st}
                         onClick={() => setTaskStatusFilter(st)}
-                        className={`px-2.5 py-0.5.5 rounded-lg transition-all ${
+                        className={`px-2.5 py-1 rounded-lg transition-all ${
                           taskStatusFilter === st
                             ? 'bg-indigo-600 text-white shadow-sm font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1729,7 +1729,7 @@ export default function InventoryDashboardPage() {
                         <td className="py-2.5 px-3 text-right">
                           <button
                             onClick={() => openLaborEditModal(lab)}
-                            className="px-2.5 py-0.5.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                            className="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                           >
                             Edit Wages
                           </button>

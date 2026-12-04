@@ -13,6 +13,7 @@ export interface UserPayload {
   companyId: string;
   industryCategory?: string;
   subCategory?: string;
+  allowedModules?: string[];
   company?: {
     id: string;
     name: string;

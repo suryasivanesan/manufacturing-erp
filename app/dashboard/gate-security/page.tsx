@@ -1397,7 +1397,7 @@ export default function GateSecurityDashboardPage() {
                           {v.gateEntryStatus !== 'EXIT_CLEARED' && (
                             <button
                               onClick={() => markVehicleExitCleared(v.id)}
-                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Authorize Exit
                             </button>
@@ -1498,7 +1498,7 @@ export default function GateSecurityDashboardPage() {
                           {vis.accessStatus === 'ACTIVE_IN_PLANT' && (
                             <button
                               onClick={() => markVisitorCheckout(vis.id)}
-                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Check-Out Pass
                             </button>
@@ -1601,14 +1601,14 @@ export default function GateSecurityDashboardPage() {
                           {ins.inspectionStatus === 'DETAINED_FOR_AUDIT' ? (
                             <button
                               onClick={() => updateInspectionStatus(ins.id, 'PASSED_CLEARED')}
-                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Release Cargo
                             </button>
                           ) : (
                             <button
                               onClick={() => updateInspectionStatus(ins.id, 'DETAINED_FOR_AUDIT')}
-                              className="px-2.5 py-0.5.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-bold"
+                              className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-bold"
                             >
                               Detain
                             </button>
@@ -1702,7 +1702,7 @@ export default function GateSecurityDashboardPage() {
                           {trf.parkingViolationStatus === 'OBSTRUCTING_FIRE_LANE' && (
                             <button
                               onClick={() => resolveParkingViolation(trf.id)}
-                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Reposition &amp; Clear
                             </button>
@@ -1821,7 +1821,7 @@ export default function GateSecurityDashboardPage() {
                           {!emg.incidentResolvedTime && (
                             <button
                               onClick={() => resolveEmergency(emg.id)}
-                              className="px-2.5 py-0.5.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                             >
                               Resolve &amp; Reset Barrier
                             </button>
