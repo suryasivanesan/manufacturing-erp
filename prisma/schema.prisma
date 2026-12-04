@@ -2058,11 +2058,13 @@ model RawMaterial {
   category        String    // e.g. "Metals", "Polymers", "Chemicals", "Pigments", "Packaging"
   costPrice       Float     @default(0.0) // Inward purchase cost per unit
   sellingPrice    Float     @default(0.0) // Standard baseline / resale valuation per unit
+  valuationPrice  Float     @default(0.0) // Valuation price per unit (synced with sellingPrice/override)
   unitPrice       Float     @default(0.0) // Active inward procurement rate per unit
   rate            Float     @default(0.0) // Active procurement rate per unit
   unit            String    // Measurement unit: MT, kg, m, ltr, Pcs
   currentStock    Float     @default(0.0)
   reorderLevel    Float     @default(10.0)
+  status          String    @default("ACTIVE") // ACTIVE, LOW_STOCK, INACTIVE
   supplierName    String?
   storageLocation String?   // e.g. "Silo-A1", "Bay-Chemical-03", "Yard-Scrap-02"
   notes           String?

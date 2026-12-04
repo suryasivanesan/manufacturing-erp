@@ -12,6 +12,14 @@ export class CreateRawMaterialDto {
   materialCode?: string;
 
   @IsString()
+  @IsOptional()
+  code?: string;
+
+  @IsString()
+  @IsOptional()
+  sku?: string;
+
+  @IsString()
   @IsNotEmpty({ message: 'Material name is required' })
   name!: string;
 
@@ -20,12 +28,24 @@ export class CreateRawMaterialDto {
   category!: string;
 
   @IsNumber()
+  @Min(0, { message: 'Approved rate must be non-negative' })
+  @IsOptional()
+  approvedRate?: number;
+
+  @IsNumber()
   @Min(0, { message: 'Cost price must be non-negative' })
-  costPrice!: number;
+  @IsOptional()
+  costPrice?: number;
+
+  @IsNumber()
+  @Min(0, { message: 'Valuation price must be non-negative' })
+  @IsOptional()
+  valuationPrice?: number;
 
   @IsNumber()
   @Min(0, { message: 'Selling / valuation price must be non-negative' })
-  sellingPrice!: number;
+  @IsOptional()
+  sellingPrice?: number;
 
   @IsNumber()
   @Min(0)
@@ -49,7 +69,31 @@ export class CreateRawMaterialDto {
   @IsNumber()
   @Min(0)
   @IsOptional()
+  stock?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  quantity?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
   reorderLevel?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  minStock?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  lowStockThreshold?: number;
+
+  @IsString()
+  @IsOptional()
+  status?: string;
 
   @IsString()
   @IsOptional()

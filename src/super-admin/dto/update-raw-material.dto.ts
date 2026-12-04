@@ -22,9 +22,19 @@ export class UpdateRawMaterialDto {
   category?: string;
 
   @IsNumber()
+  @Min(0, { message: 'Approved rate must be non-negative' })
+  @IsOptional()
+  approvedRate?: number;
+
+  @IsNumber()
   @Min(0, { message: 'Cost price must be non-negative' })
   @IsOptional()
   costPrice?: number;
+
+  @IsNumber()
+  @Min(0, { message: 'Valuation price must be non-negative' })
+  @IsOptional()
+  valuationPrice?: number;
 
   @IsNumber()
   @Min(0, { message: 'Selling / valuation price must be non-negative' })
@@ -74,6 +84,10 @@ export class UpdateRawMaterialDto {
   @Min(0, { message: 'Low stock threshold must be non-negative' })
   @IsOptional()
   lowStockThreshold?: number;
+
+  @IsString()
+  @IsOptional()
+  status?: string;
 
   @IsString()
   @IsOptional()

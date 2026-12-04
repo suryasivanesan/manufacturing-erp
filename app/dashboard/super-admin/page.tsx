@@ -51,11 +51,14 @@ interface RawMaterialItem {
   category: string;
   costPrice: number;
   sellingPrice: number;
+  approvedRate?: number;
+  valuationPrice?: number;
   rate?: number;
   unitPrice?: number;
   unit: string;
   currentStock: number;
   reorderLevel: number;
+  status?: string;
   supplierName?: string;
   storageLocation?: string;
   notes?: string;
@@ -202,6 +205,7 @@ export default function SuperAdminDashboardPage() {
   const [editRmSupplier, setEditRmSupplier] = useState<string>('');
   const [editRmLocation, setEditRmLocation] = useState<string>('');
   const [editRmNotes, setEditRmNotes] = useState<string>('');
+  const [editRmStatus, setEditRmStatus] = useState<string>('ACTIVE');
   const [directRateReason, setDirectRateReason] = useState<string>('');
   const [isSavingFullRm, setIsSavingFullRm] = useState<boolean>(false);
   const [isDirectRateModalOpen, setIsDirectRateModalOpen] = useState<boolean>(false);
@@ -234,12 +238,16 @@ export default function SuperAdminDashboardPage() {
   const [selectedPayrollUser, setSelectedPayrollUser] = useState<PayrollItem | null>(null);
 
   // Form states
+  const [rmMaterialCode, setRmMaterialCode] = useState('');
   const [rmName, setRmName] = useState('');
   const [rmCategory, setRmCategory] = useState('Metals & Scrap');
-  const [rmCost, setRmCost] = useState('32000');
-  const [rmSelling, setRmSelling] = useState('38500');
-  const [rmUnit, setRmUnit] = useState('MT');
-  const [rmStock, setRmStock] = useState('250');
+  const [rmCost, setRmCost] = useState('0');
+  const [rmSelling, setRmSelling] = useState('0');
+  const [rmValuationEdited, setRmValuationEdited] = useState(false);
+  const [rmUnit, setRmUnit] = useState('Kg');
+  const [rmCustomUnit, setRmCustomUnit] = useState('');
+  const [rmStock, setRmStock] = useState('0');
+  const [rmStatus, setRmStatus] = useState<'ACTIVE' | 'LOW_STOCK' | 'INACTIVE'>('ACTIVE');
 
   const [prdName, setPrdName] = useState('');
   const [prdCategory, setPrdCategory] = useState('Finished Goods');
@@ -474,15 +482,25 @@ export default function SuperAdminDashboardPage() {
   };
 
   const populateEditRmForm = (rm: RawMaterialItem) => {
+    const activeRate = Number(rm.approvedRate ?? rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0);
+    const valPrice = Number(rm.valuationPrice ?? rm.sellingPrice ?? activeRate);
+    const derivedStatus =
+      rm.status && ['ACTIVE', 'LOW_STOCK', 'INACTIVE'].includes(rm.status.toUpperCase())
+        ? rm.status.toUpperCase()
+        : rm.currentStock >= rm.reorderLevel
+          ? 'ACTIVE'
+          : 'LOW_STOCK';
+
     setSelectedRmForRateEdit(rm);
     setEditRmName(rm.name || '');
     setEditRmCode(rm.materialCode || '');
-    setEditRmCategory(rm.category || 'Raw Material');
-    setEditRmUnit(rm.unit || 'KG');
-    setDirectRateInput(String(rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0));
-    setEditRmSellingPrice(String(rm.sellingPrice ?? rm.rate ?? rm.costPrice ?? 0));
+    setEditRmCategory(rm.category || 'Metals & Scrap');
+    setEditRmUnit(rm.unit || 'Kg');
+    setDirectRateInput(String(activeRate));
+    setEditRmSellingPrice(String(valPrice));
     setEditRmStock(String(rm.currentStock ?? 0));
     setEditRmReorderLevel(String(rm.reorderLevel ?? 10));
+    setEditRmStatus(derivedStatus);
     setEditRmSupplier(rm.supplierName || '');
     setEditRmLocation(rm.storageLocation || '');
     setEditRmNotes(rm.notes || '');
@@ -493,6 +511,10 @@ export default function SuperAdminDashboardPage() {
     populateEditRmForm(rm);
     setIsDirectRateModalOpen(true);
   };
+
+  const canDirectlyEditApprovedRate = ['SUPER_ADMIN', 'CEO', 'MD', 'OWNER'].includes(
+    String(currentUser?.role || 'SUPER_ADMIN').toUpperCase(),
+  );
 
   const handleUpdateRawMaterial = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -508,15 +530,15 @@ export default function SuperAdminDashboardPage() {
     const newReorder = parseFloat(editRmReorderLevel || '0');
 
     if (!trimmedName || !trimmedCode) {
-      setFeedbackError('Material Name and SKU / Code are required.');
+      setFeedbackError('Material Name and Material Code are required.');
       return;
     }
     if (isNaN(newRate) || newRate < 0) {
-      setFeedbackError('Please enter a valid non-negative active rate.');
+      setFeedbackError('Please enter a valid non-negative Approved Rate.');
       return;
     }
     if (isNaN(newSellingPrice) || newSellingPrice < 0 || isNaN(newStock) || newStock < 0 || isNaN(newReorder) || newReorder < 0) {
-      setFeedbackError('Valuation price, stock, and threshold values must be non-negative.');
+      setFeedbackError('Valuation price, current stock, and threshold values must be non-negative.');
       return;
     }
 
@@ -526,28 +548,35 @@ export default function SuperAdminDashboardPage() {
     setFeedbackError('');
 
     try {
+      const payload: Record<string, any> = {
+        name: trimmedName,
+        materialCode: trimmedCode,
+        category: trimmedCategory || 'General',
+        unit: trimmedUnit || 'Kg',
+        valuationPrice: newSellingPrice,
+        sellingPrice: newSellingPrice,
+        currentStock: newStock,
+        reorderLevel: newReorder,
+        status: editRmStatus || 'ACTIVE',
+        supplierName: editRmSupplier.trim() || undefined,
+        storageLocation: editRmLocation.trim() || undefined,
+        notes: editRmNotes.trim() || undefined,
+        reason: directRateReason.trim() || undefined,
+      };
+      if (canDirectlyEditApprovedRate) {
+        payload.approvedRate = newRate;
+        payload.rate = newRate;
+        payload.unitPrice = newRate;
+        payload.costPrice = newRate;
+      }
+
       const res = await fetch(`${apiUrl}/super-admin/raw-materials/${selectedRmForRateEdit.id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          name: trimmedName,
-          materialCode: trimmedCode,
-          category: trimmedCategory || 'General',
-          unit: trimmedUnit || 'KG',
-          rate: newRate,
-          unitPrice: newRate,
-          costPrice: newRate,
-          sellingPrice: newSellingPrice,
-          currentStock: newStock,
-          reorderLevel: newReorder,
-          supplierName: editRmSupplier.trim() || undefined,
-          storageLocation: editRmLocation.trim() || undefined,
-          notes: editRmNotes.trim() || undefined,
-          reason: directRateReason.trim() || undefined,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (res.ok) {
@@ -744,18 +773,51 @@ export default function SuperAdminDashboardPage() {
   // ACTIONS: RAW MATERIAL
   // =========================================================================
 
+  const handleResetRawMaterialForm = () => {
+    setRmMaterialCode('');
+    setRmName('');
+    setRmCategory('Metals & Scrap');
+    setRmCost('0');
+    setRmSelling('0');
+    setRmValuationEdited(false);
+    setRmUnit('Kg');
+    setRmCustomUnit('');
+    setRmStock('0');
+    setRmStatus('ACTIVE');
+  };
+
   const handleCreateRawMaterial = async (e: React.FormEvent) => {
     e.preventDefault();
     const token = localStorage.getItem('access_token');
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
+    const finalUnit = rmUnit === 'Custom' ? rmCustomUnit.trim() || 'Kg' : rmUnit;
+    const approvedRate = parseFloat(rmCost || '0');
+    const valuationPrice = parseFloat(rmSelling || String(approvedRate));
+    const currentStock = parseFloat(rmStock || '0');
+
+    if (!rmName.trim() || !rmCategory.trim()) {
+      setFeedbackError('Material Name and Category are required.');
+      return;
+    }
+    if (isNaN(approvedRate) || approvedRate < 0 || isNaN(valuationPrice) || valuationPrice < 0 || isNaN(currentStock) || currentStock < 0) {
+      setFeedbackError('Approved Rate, Valuation Price, and Current Stock must be valid non-negative numbers.');
+      return;
+    }
+
     const payload = {
-      name: rmName,
-      category: rmCategory,
-      costPrice: parseFloat(rmCost),
-      sellingPrice: parseFloat(rmSelling),
-      unit: rmUnit,
-      currentStock: parseFloat(rmStock),
+      materialCode: rmMaterialCode.trim() || undefined,
+      name: rmName.trim(),
+      category: rmCategory.trim(),
+      approvedRate,
+      rate: approvedRate,
+      unitPrice: approvedRate,
+      costPrice: approvedRate,
+      valuationPrice,
+      sellingPrice: valuationPrice,
+      unit: finalUnit,
+      currentStock,
+      status: rmStatus,
     };
 
     try {
@@ -768,27 +830,36 @@ export default function SuperAdminDashboardPage() {
           },
           body: JSON.stringify(payload),
         });
-        if (res.ok) {
-          const created = await res.json();
-          setRawMaterials((prev) => [created, ...prev]);
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          setFeedbackError(err.message || 'Could not save raw material.');
+          return;
         }
+        const created = await res.json();
+        setRawMaterials((prev) => [created, ...prev]);
       } else {
         const newRm: RawMaterialItem = {
           id: `rm-${Date.now()}`,
-          materialCode: `RM-${rmCategory.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
-          name: rmName,
-          category: rmCategory,
-          costPrice: parseFloat(rmCost),
-          sellingPrice: parseFloat(rmSelling),
-          unit: rmUnit,
-          currentStock: parseFloat(rmStock),
-          reorderLevel: 25,
+          materialCode:
+            rmMaterialCode.trim() ||
+            `RM-${rmCategory.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+          name: rmName.trim(),
+          category: rmCategory.trim(),
+          approvedRate,
+          rate: approvedRate,
+          costPrice: approvedRate,
+          valuationPrice,
+          sellingPrice: valuationPrice,
+          unit: finalUnit,
+          currentStock,
+          reorderLevel: 10,
+          status: rmStatus,
         };
         setRawMaterials((prev) => [newRm, ...prev]);
       }
-      setFeedbackSuccess(`Added raw material "${rmName}" with stock ${rmStock} ${rmUnit}.`);
+      setFeedbackSuccess(`Added raw material "${rmName.trim()}" (${currentStock} ${finalUnit}).`);
       setIsRawMaterialModalOpen(false);
-      setRmName('');
+      handleResetRawMaterialForm();
     } catch {
       setFeedbackError('Could not save raw material.');
     }
@@ -2367,7 +2438,10 @@ export default function SuperAdminDashboardPage() {
 
               <button
                 type="button"
-                onClick={() => setIsRawMaterialModalOpen(true)}
+                onClick={() => {
+                  handleResetRawMaterialForm();
+                  setIsRawMaterialModalOpen(true);
+                }}
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm"
               >
                 <Plus className="w-4 h-4" />
@@ -2392,7 +2466,20 @@ export default function SuperAdminDashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                   {rawMaterials.map((rm) => {
-                    const activeRate = rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0;
+                    const activeRate = rm.approvedRate ?? rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0;
+                    const valPrice = rm.valuationPrice ?? rm.sellingPrice ?? activeRate;
+                    const displayStatus =
+                      rm.status && ['ACTIVE', 'LOW_STOCK', 'INACTIVE'].includes(rm.status.toUpperCase())
+                        ? rm.status.toUpperCase()
+                        : rm.currentStock >= rm.reorderLevel
+                          ? 'ACTIVE'
+                          : 'LOW_STOCK';
+                    const statusBadgeClass =
+                      displayStatus === 'ACTIVE'
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+                        : displayStatus === 'LOW_STOCK'
+                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+                          : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
                     return (
                       <tr key={rm.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                         <td className="py-2.5 px-3 font-mono font-bold text-blue-600">{rm.materialCode}</td>
@@ -2402,19 +2489,15 @@ export default function SuperAdminDashboardPage() {
                           ₹{Number(activeRate).toFixed(2)}
                         </td>
                         <td className="py-2.5 px-3 font-mono font-semibold text-emerald-600">
-                          ₹{rm.sellingPrice ? rm.sellingPrice.toLocaleString() : Number(activeRate).toFixed(2)}
+                          ₹{Number(valPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </td>
                         <td className="py-2.5 px-3 font-bold">{rm.unit}</td>
                         <td className="py-2.5 px-3 font-mono font-bold">{rm.currentStock.toLocaleString()}</td>
                         <td className="py-2.5 px-3">
                           <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                              rm.currentStock >= rm.reorderLevel
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
-                                : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
-                            }`}
+                            className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusBadgeClass}`}
                           >
-                            {rm.currentStock >= rm.reorderLevel ? 'IN_STOCK' : 'REORDER_ALERT'}
+                            {displayStatus}
                           </span>
                         </td>
                         <td className="py-2.5 px-3 text-right">
@@ -3014,84 +3097,219 @@ export default function SuperAdminDashboardPage() {
       {/* =================================================================== */}
       {isRawMaterialModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-3.5">
+          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h3 className="text-base font-bold">Add Raw Material</h3>
-              <button type="button" onClick={() => setIsRawMaterialModalOpen(false)}>
-                <X className="w-4 h-4 text-slate-400" />
+              <div>
+                <h3 className="text-base font-black text-slate-900 dark:text-white">
+                  Add Raw Material
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Register material code, pricing baseline, unit, stock, and status for {companyName}.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  handleResetRawMaterialForm();
+                  setIsRawMaterialModalOpen(false);
+                }}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateRawMaterial} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold mb-1">Material Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. DRI Iron Sponge Ore"
-                  value={rmName}
-                  onChange={(e) => setRmName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
+            <form onSubmit={handleCreateRawMaterial} className="space-y-3.5">
+              {/* Row 1: Material Code & Material Name */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Cost Price (₹)</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Material Code
+                  </label>
                   <input
-                    type="number"
-                    required
-                    value={rmCost}
-                    onChange={(e) => setRmCost(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
+                    type="text"
+                    placeholder="e.g. RM-ST-001 (auto if blank)"
+                    value={rmMaterialCode}
+                    onChange={(e) => setRmMaterialCode(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Valuation Price (₹)</label>
-                  <input
-                    type="number"
-                    required
-                    value={rmSelling}
-                    onChange={(e) => setRmSelling(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold mb-1">Unit</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Material Name *
+                  </label>
                   <input
                     type="text"
                     required
-                    value={rmUnit}
-                    onChange={(e) => setRmUnit(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold mb-1">Initial Stock</label>
-                  <input
-                    type="number"
-                    required
-                    value={rmStock}
-                    onChange={(e) => setRmStock(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm font-semibold font-mono"
+                    placeholder="e.g. DRI Iron Sponge Ore"
+                    value={rmName}
+                    onChange={(e) => setRmName(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              {/* Row 2: Category & Unit */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Category *
+                  </label>
+                  <input
+                    type="text"
+                    list="add-rm-category-options"
+                    required
+                    placeholder="Select or type category"
+                    value={rmCategory}
+                    onChange={(e) => setRmCategory(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+                  />
+                  <datalist id="add-rm-category-options">
+                    <option value="Metals & Scrap" />
+                    <option value="Polymers & Resins" />
+                    <option value="Chemicals & Solvents" />
+                    <option value="Pigments & Additives" />
+                    <option value="Packaging" />
+                    <option value="Electrical Components" />
+                    <option value="General" />
+                  </datalist>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Unit *
+                  </label>
+                  <select
+                    value={rmUnit}
+                    onChange={(e) => setRmUnit(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                  >
+                    <option value="Kg">Kg</option>
+                    <option value="Liter">Liter</option>
+                    <option value="Unit">Unit</option>
+                    <option value="Piece">Piece</option>
+                    <option value="MT">MT</option>
+                    <option value="Meter">Meter</option>
+                    <option value="Box">Box</option>
+                    <option value="Bag">Bag</option>
+                    <option value="Custom">Custom...</option>
+                  </select>
+                </div>
+              </div>
+
+              {rmUnit === 'Custom' && (
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Custom Unit Label *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Drum, Barrel, Coil"
+                    value={rmCustomUnit}
+                    onChange={(e) => setRmCustomUnit(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold"
+                  />
+                </div>
+              )}
+
+              {/* Row 3: Approved Rate (₹) & Valuation Price (₹) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">
+                      Approved Rate (₹) *
+                    </label>
+                    {!canDirectlyEditApprovedRate && (
+                      <span className="text-[10px] font-bold text-amber-600">Super Admin Only</span>
+                    )}
+                  </div>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    disabled={!canDirectlyEditApprovedRate}
+                    value={rmCost}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setRmCost(val);
+                      if (!rmValuationEdited) {
+                        setRmSelling(val);
+                      }
+                    }}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent disabled:opacity-60 text-xs font-semibold font-mono"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">
+                      Valuation Price (₹) *
+                    </label>
+                    <span className="text-[10px] text-emerald-600 font-semibold font-mono">
+                      Stock Value: ₹{((parseFloat(rmSelling || rmCost || '0') || 0) * (parseFloat(rmStock || '0') || 0)).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                    </span>
+                  </div>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={rmSelling}
+                    onChange={(e) => {
+                      setRmValuationEdited(true);
+                      setRmSelling(e.target.value);
+                    }}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold font-mono"
+                  />
+                </div>
+              </div>
+
+              {/* Row 4: Current Stock & Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Current Stock *
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    value={rmStock}
+                    onChange={(e) => setRmStock(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-semibold font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Status *
+                  </label>
+                  <select
+                    value={rmStatus}
+                    onChange={(e) => setRmStatus(e.target.value as 'ACTIVE' | 'LOW_STOCK' | 'INACTIVE')}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                  >
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="LOW_STOCK">LOW_STOCK</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
-                  onClick={() => setIsRawMaterialModalOpen(false)}
-                  className="px-3 py-2 rounded-xl border text-xs font-bold"
+                  onClick={() => {
+                    handleResetRawMaterialForm();
+                    setIsRawMaterialModalOpen(false);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow"
+                  className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow"
                 >
                   Save Material
                 </button>
@@ -3782,18 +4000,7 @@ export default function SuperAdminDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Material Name *</label>
-                  <input
-                    type="text"
-                    required
-                    value={editRmName}
-                    onChange={(e) => setEditRmName(e.target.value)}
-                    placeholder="e.g. Stainless Steel Coil 304"
-                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold mb-1">Material Code / SKU *</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Material Code *</label>
                   <input
                     type="text"
                     required
@@ -3803,11 +4010,22 @@ export default function SuperAdminDashboardPage() {
                     className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono"
                   />
                 </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Material Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editRmName}
+                    onChange={(e) => setEditRmName(e.target.value)}
+                    placeholder="e.g. Stainless Steel Coil 304"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Category *</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Category *</label>
                   <input
                     type="text"
                     list="rm-category-options"
@@ -3821,51 +4039,63 @@ export default function SuperAdminDashboardPage() {
                     <option value="Metals & Scrap" />
                     <option value="Polymers & Resins" />
                     <option value="Chemicals & Solvents" />
+                    <option value="Pigments & Additives" />
                     <option value="Packaging" />
                     <option value="Electrical Components" />
                     <option value="General" />
                   </datalist>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Unit *</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Unit *</label>
                   <input
                     type="text"
                     list="rm-unit-options"
                     required
                     value={editRmUnit}
                     onChange={(e) => setEditRmUnit(e.target.value)}
-                    placeholder="e.g. KG, MT, LTR, PCS"
+                    placeholder="e.g. Kg, Liter, Unit, Piece, MT"
                     className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
                   />
                   <datalist id="rm-unit-options">
-                    <option value="KG" />
+                    <option value="Kg" />
+                    <option value="Liter" />
+                    <option value="Unit" />
+                    <option value="Piece" />
                     <option value="MT" />
-                    <option value="LTR" />
-                    <option value="PCS" />
-                    <option value="TON" />
-                    <option value="MTR" />
-                    <option value="BOX" />
-                    <option value="BAG" />
+                    <option value="Meter" />
+                    <option value="Box" />
+                    <option value="Bag" />
                   </datalist>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Active Rate / Cost Price (₹ per unit) *</label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">Approved Rate (₹) *</label>
+                    {!canDirectlyEditApprovedRate && (
+                      <span className="text-[10px] font-bold text-amber-600">Procurement Request Only</span>
+                    )}
+                  </div>
                   <input
                     type="number"
                     step="0.01"
                     min="0"
                     required
+                    disabled={!canDirectlyEditApprovedRate}
                     value={directRateInput}
                     onChange={(e) => setDirectRateInput(e.target.value)}
                     placeholder="e.g. 34500.00"
-                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent disabled:opacity-60 text-xs font-mono font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Valuation / Reference Price (₹)</label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">Valuation Price (₹)</label>
+                    <span className="text-[10px] text-emerald-600 font-semibold font-mono">
+                      Total: ₹{((parseFloat(editRmSellingPrice || directRateInput || '0') || 0) * (parseFloat(editRmStock || '0') || 0)).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                    </span>
+                  </div>
                   <input
                     type="number"
                     step="0.01"
@@ -3878,9 +4108,9 @@ export default function SuperAdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Current Stock Quantity *</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Current Stock *</label>
                   <input
                     type="number"
                     step="0.01"
@@ -3892,7 +4122,19 @@ export default function SuperAdminDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Low Stock Threshold (Reorder Level) *</label>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Status *</label>
+                  <select
+                    value={editRmStatus}
+                    onChange={(e) => setEditRmStatus(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                  >
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="LOW_STOCK">LOW_STOCK</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Reorder Threshold</label>
                   <input
                     type="number"
                     step="0.01"

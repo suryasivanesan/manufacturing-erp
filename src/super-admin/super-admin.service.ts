@@ -162,35 +162,114 @@ export class SuperAdminService {
   // 3. RAW MATERIAL MANAGEMENT CRUD
   // =========================================================================
 
+  private normalizeRawMaterial(rm: any) {
+    if (!rm) return rm;
+    const approvedRate = Number(rm.rate ?? rm.unitPrice ?? rm.costPrice ?? 0);
+    const valuationPrice = Number(
+      rm.valuationPrice ?? rm.sellingPrice ?? approvedRate,
+    );
+    const currentStock = Number(rm.currentStock ?? 0);
+    const reorderLevel = Number(rm.reorderLevel ?? 10);
+    const normalizedStatus =
+      rm.status && ['ACTIVE', 'LOW_STOCK', 'INACTIVE'].includes(String(rm.status).toUpperCase())
+        ? String(rm.status).toUpperCase()
+        : currentStock <= reorderLevel
+          ? 'LOW_STOCK'
+          : 'ACTIVE';
+
+    return {
+      ...rm,
+      approvedRate,
+      rate: approvedRate,
+      unitPrice: approvedRate,
+      costPrice: approvedRate,
+      valuationPrice,
+      sellingPrice: valuationPrice,
+      currentStock,
+      reorderLevel,
+      status: normalizedStatus,
+    };
+  }
+
+  private normalizeRawMaterialStatus(
+    rawStatus: string | undefined,
+    currentStock: number,
+    reorderLevel: number,
+  ): string {
+    const cleaned = rawStatus?.trim().toUpperCase();
+    if (cleaned) {
+      const allowed = new Set(['ACTIVE', 'LOW_STOCK', 'INACTIVE']);
+      if (!allowed.has(cleaned)) {
+        throw new BadRequestException(
+          'Status must be ACTIVE, LOW_STOCK, or INACTIVE.',
+        );
+      }
+      return cleaned;
+    }
+    return currentStock <= reorderLevel ? 'LOW_STOCK' : 'ACTIVE';
+  }
+
   async createRawMaterial(user: UserContext, dto: CreateRawMaterialDto) {
     if (!user?.companyId) {
       throw new BadRequestException('Company association required to create raw materials.');
     }
     const companyId = user.companyId;
 
+    const category = dto.category.trim();
     const materialCode =
-      dto.materialCode?.trim() ||
-      `RM-${dto.category.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
+      (dto.materialCode ?? dto.code ?? dto.sku)?.trim() ||
+      `RM-${category.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
 
-    const initialRate = Number(dto.rate ?? dto.unitPrice ?? dto.costPrice ?? 0);
-    const sellingPrice = Number(dto.sellingPrice ?? initialRate);
+    const approvedRate = Number(
+      dto.approvedRate ?? dto.rate ?? dto.unitPrice ?? dto.costPrice ?? 0,
+    );
+    if (isNaN(approvedRate) || approvedRate < 0) {
+      throw new BadRequestException('Valid non-negative approved rate is required.');
+    }
+
+    const valuationPrice = Number(
+      dto.valuationPrice ?? dto.sellingPrice ?? approvedRate,
+    );
+    if (isNaN(valuationPrice) || valuationPrice < 0) {
+      throw new BadRequestException('Valid non-negative valuation price is required.');
+    }
+
+    const currentStock = Number(dto.currentStock ?? dto.stock ?? dto.quantity ?? 0);
+    if (isNaN(currentStock) || currentStock < 0) {
+      throw new BadRequestException('Valid non-negative current stock is required.');
+    }
+
+    const reorderLevel = Number(
+      dto.reorderLevel ?? dto.minStock ?? dto.lowStockThreshold ?? 10,
+    );
+    if (isNaN(reorderLevel) || reorderLevel < 0) {
+      throw new BadRequestException('Valid non-negative reorder level is required.');
+    }
+
+    const status = this.normalizeRawMaterialStatus(
+      dto.status,
+      currentStock,
+      reorderLevel,
+    );
 
     const record = {
       id: `rm-${Date.now()}`,
       materialCode,
       name: dto.name.trim(),
-      category: dto.category.trim(),
-      costPrice: initialRate,
-      sellingPrice,
-      unitPrice: initialRate,
-      rate: initialRate,
+      category,
+      costPrice: approvedRate,
+      sellingPrice: valuationPrice,
+      valuationPrice,
+      unitPrice: approvedRate,
+      rate: approvedRate,
       unit: dto.unit.trim(),
-      currentStock: Number(dto.currentStock ?? 0),
-      reorderLevel: Number(dto.reorderLevel ?? 10),
+      currentStock,
+      reorderLevel,
+      status,
       supplierName: dto.supplierName?.trim() || 'Approved Primary Vendor',
       storageLocation: dto.storageLocation?.trim() || 'Main Inward Silo / Bay',
       notes: dto.notes?.trim() || null,
-      updatedByRole: 'SUPER_ADMIN',
+      updatedByRole: String(user.role || 'SUPER_ADMIN'),
       companyId,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -204,17 +283,17 @@ export class SuperAdminService {
         await this.recordAuditMovement(user, {
           action: 'RAW_MATERIAL_CREATED',
           module: 'INVENTORY',
-          details: `Created raw material ${record.name} (${record.materialCode}) with rate ₹${initialRate} and stock ${record.currentStock} ${record.unit}`,
+          details: `Created raw material ${record.name} (${record.materialCode}) [${record.status}] with approved rate ₹${approvedRate}, valuation ₹${valuationPrice}, stock ${record.currentStock} ${record.unit}`,
           movementType: 'INWARD',
         });
-        return created;
+        return this.normalizeRawMaterial(created);
       }
     } catch (err: unknown) {
       this.logger.warn(`Prisma rawMaterial create fallback: ${this.errMsg(err)}`);
     }
 
     this.inMemoryRawMaterials.unshift(record);
-    return record;
+    return this.normalizeRawMaterial(record);
   }
 
   async getRawMaterials(user: UserContext) {
@@ -227,13 +306,17 @@ export class SuperAdminService {
           where: { companyId },
           orderBy: { createdAt: 'desc' },
         });
-        if (found && found.length > 0) return found;
+        if (found && found.length > 0) {
+          return found.map((rm: any) => this.normalizeRawMaterial(rm));
+        }
       }
     } catch (err: unknown) {
       this.logger.warn(`Prisma rawMaterial fetch fallback: ${this.errMsg(err)}`);
     }
 
-    return this.inMemoryRawMaterials.filter((m: any) => m.companyId === companyId || !m.companyId);
+    return this.inMemoryRawMaterials
+      .filter((m: any) => m.companyId === companyId || !m.companyId)
+      .map((rm: any) => this.normalizeRawMaterial(rm));
   }
 
   async updateRawMaterial(user: UserContext, id: string, dto: UpdateRawMaterialDto) {
@@ -245,12 +328,13 @@ export class SuperAdminService {
     const resolvedCode = (dto.materialCode ?? dto.code ?? dto.sku)?.trim();
     const resolvedStockRaw = dto.currentStock ?? dto.stock ?? dto.quantity;
     const resolvedReorderRaw = dto.reorderLevel ?? dto.minStock ?? dto.lowStockThreshold;
-    const resolvedRateRaw = dto.rate ?? dto.unitPrice ?? dto.costPrice;
-    const resolvedSellingRaw = dto.sellingPrice;
+    const resolvedRateRaw =
+      dto.approvedRate ?? dto.rate ?? dto.unitPrice ?? dto.costPrice;
+    const resolvedValuationRaw = dto.valuationPrice ?? dto.sellingPrice;
 
     const newRate = resolvedRateRaw != null ? Number(resolvedRateRaw) : undefined;
     if (newRate !== undefined && (isNaN(newRate) || newRate < 0)) {
-      throw new BadRequestException('Valid non-negative rate is required.');
+      throw new BadRequestException('Valid non-negative approved rate is required.');
     }
 
     const newStock = resolvedStockRaw != null ? Number(resolvedStockRaw) : undefined;
@@ -263,8 +347,9 @@ export class SuperAdminService {
       throw new BadRequestException('Valid non-negative low stock threshold is required.');
     }
 
-    const newSelling = resolvedSellingRaw != null ? Number(resolvedSellingRaw) : undefined;
-    if (newSelling !== undefined && (isNaN(newSelling) || newSelling < 0)) {
+    const newValuation =
+      resolvedValuationRaw != null ? Number(resolvedValuationRaw) : undefined;
+    if (newValuation !== undefined && (isNaN(newValuation) || newValuation < 0)) {
       throw new BadRequestException('Valid non-negative valuation price is required.');
     }
 
@@ -278,7 +363,17 @@ export class SuperAdminService {
     if (dto.unit !== undefined && dto.unit.trim()) updateData.unit = dto.unit.trim();
     if (newStock !== undefined) updateData.currentStock = newStock;
     if (newReorder !== undefined) updateData.reorderLevel = newReorder;
-    if (newSelling !== undefined) updateData.sellingPrice = newSelling;
+    if (newValuation !== undefined) {
+      updateData.valuationPrice = newValuation;
+      updateData.sellingPrice = newValuation;
+    }
+    if (dto.status !== undefined && dto.status.trim()) {
+      updateData.status = this.normalizeRawMaterialStatus(
+        dto.status,
+        newStock ?? 0,
+        newReorder ?? 10,
+      );
+    }
     if (dto.supplierName !== undefined) updateData.supplierName = dto.supplierName.trim() || null;
     if (dto.storageLocation !== undefined) updateData.storageLocation = dto.storageLocation.trim() || null;
     if (dto.notes !== undefined) updateData.notes = dto.notes.trim() || null;
@@ -351,7 +446,7 @@ export class SuperAdminService {
     });
 
     return {
-      ...resultRecord,
+      ...this.normalizeRawMaterial(resultRecord),
       rateChanged,
       affectedProductsCount,
     };
