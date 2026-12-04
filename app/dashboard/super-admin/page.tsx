@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 import { UserPayload } from '../../../types/auth';
 import RolePermissionsMatrix from '../../../components/rbac/RolePermissionsMatrix';
+import ProductionCompletionPanel from '../../../components/production/ProductionCompletionPanel';
 
 interface RawMaterialItem {
   id: string;
@@ -215,6 +216,7 @@ export default function SuperAdminDashboardPage() {
   const [editingSellingPrice, setEditingSellingPrice] = useState<string>('');
   const [isUpdatingPrice, setIsUpdatingPrice] = useState<boolean>(false);
   const [expandedBomProductId, setExpandedBomProductId] = useState<string | null>(null);
+  const [preselectedProdForRun, setPreselectedProdForRun] = useState<string | null>(null);
 
   // Dedicated Selling Price Configuration Modal State
   const [selectedProductForPriceEdit, setSelectedProductForPriceEdit] = useState<ProductItem | null>(null);
@@ -2607,6 +2609,17 @@ export default function SuperAdminDashboardPage() {
                               <div className="flex items-center justify-end gap-1">
                                 <button
                                   type="button"
+                                  onClick={() => {
+                                    setPreselectedProdForRun(null);
+                                    setTimeout(() => setPreselectedProdForRun(p.id), 0);
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                                  title="Mark Ready / Complete Production & Adjust Stock"
+                                >
+                                  Complete Production
+                                </button>
+                                <button
+                                  type="button"
                                   onClick={() => handleOpenSellingPriceModal(p)}
                                   className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
                                 >
@@ -2681,6 +2694,14 @@ export default function SuperAdminDashboardPage() {
                   )}
                 </tbody>
               </table>
+            </div>
+
+            <div id="production-completion-panel" className="pt-2">
+              <ProductionCompletionPanel
+                companyName={currentUser?.company?.name || 'Enterprise Facility'}
+                preselectedProductId={preselectedProdForRun}
+                onStockUpdated={loadInitialData}
+              />
             </div>
           </main>
         )}

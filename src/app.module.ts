@@ -23,6 +23,7 @@ import { ApprovalsModule } from './approvals/approvals.module';
 import { ExecutiveModule } from './executive/executive.module';
 import { QualityModule } from './quality/quality.module';
 import { InventoryModule } from './inventory/inventory.module';
+import { ProductionModule } from './production/production.module';
 import { FinanceModule } from './finance/finance.module';
 import { HrModule } from './hr/hr.module';
 import { ProcurementModule } from './procurement/procurement.module';
@@ -48,6 +49,7 @@ import { RolesModule } from './roles/roles.module';
     ExecutiveModule,
     QualityModule,
     InventoryModule,
+    ProductionModule,
     FinanceModule,
     HrModule,
     ProcurementModule,

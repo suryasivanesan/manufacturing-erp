@@ -36,6 +36,7 @@ import {
   Landmark,
 } from 'lucide-react';
 import { UserPayload } from '../../../types/auth';
+import ProductionCompletionPanel from '../../../components/production/ProductionCompletionPanel';
 
 interface InventoryTaskItem {
   id: string;
@@ -125,7 +126,9 @@ export default function InventoryDashboardPage() {
   const [currentUser, setCurrentUser] = useState<UserPayload | null>(null);
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState<'tasks' | 'storage' | 'transfers' | 'reports' | 'labor'>('storage');
+  const [activeTab, setActiveTab] = useState<
+    'tasks' | 'storage' | 'transfers' | 'reports' | 'labor' | 'production'
+  >('storage');
 
   // Hierarchy role view simulation: Main Manager vs Assistant vs Associate
   const [activeInventoryRole, setActiveInventoryRole] = useState<'MAIN_MANAGER' | 'ASSISTANT' | 'ASSOCIATE'>('MAIN_MANAGER');
@@ -1175,6 +1178,18 @@ export default function InventoryDashboardPage() {
             <Users className="w-4 h-4 shrink-0" />
             <span>Department Labor &amp; Wages</span>
           </button>
+
+          <button
+            onClick={() => setActiveTab('production')}
+            className={`px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 ${
+              activeTab === 'production'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>Production Runs &amp; Stock</span>
+          </button>
         </div>
 
         {/* TAB 1: DUAL WAREHOUSE STORAGE (RAW & FG) */}
@@ -1741,6 +1756,14 @@ export default function InventoryDashboardPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* TAB 6: PRODUCTION RUNS & ATOMIC STOCK COMPLETION */}
+        {activeTab === 'production' && (
+          <ProductionCompletionPanel
+            companyName={currentUser?.company?.name || 'Enterprise Facility'}
+            onStockUpdated={loadInventoryData}
+          />
         )}
       </main>
 

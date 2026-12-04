@@ -165,6 +165,8 @@ model Company {
   rawMaterials               RawMaterial[]
   products                   Product[]
   productRawMaterials        ProductRawMaterial[]
+  productionOrders           ProductionOrder[]
+  stockMovements             StockMovement[]
   rawMaterialRateRequests    RawMaterialRateRequest[]
   notifications              Notification[]
   employeePayrolls           EmployeePayroll[]
@@ -2071,6 +2073,7 @@ model RawMaterial {
 
   productMappings ProductRawMaterial[]
   rateRequests    RawMaterialRateRequest[]
+  stockMovements  StockMovement[]
 
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -2103,6 +2106,8 @@ model Product {
   company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   rawMaterials    ProductRawMaterial[]
+  productionOrders ProductionOrder[]
+  stockMovements  StockMovement[]
 
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -2139,6 +2144,77 @@ model ProductRawMaterial {
   @@index([productId])
   @@index([rawMaterialId])
   @@map("product_raw_materials")
+}
+
+//
+// Production Order / Batch Run Tracking
+// Governs planned -> in_progress -> completed/ready runs with idempotent stock adjustment
+// Strictly scoped by companyId (Multi-Tenancy)
+//
+model ProductionOrder {
+  id                 String          @id @default(uuid())
+  orderNumber        String          @unique // e.g. "PRD-RUN-2026-001"
+  companyId          String
+  company            Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productId          String
+  product            Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  plannedQuantity    Float           @default(1.0)
+  completedQuantity  Float           @default(0.0)
+  status             String          @default("PLANNED") // PLANNED, IN_PROGRESS, COMPLETED, READY, CANCELLED
+  batchNumber        String?
+  lineId             String?
+  notes              String?
+  stockAdjusted      Boolean         @default(false) // Idempotency guard preventing double-deduction/double-addition
+  allowNegativeStock Boolean         @default(false)
+  completedAt        DateTime?
+  completedByUserId  String?
+  createdByUserId    String?
+
+  stockMovements     StockMovement[]
+
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  @@index([companyId])
+  @@index([productId])
+  @@index([status])
+  @@index([stockAdjusted])
+  @@map("production_orders")
+}
+
+//
+// Granular Stock Movement Ledger (Raw Material Deductions & Product Additions)
+// Strictly scoped by companyId (Multi-Tenancy)
+//
+model StockMovement {
+  id                String           @id @default(uuid())
+  companyId         String
+  company           Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productionOrderId String?
+  productionOrder   ProductionOrder? @relation(fields: [productionOrderId], references: [id], onDelete: SetNull)
+  entityType        String           // RAW_MATERIAL | PRODUCT
+  rawMaterialId     String?
+  rawMaterial       RawMaterial?     @relation(fields: [rawMaterialId], references: [id], onDelete: SetNull)
+  productId         String?
+  product           Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
+  movementType      String           // PRODUCTION_CONSUMPTION | PRODUCTION_OUTPUT | INWARD | OUTWARD | ADJUSTMENT
+  quantityDelta     Float            // Negative for raw material deduction, positive for finished product output
+  previousStock     Float
+  remainingStock    Float
+  unit              String
+  referenceNumber   String?
+  notes             String?
+  createdByUserId   String?
+
+  createdAt         DateTime         @default(now())
+
+  @@index([companyId])
+  @@index([productionOrderId])
+  @@index([rawMaterialId])
+  @@index([productId])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("stock_movements")
 }
 
 //
