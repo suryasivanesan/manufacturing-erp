@@ -50,7 +50,16 @@ import {
   Coins,
   Award,
   SlidersHorizontal,
+  Lock,
 } from 'lucide-react';
+import {
+  ALL_ERP_MODULE_KEYS,
+  ErpModuleKey,
+  getDefaultAllowedModulesClient,
+  getPermittedSpecializedOps,
+  resolveSectorFromSubCategory,
+  SpecializedSectorKey,
+} from '../../../lib/rolePermissions';
 
 // =========================================================================
 // STEEL DATA INTERFACES
@@ -5157,11 +5166,61 @@ export default function SpecializedOperationsHubPage() {
   // Toast message
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<any | null>(null);
+  const [allowedModules, setAllowedModules] = useState<ErpModuleKey[]>([]);
+  const [permissionsLoaded, setPermissionsLoaded] = useState<boolean>(false);
 
   const registeredSubCategory = currentUser?.company?.subCategory || currentUser?.subCategory;
   const registeredCategory = currentUser?.company?.industryCategory || currentUser?.industryCategory;
   const companyName = currentUser?.company?.name || currentUser?.companyName;
   const defaultUnit = currentUser?.company?.defaultUnit;
+  const isSuperAdmin = String(currentUser?.role || '').trim().toUpperCase() === 'SUPER_ADMIN';
+
+  const isOpsTabAllowed = (sector: SpecializedSectorKey, tabKey: string): boolean => {
+    if (isSuperAdmin) return true;
+    if (!permissionsLoaded) return true;
+    const modKey = `ops:${sector.toLowerCase()}:${tabKey}` as ErpModuleKey;
+    return allowedModules.includes(modKey);
+  };
+
+  const applyTabForSector = (sector: SpecializedSectorKey, tabKey: string) => {
+    switch (sector) {
+      case 'DAIRY': setDairyTab(tabKey as any); break;
+      case 'FURNITURE': setFurnitureTab(tabKey as any); break;
+      case 'LEATHER': setLeatherTab(tabKey as any); break;
+      case 'JEWELLERY': setJewelleryTab(tabKey as any); break;
+      case 'TEXTILES': setTextilesTab(tabKey as any); break;
+      case 'CABLE_WIRE': setCableWireTab(tabKey as any); break;
+      case 'ELECTRIC_EQUIPMENT': setElectricEquipmentTab(tabKey as any); break;
+      case 'ELECTRONICAL': setElectronicalTab(tabKey as any); break;
+      case 'AUTOMOBILE': setAutomobileTab(tabKey as any); break;
+      case 'PIPES': setPipesTab(tabKey as any); break;
+      case 'RUBBER': setRubberTab(tabKey as any); break;
+      case 'GLASS': setGlassTab(tabKey as any); break;
+      case 'STEEL': setSteelTab(tabKey as any); break;
+      case 'CHEMICAL': setChemicalTab(tabKey as any); break;
+      case 'PAINT': setPaintTab(tabKey as any); break;
+    }
+  };
+
+  const getCurrentTabForSector = (sector: SpecializedSectorKey): string => {
+    switch (sector) {
+      case 'DAIRY': return dairyTab;
+      case 'FURNITURE': return furnitureTab;
+      case 'LEATHER': return leatherTab;
+      case 'JEWELLERY': return jewelleryTab;
+      case 'TEXTILES': return textilesTab;
+      case 'CABLE_WIRE': return cableWireTab;
+      case 'ELECTRIC_EQUIPMENT': return electricEquipmentTab;
+      case 'ELECTRONICAL': return electronicalTab;
+      case 'AUTOMOBILE': return automobileTab;
+      case 'PIPES': return pipesTab;
+      case 'RUBBER': return rubberTab;
+      case 'GLASS': return glassTab;
+      case 'STEEL': return steelTab;
+      case 'CHEMICAL': return chemicalTab;
+      case 'PAINT': return paintTab;
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -5174,48 +5233,113 @@ export default function SpecializedOperationsHubPage() {
       document.documentElement.classList.remove('dark');
     }
 
+    let parsedUser: any = null;
     const storedUser = localStorage.getItem('auth_user');
     if (storedUser) {
       try {
         const parsed = JSON.parse(storedUser);
+        parsedUser = parsed;
         setCurrentUser(parsed);
-        const subCat = (parsed?.company?.subCategory || parsed?.subCategory || '').toLowerCase();
-        if (subCat.includes('dairy') || subCat.includes('milk') || subCat.includes('cheese') || subCat.includes('butter') || subCat.includes('curd') || subCat.includes('yogurt') || subCat.includes('ice cream')) {
-          setActiveSector('DAIRY');
-        } else if (subCat.includes('furniture') || subCat.includes('wood') || subCat.includes('timber') || subCat.includes('carpentry') || subCat.includes('cabinet')) {
-          setActiveSector('FURNITURE');
-        } else if (subCat.includes('leather') || subCat.includes('tannery') || subCat.includes('tanning') || subCat.includes('hide') || subCat.includes('skin')) {
-          setActiveSector('LEATHER');
-        } else if (subCat.includes('jewel') || subCat.includes('jewelry') || subCat.includes('jewellery') || subCat.includes('gold') || subCat.includes('diamond') || subCat.includes('bullion')) {
-          setActiveSector('JEWELLERY');
-        } else if (subCat.includes('auto') || subCat.includes('vehicle')) {
-          setActiveSector('AUTOMOBILE');
-        } else if (subCat.includes('electron')) {
-          setActiveSector('ELECTRONICAL');
-        } else if (subCat.includes('cable') || subCat.includes('wire')) {
-          setActiveSector('CABLE_WIRE');
-        } else if (subCat.includes('textile') || subCat.includes('garment') || subCat.includes('apparel') || subCat.includes('fabric') || subCat.includes('yarn')) {
-          setActiveSector('TEXTILES');
-        } else if (subCat.includes('electric') || subCat.includes('equipment') || subCat.includes('transformer') || subCat.includes('switchgear')) {
-          setActiveSector('ELECTRIC_EQUIPMENT');
-        } else if (subCat === 'pipes' || subCat.includes('pipe')) {
-          setActiveSector('PIPES');
-        } else if (subCat.includes('rubber') || subCat.includes('tyre') || subCat.includes('tire')) {
-          setActiveSector('RUBBER');
-        } else if (subCat === 'paint' || subCat.includes('paint') || subCat.includes('coating')) {
-          setActiveSector('PAINT');
-        } else if (subCat === 'chemicals' || subCat.includes('chemical')) {
-          setActiveSector('CHEMICAL');
-        } else if (subCat.includes('glass') || subCat.includes('ceramic')) {
-          setActiveSector('GLASS');
-        } else if (subCat.includes('steel') || subCat.includes('heavy metal')) {
-          setActiveSector('STEEL');
+        const subCat = parsed?.company?.subCategory || parsed?.subCategory || '';
+        const detectedSector = resolveSectorFromSubCategory(subCat);
+        if (detectedSector) {
+          setActiveSector(detectedSector);
         }
+
+        const initialModules =
+          String(parsed?.role || '').toUpperCase() === 'SUPER_ADMIN'
+            ? [...ALL_ERP_MODULE_KEYS]
+            : Array.isArray(parsed?.allowedModules) && parsed.allowedModules.length > 0
+            ? (parsed.allowedModules as ErpModuleKey[])
+            : getDefaultAllowedModulesClient(parsed?.role, parsed?.department);
+        setAllowedModules(initialModules);
       } catch (e) {
         console.error(e);
       }
     }
+
+    const fetchLatestPermissions = async () => {
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        setPermissionsLoaded(true);
+        return;
+      }
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+      try {
+        const res = await fetch(`${apiUrl}/roles/permissions`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.allowedModules)) {
+            setAllowedModules(data.allowedModules as ErpModuleKey[]);
+          }
+        }
+      } catch {
+        if (parsedUser) {
+          setAllowedModules(
+            getDefaultAllowedModulesClient(parsedUser?.role, parsedUser?.department),
+          );
+        }
+      } finally {
+        setPermissionsLoaded(true);
+      }
+    };
+
+    fetchLatestPermissions();
+
+    const syncFromQueryParams = (detail?: { sector?: string; tab?: string }) => {
+      if (typeof window === 'undefined') return;
+      const params = new URLSearchParams(window.location.search);
+      const qSector = (detail?.sector || params.get('sector') || '').toUpperCase() as SpecializedSectorKey;
+      const qTab = detail?.tab || params.get('tab') || '';
+      const subCat = parsedUser?.company?.subCategory || parsedUser?.subCategory || '';
+      const lockedSector = resolveSectorFromSubCategory(subCat);
+      const targetSector = lockedSector || qSector || null;
+      if (qSector && !lockedSector) {
+        setActiveSector(qSector);
+      }
+      if (qTab && targetSector) {
+        applyTabForSector(targetSector, qTab);
+      }
+    };
+
+    syncFromQueryParams();
+
+    const handleOpsNav = (e: Event) => {
+      const detail = (e as CustomEvent<{ sector?: string; tab?: string }>).detail;
+      syncFromQueryParams(detail);
+    };
+    const handlePermsUpdated = () => {
+      fetchLatestPermissions();
+    };
+    const handlePop = () => {
+      syncFromQueryParams();
+    };
+
+    window.addEventListener('erp-roles-nav', handleOpsNav);
+    window.addEventListener('erp-permissions-updated', handlePermsUpdated);
+    window.addEventListener('popstate', handlePop);
+    return () => {
+      window.removeEventListener('erp-roles-nav', handleOpsNav);
+      window.removeEventListener('erp-permissions-updated', handlePermsUpdated);
+      window.removeEventListener('popstate', handlePop);
+    };
   }, []);
+
+  // Automatically switch active sector tab to the first permitted tab when permissions resolve
+  useEffect(() => {
+    if (!permissionsLoaded) return;
+    if (isSuperAdmin) return;
+    const currentTab = getCurrentTabForSector(activeSector);
+    const modKey = `ops:${activeSector.toLowerCase()}:${currentTab}` as ErpModuleKey;
+    if (!allowedModules.includes(modKey)) {
+      const permitted = getPermittedSpecializedOps(allowedModules, activeSector, false);
+      if (permitted.length > 0) {
+        applyTabForSector(activeSector, permitted[0].tabKey);
+      }
+    }
+  }, [permissionsLoaded, isSuperAdmin, allowedModules, activeSector, dairyTab, furnitureTab, leatherTab, jewelleryTab, textilesTab, cableWireTab, electricEquipmentTab, electronicalTab, automobileTab, pipesTab, rubberTab, glassTab, steelTab, chemicalTab, paintTab]);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -8529,7 +8653,12 @@ export default function SpecializedOperationsHubPage() {
                 </div>
                 <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1 flex items-center gap-1">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Cross-Category Access Prohibited</span>
+                  <span>
+                    Cross-Category Access Prohibited &bull;{' '}
+                    {isSuperAdmin
+                      ? 'Super Admin Full Operations Control'
+                      : `${getPermittedSpecializedOps(allowedModules, activeSector, false).length} Ops Module(s) Enabled`}
+                  </span>
                 </div>
               </div>
             </div>
@@ -8721,76 +8850,110 @@ export default function SpecializedOperationsHubPage() {
         </div>
 
         {/* ================================================================= */}
+        {/* Granular Operations Access Restricted Notice (when 0 ops modules permitted for role in sector) */}
+        {permissionsLoaded &&
+          !isSuperAdmin &&
+          getPermittedSpecializedOps(allowedModules, activeSector, false).length === 0 && (
+            <div className="p-6 rounded-xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-900 shadow-sm text-center space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
+                <Lock className="w-5 h-5" />
+              </div>
+              <h2 className="text-base font-black text-slate-900 dark:text-white">
+                Specialized Operations Access Restricted (403)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                Your role (<span className="font-mono font-bold">{currentUser?.role || 'USER'}</span>) is not currently granted access to any Specialized Operations Hub sub-modules in {companyName || 'this company'}. Contact your Super Admin to grant specific permissions.
+              </p>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Return to Plant Dashboard</span>
+              </Link>
+            </div>
+          )}
+
         {/* DAIRY PRODUCTS & MILK PROCESSING SUB-CATEGORY CONTENT */}
         {/* ================================================================= */}
         {activeSector === 'DAIRY' && (
           <div className="space-y-4">
             {/* Dairy Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setDairyTab('milk_reception')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  dairyTab === 'milk_reception'
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Droplet className="w-4 h-4" />
-                <span>1. Milk Reception Dock (Tankers &amp; Silos)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDairyTab('pasteurization')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  dairyTab === 'pasteurization'
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>2. HTST Pasteurization &amp; Processing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDairyTab('fermentation')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  dairyTab === 'fermentation'
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <FlaskConical className="w-4 h-4" />
-                <span>3. Fermentation &amp; Culture Batches</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDairyTab('dairy_qa_mbrt')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  dairyTab === 'dairy_qa_mbrt'
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>4. Dairy QA &amp; MBRT / Antibiotic Clearance</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDairyTab('cold_chain')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  dairyTab === 'cold_chain'
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Truck className="w-4 h-4" />
-                <span>5. Cold-Chain (2-4°C) &amp; FEFO Expiry</span>
-              </button>
+              {isOpsTabAllowed('DAIRY', 'milk_reception') && (
+                <button
+                  type="button"
+                  onClick={() => setDairyTab('milk_reception')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    dairyTab === 'milk_reception'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Droplet className="w-4 h-4" />
+                  <span>1. Milk Reception Dock (Tankers &amp; Silos)</span>
+                </button>
+              )}
+              {isOpsTabAllowed('DAIRY', 'pasteurization') && (
+                <button
+                  type="button"
+                  onClick={() => setDairyTab('pasteurization')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    dairyTab === 'pasteurization'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>2. HTST Pasteurization &amp; Processing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('DAIRY', 'fermentation') && (
+                <button
+                  type="button"
+                  onClick={() => setDairyTab('fermentation')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    dairyTab === 'fermentation'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <FlaskConical className="w-4 h-4" />
+                  <span>3. Fermentation &amp; Culture Batches</span>
+                </button>
+              )}
+              {isOpsTabAllowed('DAIRY', 'dairy_qa_mbrt') && (
+                <button
+                  type="button"
+                  onClick={() => setDairyTab('dairy_qa_mbrt')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    dairyTab === 'dairy_qa_mbrt'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>4. Dairy QA &amp; MBRT / Antibiotic Clearance</span>
+                </button>
+              )}
+              {isOpsTabAllowed('DAIRY', 'cold_chain') && (
+                <button
+                  type="button"
+                  onClick={() => setDairyTab('cold_chain')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    dairyTab === 'cold_chain'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Truck className="w-4 h-4" />
+                  <span>5. Cold-Chain (2-4°C) &amp; FEFO Expiry</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: MILK RECEPTION DOCK */}
-            {dairyTab === 'milk_reception' && (
+            {dairyTab === 'milk_reception' && isOpsTabAllowed('DAIRY', 'milk_reception') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -8928,7 +9091,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: HTST PASTEURIZATION & PROCESSING */}
-            {dairyTab === 'pasteurization' && (
+            {dairyTab === 'pasteurization' && isOpsTabAllowed('DAIRY', 'pasteurization') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9072,7 +9235,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: FERMENTATION & CULTURE BATCHES */}
-            {dairyTab === 'fermentation' && (
+            {dairyTab === 'fermentation' && isOpsTabAllowed('DAIRY', 'fermentation') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9205,7 +9368,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: DAIRY QA & MBRT / ANTIBIOTIC CLEARANCE */}
-            {dairyTab === 'dairy_qa_mbrt' && (
+            {dairyTab === 'dairy_qa_mbrt' && isOpsTabAllowed('DAIRY', 'dairy_qa_mbrt') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9418,7 +9581,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: COLD-CHAIN & FEFO EXPIRY LOGISTICS */}
-            {dairyTab === 'cold_chain' && (
+            {dairyTab === 'cold_chain' && isOpsTabAllowed('DAIRY', 'cold_chain') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9598,70 +9761,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Furniture Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setFurnitureTab('kiln_drying')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  furnitureTab === 'kiln_drying'
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Thermometer className="w-4 h-4" />
-                <span>1. Timber Seasoning &amp; Kiln Drying</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFurnitureTab('cnc_nesting')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  furnitureTab === 'cnc_nesting'
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Cpu className="w-4 h-4" />
-                <span>2. Dimension Mill &amp; CNC Nesting</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFurnitureTab('upholstery_foam')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  furnitureTab === 'upholstery_foam'
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>3. Upholstery &amp; Foam Cutting</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFurnitureTab('sanding_finishing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  furnitureTab === 'sanding_finishing'
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>4. Sanding, Finishing &amp; Polishing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFurnitureTab('kd_packaging')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  furnitureTab === 'kd_packaging'
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>5. KD Packaging &amp; Hardware Kitting</span>
-              </button>
+              {isOpsTabAllowed('FURNITURE', 'kiln_drying') && (
+                <button
+                  type="button"
+                  onClick={() => setFurnitureTab('kiln_drying')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    furnitureTab === 'kiln_drying'
+                      ? 'bg-amber-800 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Thermometer className="w-4 h-4" />
+                  <span>1. Timber Seasoning &amp; Kiln Drying</span>
+                </button>
+              )}
+              {isOpsTabAllowed('FURNITURE', 'cnc_nesting') && (
+                <button
+                  type="button"
+                  onClick={() => setFurnitureTab('cnc_nesting')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    furnitureTab === 'cnc_nesting'
+                      ? 'bg-amber-800 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Cpu className="w-4 h-4" />
+                  <span>2. Dimension Mill &amp; CNC Nesting</span>
+                </button>
+              )}
+              {isOpsTabAllowed('FURNITURE', 'upholstery_foam') && (
+                <button
+                  type="button"
+                  onClick={() => setFurnitureTab('upholstery_foam')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    furnitureTab === 'upholstery_foam'
+                      ? 'bg-amber-800 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>3. Upholstery &amp; Foam Cutting</span>
+                </button>
+              )}
+              {isOpsTabAllowed('FURNITURE', 'sanding_finishing') && (
+                <button
+                  type="button"
+                  onClick={() => setFurnitureTab('sanding_finishing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    furnitureTab === 'sanding_finishing'
+                      ? 'bg-amber-800 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>4. Sanding, Finishing &amp; Polishing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('FURNITURE', 'kd_packaging') && (
+                <button
+                  type="button"
+                  onClick={() => setFurnitureTab('kd_packaging')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    furnitureTab === 'kd_packaging'
+                      ? 'bg-amber-800 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>5. KD Packaging &amp; Hardware Kitting</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: TIMBER SEASONING & KILN DRYING */}
-            {furnitureTab === 'kiln_drying' && (
+            {furnitureTab === 'kiln_drying' && isOpsTabAllowed('FURNITURE', 'kiln_drying') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9822,7 +9995,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: DIMENSION MILL & CNC NESTING */}
-            {furnitureTab === 'cnc_nesting' && (
+            {furnitureTab === 'cnc_nesting' && isOpsTabAllowed('FURNITURE', 'cnc_nesting') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -9961,7 +10134,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: UPHOLSTERY & FOAM CUTTING */}
-            {furnitureTab === 'upholstery_foam' && (
+            {furnitureTab === 'upholstery_foam' && isOpsTabAllowed('FURNITURE', 'upholstery_foam') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -10106,7 +10279,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: SANDING, FINISHING & POLISHING */}
-            {furnitureTab === 'sanding_finishing' && (
+            {furnitureTab === 'sanding_finishing' && isOpsTabAllowed('FURNITURE', 'sanding_finishing') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -10248,7 +10421,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: KD PACKAGING & HARDWARE KITTING */}
-            {furnitureTab === 'kd_packaging' && (
+            {furnitureTab === 'kd_packaging' && isOpsTabAllowed('FURNITURE', 'kd_packaging') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -10446,70 +10619,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Leather Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setLeatherTab('hide_wetblue')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  leatherTab === 'hide_wetblue'
-                    ? 'bg-amber-700 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>1. Hide Grading &amp; Wet-Blue Drum</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLeatherTab('retanning_dyeing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  leatherTab === 'retanning_dyeing'
-                    ? 'bg-amber-700 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Palette className="w-4 h-4" />
-                <span>2. Retanning, Dyeing &amp; Crust</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLeatherTab('splitting_shaving')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  leatherTab === 'splitting_shaving'
-                    ? 'bg-amber-700 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>3. Splitting &amp; Shaving Calibration</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLeatherTab('finishing_embossing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  leatherTab === 'finishing_embossing'
-                    ? 'bg-amber-700 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>4. Finishing, Spray &amp; Embossing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLeatherTab('area_qc')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  leatherTab === 'area_qc'
-                    ? 'bg-amber-700 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>5. Area Measurement &amp; Quality CoA</span>
-              </button>
+              {isOpsTabAllowed('LEATHER', 'hide_wetblue') && (
+                <button
+                  type="button"
+                  onClick={() => setLeatherTab('hide_wetblue')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    leatherTab === 'hide_wetblue'
+                      ? 'bg-amber-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>1. Hide Grading &amp; Wet-Blue Drum</span>
+                </button>
+              )}
+              {isOpsTabAllowed('LEATHER', 'retanning_dyeing') && (
+                <button
+                  type="button"
+                  onClick={() => setLeatherTab('retanning_dyeing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    leatherTab === 'retanning_dyeing'
+                      ? 'bg-amber-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Palette className="w-4 h-4" />
+                  <span>2. Retanning, Dyeing &amp; Crust</span>
+                </button>
+              )}
+              {isOpsTabAllowed('LEATHER', 'splitting_shaving') && (
+                <button
+                  type="button"
+                  onClick={() => setLeatherTab('splitting_shaving')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    leatherTab === 'splitting_shaving'
+                      ? 'bg-amber-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>3. Splitting &amp; Shaving Calibration</span>
+                </button>
+              )}
+              {isOpsTabAllowed('LEATHER', 'finishing_embossing') && (
+                <button
+                  type="button"
+                  onClick={() => setLeatherTab('finishing_embossing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    leatherTab === 'finishing_embossing'
+                      ? 'bg-amber-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>4. Finishing, Spray &amp; Embossing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('LEATHER', 'area_qc') && (
+                <button
+                  type="button"
+                  onClick={() => setLeatherTab('area_qc')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    leatherTab === 'area_qc'
+                      ? 'bg-amber-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>5. Area Measurement &amp; Quality CoA</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: HIDE GRADING & WET-BLUE DRUM OPERATIONS */}
-            {leatherTab === 'hide_wetblue' && (
+            {leatherTab === 'hide_wetblue' && isOpsTabAllowed('LEATHER', 'hide_wetblue') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -10683,7 +10866,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: RETANNING, DYEING & CRUST OPERATIONS */}
-            {leatherTab === 'retanning_dyeing' && (
+            {leatherTab === 'retanning_dyeing' && isOpsTabAllowed('LEATHER', 'retanning_dyeing') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -10820,7 +11003,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: SPLITTING & SHAVING BLADE CALIBRATION */}
-            {leatherTab === 'splitting_shaving' && (
+            {leatherTab === 'splitting_shaving' && isOpsTabAllowed('LEATHER', 'splitting_shaving') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11006,7 +11189,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: FINISHING, SPRAY BOOTH & EMBOSSING */}
-            {leatherTab === 'finishing_embossing' && (
+            {leatherTab === 'finishing_embossing' && isOpsTabAllowed('LEATHER', 'finishing_embossing') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11148,7 +11331,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: AREA MEASUREMENT & QUALITY CLEARANCE COA */}
-            {leatherTab === 'area_qc' && (
+            {leatherTab === 'area_qc' && isOpsTabAllowed('LEATHER', 'area_qc') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11328,70 +11511,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Jewellery Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setJewelleryTab('bullion_vault')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  jewelleryTab === 'bullion_vault'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Coins className="w-4 h-4" />
-                <span>1. Bullion Vault &amp; Live Rates</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setJewelleryTab('cad_cam')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  jewelleryTab === 'cad_cam'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>2. CAD/CAM &amp; 3D Prototyping</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setJewelleryTab('casting_melting')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  jewelleryTab === 'casting_melting'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>3. Induction Melting &amp; Casting</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setJewelleryTab('karigar_jobwork')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  jewelleryTab === 'karigar_jobwork'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Crown className="w-4 h-4" />
-                <span>4. Karigar Job Work &amp; Ghath Wastage</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setJewelleryTab('hallmarking_qc')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  jewelleryTab === 'hallmarking_qc'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Award className="w-4 h-4" />
-                <span>5. BIS Hallmarking &amp; Gemstone QC</span>
-              </button>
+              {isOpsTabAllowed('JEWELLERY', 'bullion_vault') && (
+                <button
+                  type="button"
+                  onClick={() => setJewelleryTab('bullion_vault')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    jewelleryTab === 'bullion_vault'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Coins className="w-4 h-4" />
+                  <span>1. Bullion Vault &amp; Live Rates</span>
+                </button>
+              )}
+              {isOpsTabAllowed('JEWELLERY', 'cad_cam') && (
+                <button
+                  type="button"
+                  onClick={() => setJewelleryTab('cad_cam')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    jewelleryTab === 'cad_cam'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>2. CAD/CAM &amp; 3D Prototyping</span>
+                </button>
+              )}
+              {isOpsTabAllowed('JEWELLERY', 'casting_melting') && (
+                <button
+                  type="button"
+                  onClick={() => setJewelleryTab('casting_melting')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    jewelleryTab === 'casting_melting'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>3. Induction Melting &amp; Casting</span>
+                </button>
+              )}
+              {isOpsTabAllowed('JEWELLERY', 'karigar_jobwork') && (
+                <button
+                  type="button"
+                  onClick={() => setJewelleryTab('karigar_jobwork')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    jewelleryTab === 'karigar_jobwork'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Crown className="w-4 h-4" />
+                  <span>4. Karigar Job Work &amp; Ghath Wastage</span>
+                </button>
+              )}
+              {isOpsTabAllowed('JEWELLERY', 'hallmarking_qc') && (
+                <button
+                  type="button"
+                  onClick={() => setJewelleryTab('hallmarking_qc')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    jewelleryTab === 'hallmarking_qc'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Award className="w-4 h-4" />
+                  <span>5. BIS Hallmarking &amp; Gemstone QC</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: BULLION VAULT & SECURITY CUSTODY */}
-            {jewelleryTab === 'bullion_vault' && (
+            {jewelleryTab === 'bullion_vault' && isOpsTabAllowed('JEWELLERY', 'bullion_vault') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11549,7 +11742,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: CAD/CAM & 3D PROTOTYPING */}
-            {jewelleryTab === 'cad_cam' && (
+            {jewelleryTab === 'cad_cam' && isOpsTabAllowed('JEWELLERY', 'cad_cam') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11699,7 +11892,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: CASTING & INDUCTION MELTING */}
-            {jewelleryTab === 'casting_melting' && (
+            {jewelleryTab === 'casting_melting' && isOpsTabAllowed('JEWELLERY', 'casting_melting') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -11850,7 +12043,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: KARIGAR JOB WORK & GHATH LOSS */}
-            {jewelleryTab === 'karigar_jobwork' && (
+            {jewelleryTab === 'karigar_jobwork' && isOpsTabAllowed('JEWELLERY', 'karigar_jobwork') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -12009,7 +12202,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: BIS HALLMARKING & GEMSTONE QC */}
-            {jewelleryTab === 'hallmarking_qc' && (
+            {jewelleryTab === 'hallmarking_qc' && isOpsTabAllowed('JEWELLERY', 'hallmarking_qc') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -12202,70 +12395,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Textiles Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setTextilesTab('spinning_yarn')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  textilesTab === 'spinning_yarn'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>1. Spinning &amp; Yarn Fabrication</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextilesTab('weaving_knitting')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  textilesTab === 'weaving_knitting'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>2. Weaving &amp; Knitting Operations</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextilesTab('dyeing_process')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  textilesTab === 'dyeing_process'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Droplet className="w-4 h-4" />
-                <span>3. Dyeing &amp; Wet Processing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextilesTab('garmenting_finishing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  textilesTab === 'garmenting_finishing'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>4. Garmenting &amp; Finishing Lines</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextilesTab('fabric_quality')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  textilesTab === 'fabric_quality'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>5. ASTM D5430 Fabric Quality Gate</span>
-              </button>
+              {isOpsTabAllowed('TEXTILES', 'spinning_yarn') && (
+                <button
+                  type="button"
+                  onClick={() => setTextilesTab('spinning_yarn')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    textilesTab === 'spinning_yarn'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>1. Spinning &amp; Yarn Fabrication</span>
+                </button>
+              )}
+              {isOpsTabAllowed('TEXTILES', 'weaving_knitting') && (
+                <button
+                  type="button"
+                  onClick={() => setTextilesTab('weaving_knitting')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    textilesTab === 'weaving_knitting'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>2. Weaving &amp; Knitting Operations</span>
+                </button>
+              )}
+              {isOpsTabAllowed('TEXTILES', 'dyeing_process') && (
+                <button
+                  type="button"
+                  onClick={() => setTextilesTab('dyeing_process')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    textilesTab === 'dyeing_process'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Droplet className="w-4 h-4" />
+                  <span>3. Dyeing &amp; Wet Processing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('TEXTILES', 'garmenting_finishing') && (
+                <button
+                  type="button"
+                  onClick={() => setTextilesTab('garmenting_finishing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    textilesTab === 'garmenting_finishing'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>4. Garmenting &amp; Finishing Lines</span>
+                </button>
+              )}
+              {isOpsTabAllowed('TEXTILES', 'fabric_quality') && (
+                <button
+                  type="button"
+                  onClick={() => setTextilesTab('fabric_quality')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    textilesTab === 'fabric_quality'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>5. ASTM D5430 Fabric Quality Gate</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: SPINNING & YARN FABRICATION */}
-            {textilesTab === 'spinning_yarn' && (
+            {textilesTab === 'spinning_yarn' && isOpsTabAllowed('TEXTILES', 'spinning_yarn') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -12399,7 +12602,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: WEAVING & KNITTING OPERATIONS */}
-            {textilesTab === 'weaving_knitting' && (
+            {textilesTab === 'weaving_knitting' && isOpsTabAllowed('TEXTILES', 'weaving_knitting') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -12530,7 +12733,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: DYEING & WET PROCESSING */}
-            {textilesTab === 'dyeing_process' && (
+            {textilesTab === 'dyeing_process' && isOpsTabAllowed('TEXTILES', 'dyeing_process') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -12666,7 +12869,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: GARMENTING & FINISHING LINES */}
-            {textilesTab === 'garmenting_finishing' && (
+            {textilesTab === 'garmenting_finishing' && isOpsTabAllowed('TEXTILES', 'garmenting_finishing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -12794,7 +12997,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: ASTM D5430 FABRIC QUALITY GATE */}
-            {textilesTab === 'fabric_quality' && (
+            {textilesTab === 'fabric_quality' && isOpsTabAllowed('TEXTILES', 'fabric_quality') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -12966,70 +13169,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Cable & Wire Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setCableWireTab('wire_drawing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  cableWireTab === 'wire_drawing'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>1. Wire Drawing &amp; Continuous Annealing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCableWireTab('bunching_stranding')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  cableWireTab === 'bunching_stranding'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>2. Conductor Bunching &amp; Stranding</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCableWireTab('insulation_sheathing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  cableWireTab === 'insulation_sheathing'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>3. Polymer Insulation &amp; Sheathing</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCableWireTab('armouring_bedding')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  cableWireTab === 'armouring_bedding'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>4. Armouring &amp; Bedding Uniformity</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCableWireTab('spark_testing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  cableWireTab === 'spark_testing'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Zap className="w-4 h-4" />
-                <span>5. HV Spark Testing &amp; QA Clearance</span>
-              </button>
+              {isOpsTabAllowed('CABLE_WIRE', 'wire_drawing') && (
+                <button
+                  type="button"
+                  onClick={() => setCableWireTab('wire_drawing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    cableWireTab === 'wire_drawing'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>1. Wire Drawing &amp; Continuous Annealing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CABLE_WIRE', 'bunching_stranding') && (
+                <button
+                  type="button"
+                  onClick={() => setCableWireTab('bunching_stranding')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    cableWireTab === 'bunching_stranding'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>2. Conductor Bunching &amp; Stranding</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CABLE_WIRE', 'insulation_sheathing') && (
+                <button
+                  type="button"
+                  onClick={() => setCableWireTab('insulation_sheathing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    cableWireTab === 'insulation_sheathing'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>3. Polymer Insulation &amp; Sheathing</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CABLE_WIRE', 'armouring_bedding') && (
+                <button
+                  type="button"
+                  onClick={() => setCableWireTab('armouring_bedding')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    cableWireTab === 'armouring_bedding'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>4. Armouring &amp; Bedding Uniformity</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CABLE_WIRE', 'spark_testing') && (
+                <button
+                  type="button"
+                  onClick={() => setCableWireTab('spark_testing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    cableWireTab === 'spark_testing'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Zap className="w-4 h-4" />
+                  <span>5. HV Spark Testing &amp; QA Clearance</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: WIRE DRAWING & CONTINUOUS ANNEALING */}
-            {cableWireTab === 'wire_drawing' && (
+            {cableWireTab === 'wire_drawing' && isOpsTabAllowed('CABLE_WIRE', 'wire_drawing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13170,7 +13383,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: CONDUCTOR BUNCHING & STRANDING */}
-            {cableWireTab === 'bunching_stranding' && (
+            {cableWireTab === 'bunching_stranding' && isOpsTabAllowed('CABLE_WIRE', 'bunching_stranding') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13299,7 +13512,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: POLYMER INSULATION & SHEATHING */}
-            {cableWireTab === 'insulation_sheathing' && (
+            {cableWireTab === 'insulation_sheathing' && isOpsTabAllowed('CABLE_WIRE', 'insulation_sheathing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13435,7 +13648,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: ARMOURING & BEDDING UNIFORMITY */}
-            {cableWireTab === 'armouring_bedding' && (
+            {cableWireTab === 'armouring_bedding' && isOpsTabAllowed('CABLE_WIRE', 'armouring_bedding') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13568,7 +13781,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: HV SPARK TESTING & QUALITY CLEARANCE */}
-            {cableWireTab === 'spark_testing' && (
+            {cableWireTab === 'spark_testing' && isOpsTabAllowed('CABLE_WIRE', 'spark_testing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13748,70 +13961,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Electric Equipment Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setElectricEquipmentTab('coil_winding')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electricEquipmentTab === 'coil_winding'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>1. Coil Winding &amp; Turns Counter</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectricEquipmentTab('core_lamination')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electricEquipmentTab === 'core_lamination'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>2. CRGO Core Stacking &amp; Torque</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectricEquipmentTab('vpi_insulation')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electricEquipmentTab === 'vpi_insulation'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>3. VPI Autoclave &amp; Resin Cure</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectricEquipmentTab('hv_testing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electricEquipmentTab === 'hv_testing'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Zap className="w-4 h-4" />
-                <span>4. HV Routine &amp; Calibration Lockout</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectricEquipmentTab('busbar_enclosure')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electricEquipmentTab === 'busbar_enclosure'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>5. Busbar Bending &amp; Enclosure IP</span>
-              </button>
+              {isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'coil_winding') && (
+                <button
+                  type="button"
+                  onClick={() => setElectricEquipmentTab('coil_winding')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electricEquipmentTab === 'coil_winding'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>1. Coil Winding &amp; Turns Counter</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'core_lamination') && (
+                <button
+                  type="button"
+                  onClick={() => setElectricEquipmentTab('core_lamination')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electricEquipmentTab === 'core_lamination'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>2. CRGO Core Stacking &amp; Torque</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'vpi_insulation') && (
+                <button
+                  type="button"
+                  onClick={() => setElectricEquipmentTab('vpi_insulation')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electricEquipmentTab === 'vpi_insulation'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>3. VPI Autoclave &amp; Resin Cure</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'hv_testing') && (
+                <button
+                  type="button"
+                  onClick={() => setElectricEquipmentTab('hv_testing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electricEquipmentTab === 'hv_testing'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Zap className="w-4 h-4" />
+                  <span>4. HV Routine &amp; Calibration Lockout</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'busbar_enclosure') && (
+                <button
+                  type="button"
+                  onClick={() => setElectricEquipmentTab('busbar_enclosure')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electricEquipmentTab === 'busbar_enclosure'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>5. Busbar Bending &amp; Enclosure IP</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: COIL WINDING & TURNS COUNTER */}
-            {electricEquipmentTab === 'coil_winding' && (
+            {electricEquipmentTab === 'coil_winding' && isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'coil_winding') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -13951,7 +14174,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: CRGO CORE STACKING & TORQUE */}
-            {electricEquipmentTab === 'core_lamination' && (
+            {electricEquipmentTab === 'core_lamination' && isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'core_lamination') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14085,7 +14308,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: VPI AUTOCLAVE & RESIN CURE */}
-            {electricEquipmentTab === 'vpi_insulation' && (
+            {electricEquipmentTab === 'vpi_insulation' && isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'vpi_insulation') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14214,7 +14437,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: HV ROUTINE & CALIBRATION LOCKOUT */}
-            {electricEquipmentTab === 'hv_testing' && (
+            {electricEquipmentTab === 'hv_testing' && isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'hv_testing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14370,7 +14593,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: BUSBAR BENDING & ENCLOSURE IP */}
-            {electricEquipmentTab === 'busbar_enclosure' && (
+            {electricEquipmentTab === 'busbar_enclosure' && isOpsTabAllowed('ELECTRIC_EQUIPMENT', 'busbar_enclosure') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14501,70 +14724,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Electronical Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setElectronicalTab('smt_assembly')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electronicalTab === 'smt_assembly'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Cpu className="w-4 h-4" />
-                <span>1. SMT Pick &amp; Place Assembly</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectronicalTab('electrical_testing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electronicalTab === 'electrical_testing'
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Gauge className="w-4 h-4" />
-                <span>2. Electrical Testing &amp; Calibration</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectronicalTab('firmware_flashing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electronicalTab === 'firmware_flashing'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <SlidersHorizontal className="w-4 h-4" />
-                <span>3. Firmware Flashing &amp; Serialization</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectronicalTab('ebom_lifecycle')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electronicalTab === 'ebom_lifecycle'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>4. Component Obsolescence &amp; EBOM</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectronicalTab('esd_cleanroom')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  electronicalTab === 'esd_cleanroom'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>5. ESD &amp; Cleanroom Compliance</span>
-              </button>
+              {isOpsTabAllowed('ELECTRONICAL', 'smt_assembly') && (
+                <button
+                  type="button"
+                  onClick={() => setElectronicalTab('smt_assembly')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electronicalTab === 'smt_assembly'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Cpu className="w-4 h-4" />
+                  <span>1. SMT Pick &amp; Place Assembly</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRONICAL', 'electrical_testing') && (
+                <button
+                  type="button"
+                  onClick={() => setElectronicalTab('electrical_testing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electronicalTab === 'electrical_testing'
+                      ? 'bg-cyan-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Gauge className="w-4 h-4" />
+                  <span>2. Electrical Testing &amp; Calibration</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRONICAL', 'firmware_flashing') && (
+                <button
+                  type="button"
+                  onClick={() => setElectronicalTab('firmware_flashing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electronicalTab === 'firmware_flashing'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  <span>3. Firmware Flashing &amp; Serialization</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRONICAL', 'ebom_lifecycle') && (
+                <button
+                  type="button"
+                  onClick={() => setElectronicalTab('ebom_lifecycle')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electronicalTab === 'ebom_lifecycle'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>4. Component Obsolescence &amp; EBOM</span>
+                </button>
+              )}
+              {isOpsTabAllowed('ELECTRONICAL', 'esd_cleanroom') && (
+                <button
+                  type="button"
+                  onClick={() => setElectronicalTab('esd_cleanroom')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    electronicalTab === 'esd_cleanroom'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>5. ESD &amp; Cleanroom Compliance</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: SMT & PCB ASSEMBLY */}
-            {electronicalTab === 'smt_assembly' && (
+            {electronicalTab === 'smt_assembly' && isOpsTabAllowed('ELECTRONICAL', 'smt_assembly') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14720,7 +14953,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: ELECTRICAL TESTING & CALIBRATION */}
-            {electronicalTab === 'electrical_testing' && (
+            {electronicalTab === 'electrical_testing' && isOpsTabAllowed('ELECTRONICAL', 'electrical_testing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14875,7 +15108,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: FIRMWARE FLASHING & SERIALIZATION */}
-            {electronicalTab === 'firmware_flashing' && (
+            {electronicalTab === 'firmware_flashing' && isOpsTabAllowed('ELECTRONICAL', 'firmware_flashing') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -14995,7 +15228,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: COMPONENT OBSOLESCENCE & EBOM */}
-            {electronicalTab === 'ebom_lifecycle' && (
+            {electronicalTab === 'ebom_lifecycle' && isOpsTabAllowed('ELECTRONICAL', 'ebom_lifecycle') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -15143,7 +15376,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: ESD & CLEANROOM COMPLIANCE */}
-            {electronicalTab === 'esd_cleanroom' && (
+            {electronicalTab === 'esd_cleanroom' && isOpsTabAllowed('ELECTRONICAL', 'esd_cleanroom') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -15287,70 +15520,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Automobile Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setAutomobileTab('kanban_jis')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  automobileTab === 'kanban_jis'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>1. Electronic Kanban &amp; JIS Supply</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAutomobileTab('press_biw')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  automobileTab === 'press_biw'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>2. Press Shop &amp; BIW Stamping</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAutomobileTab('tcf_assembly')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  automobileTab === 'tcf_assembly'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Car className="w-4 h-4" />
-                <span>3. Vehicle Assembly (TCF Line)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAutomobileTab('ed_paint_shop')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  automobileTab === 'ed_paint_shop'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Droplet className="w-4 h-4" />
-                <span>4. Paint Shop &amp; ED Bath</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAutomobileTab('eol_vin')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  automobileTab === 'eol_vin'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>5. EOL Testing &amp; VIN Gate Pass</span>
-              </button>
+              {isOpsTabAllowed('AUTOMOBILE', 'kanban_jis') && (
+                <button
+                  type="button"
+                  onClick={() => setAutomobileTab('kanban_jis')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    automobileTab === 'kanban_jis'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>1. Electronic Kanban &amp; JIS Supply</span>
+                </button>
+              )}
+              {isOpsTabAllowed('AUTOMOBILE', 'press_biw') && (
+                <button
+                  type="button"
+                  onClick={() => setAutomobileTab('press_biw')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    automobileTab === 'press_biw'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>2. Press Shop &amp; BIW Stamping</span>
+                </button>
+              )}
+              {isOpsTabAllowed('AUTOMOBILE', 'tcf_assembly') && (
+                <button
+                  type="button"
+                  onClick={() => setAutomobileTab('tcf_assembly')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    automobileTab === 'tcf_assembly'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Car className="w-4 h-4" />
+                  <span>3. Vehicle Assembly (TCF Line)</span>
+                </button>
+              )}
+              {isOpsTabAllowed('AUTOMOBILE', 'ed_paint_shop') && (
+                <button
+                  type="button"
+                  onClick={() => setAutomobileTab('ed_paint_shop')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    automobileTab === 'ed_paint_shop'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Droplet className="w-4 h-4" />
+                  <span>4. Paint Shop &amp; ED Bath</span>
+                </button>
+              )}
+              {isOpsTabAllowed('AUTOMOBILE', 'eol_vin') && (
+                <button
+                  type="button"
+                  onClick={() => setAutomobileTab('eol_vin')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    automobileTab === 'eol_vin'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>5. EOL Testing &amp; VIN Gate Pass</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: ELECTRONIC KANBAN & JIS SUPPLY CHAIN */}
-            {automobileTab === 'kanban_jis' && (
+            {automobileTab === 'kanban_jis' && isOpsTabAllowed('AUTOMOBILE', 'kanban_jis') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -15530,7 +15773,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: PRESS SHOP & BIW STAMPING */}
-            {automobileTab === 'press_biw' && (
+            {automobileTab === 'press_biw' && isOpsTabAllowed('AUTOMOBILE', 'press_biw') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -15683,7 +15926,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: VEHICLE ASSEMBLY (TCF LINE) */}
-            {automobileTab === 'tcf_assembly' && (
+            {automobileTab === 'tcf_assembly' && isOpsTabAllowed('AUTOMOBILE', 'tcf_assembly') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -15862,7 +16105,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: PAINT SHOP & ANTI-CORROSION (ED BATH) */}
-            {automobileTab === 'ed_paint_shop' && (
+            {automobileTab === 'ed_paint_shop' && isOpsTabAllowed('AUTOMOBILE', 'ed_paint_shop') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -16004,7 +16247,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: END-OF-LINE (EOL) TESTING, VIN & GATE PASS */}
-            {automobileTab === 'eol_vin' && (
+            {automobileTab === 'eol_vin' && isOpsTabAllowed('AUTOMOBILE', 'eol_vin') && (
               <div className="space-y-4">
                 {/* Telemetry KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -16191,70 +16434,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Pipes Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setPipesTab('extrusion_line')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  pipesTab === 'extrusion_line'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>1. Extrusion Line Telemetry</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPipesTab('ultrasonic_qc')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  pipesTab === 'ultrasonic_qc'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>2. Ultrasonic Wall Thickness QC</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPipesTab('hydrostatic_burst')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  pipesTab === 'hydrostatic_burst'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>3. Hydrostatic Burst &amp; Pressure MTC</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPipesTab('belling_socket')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  pipesTab === 'belling_socket'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>4. Belling, Socketing &amp; Seal Rings</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPipesTab('dry_blend')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  pipesTab === 'dry_blend'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>5. PVC Dry Blend &amp; Regrind %</span>
-              </button>
+              {isOpsTabAllowed('PIPES', 'extrusion_line') && (
+                <button
+                  type="button"
+                  onClick={() => setPipesTab('extrusion_line')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    pipesTab === 'extrusion_line'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>1. Extrusion Line Telemetry</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PIPES', 'ultrasonic_qc') && (
+                <button
+                  type="button"
+                  onClick={() => setPipesTab('ultrasonic_qc')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    pipesTab === 'ultrasonic_qc'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>2. Ultrasonic Wall Thickness QC</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PIPES', 'hydrostatic_burst') && (
+                <button
+                  type="button"
+                  onClick={() => setPipesTab('hydrostatic_burst')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    pipesTab === 'hydrostatic_burst'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>3. Hydrostatic Burst &amp; Pressure MTC</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PIPES', 'belling_socket') && (
+                <button
+                  type="button"
+                  onClick={() => setPipesTab('belling_socket')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    pipesTab === 'belling_socket'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>4. Belling, Socketing &amp; Seal Rings</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PIPES', 'dry_blend') && (
+                <button
+                  type="button"
+                  onClick={() => setPipesTab('dry_blend')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    pipesTab === 'dry_blend'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>5. PVC Dry Blend &amp; Regrind %</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: PIPE EXTRUSION LINE OPERATIONS */}
-            {pipesTab === 'extrusion_line' && (
+            {pipesTab === 'extrusion_line' && isOpsTabAllowed('PIPES', 'extrusion_line') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16359,7 +16612,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: ULTRASONIC WALL THICKNESS & DIMENSIONAL QUALITY */}
-            {pipesTab === 'ultrasonic_qc' && (
+            {pipesTab === 'ultrasonic_qc' && isOpsTabAllowed('PIPES', 'ultrasonic_qc') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16491,7 +16744,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: HYDROSTATIC BURST & PRESSURE TESTING */}
-            {pipesTab === 'hydrostatic_burst' && (
+            {pipesTab === 'hydrostatic_burst' && isOpsTabAllowed('PIPES', 'hydrostatic_burst') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16605,7 +16858,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: BELLING, SOCKETING & SEAL RINGS */}
-            {pipesTab === 'belling_socket' && (
+            {pipesTab === 'belling_socket' && isOpsTabAllowed('PIPES', 'belling_socket') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16710,7 +16963,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: PVC DRY BLEND & REGRIND RATIO */}
-            {pipesTab === 'dry_blend' && (
+            {pipesTab === 'dry_blend' && isOpsTabAllowed('PIPES', 'dry_blend') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16830,70 +17083,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Rubber Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setRubberTab('compounding')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  rubberTab === 'compounding'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>1. Compounding &amp; Mooney Viscosity</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRubberTab('extrusion')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  rubberTab === 'extrusion'
-                    ? 'bg-orange-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Gauge className="w-4 h-4" />
-                <span>2. Extrusion &amp; Calendering</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRubberTab('tyre_building')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  rubberTab === 'tyre_building'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Disc className="w-4 h-4" />
-                <span>3. Green Tyre Building &amp; WIP</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRubberTab('curing')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  rubberTab === 'curing'
-                    ? 'bg-red-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>4. Curing &amp; Bladder Lifecycle</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRubberTab('uniformity')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  rubberTab === 'uniformity'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>5. Uniformity &amp; DOT Code</span>
-              </button>
+              {isOpsTabAllowed('RUBBER', 'compounding') && (
+                <button
+                  type="button"
+                  onClick={() => setRubberTab('compounding')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    rubberTab === 'compounding'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>1. Compounding &amp; Mooney Viscosity</span>
+                </button>
+              )}
+              {isOpsTabAllowed('RUBBER', 'extrusion') && (
+                <button
+                  type="button"
+                  onClick={() => setRubberTab('extrusion')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    rubberTab === 'extrusion'
+                      ? 'bg-orange-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Gauge className="w-4 h-4" />
+                  <span>2. Extrusion &amp; Calendering</span>
+                </button>
+              )}
+              {isOpsTabAllowed('RUBBER', 'tyre_building') && (
+                <button
+                  type="button"
+                  onClick={() => setRubberTab('tyre_building')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    rubberTab === 'tyre_building'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Disc className="w-4 h-4" />
+                  <span>3. Green Tyre Building &amp; WIP</span>
+                </button>
+              )}
+              {isOpsTabAllowed('RUBBER', 'curing') && (
+                <button
+                  type="button"
+                  onClick={() => setRubberTab('curing')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    rubberTab === 'curing'
+                      ? 'bg-red-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>4. Curing &amp; Bladder Lifecycle</span>
+                </button>
+              )}
+              {isOpsTabAllowed('RUBBER', 'uniformity') && (
+                <button
+                  type="button"
+                  onClick={() => setRubberTab('uniformity')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    rubberTab === 'uniformity'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>5. Uniformity &amp; DOT Code</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: COMPOUNDING & MOONEY VISCOSITY */}
-            {rubberTab === 'compounding' && (
+            {rubberTab === 'compounding' && isOpsTabAllowed('RUBBER', 'compounding') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -16987,7 +17250,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: EXTRUSION & CALENDERING */}
-            {rubberTab === 'extrusion' && (
+            {rubberTab === 'extrusion' && isOpsTabAllowed('RUBBER', 'extrusion') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -17079,7 +17342,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: GREEN TYRE BUILDING & WIP */}
-            {rubberTab === 'tyre_building' && (
+            {rubberTab === 'tyre_building' && isOpsTabAllowed('RUBBER', 'tyre_building') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -17167,7 +17430,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: CURING & BLADDER LIFECYCLE */}
-            {rubberTab === 'curing' && (
+            {rubberTab === 'curing' && isOpsTabAllowed('RUBBER', 'curing') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -17256,7 +17519,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: UNIFORMITY & DOT CODE */}
-            {rubberTab === 'uniformity' && (
+            {rubberTab === 'uniformity' && isOpsTabAllowed('RUBBER', 'uniformity') && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -17358,70 +17621,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Glass Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setGlassTab('batch_house')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  glassTab === 'batch_house'
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>1. Batch House &amp; Formulas</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGlassTab('kiln_furnace')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  glassTab === 'kiln_furnace'
-                    ? 'bg-orange-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>2. Kiln &amp; Furnace Melter</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGlassTab('mould_tooling')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  glassTab === 'mould_tooling'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Wrench className="w-4 h-4" />
-                <span>3. Mould &amp; Tooling Life</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGlassTab('thermal_quality')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  glassTab === 'thermal_quality'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>4. Thermal QC &amp; Defect Check</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGlassTab('cullet_recovery')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  glassTab === 'cullet_recovery'
-                    ? 'bg-teal-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Recycle className="w-4 h-4" />
-                <span>5. Cullet Scrap Recovery</span>
-              </button>
+              {isOpsTabAllowed('GLASS', 'batch_house') && (
+                <button
+                  type="button"
+                  onClick={() => setGlassTab('batch_house')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    glassTab === 'batch_house'
+                      ? 'bg-cyan-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>1. Batch House &amp; Formulas</span>
+                </button>
+              )}
+              {isOpsTabAllowed('GLASS', 'kiln_furnace') && (
+                <button
+                  type="button"
+                  onClick={() => setGlassTab('kiln_furnace')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    glassTab === 'kiln_furnace'
+                      ? 'bg-orange-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>2. Kiln &amp; Furnace Melter</span>
+                </button>
+              )}
+              {isOpsTabAllowed('GLASS', 'mould_tooling') && (
+                <button
+                  type="button"
+                  onClick={() => setGlassTab('mould_tooling')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    glassTab === 'mould_tooling'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Wrench className="w-4 h-4" />
+                  <span>3. Mould &amp; Tooling Life</span>
+                </button>
+              )}
+              {isOpsTabAllowed('GLASS', 'thermal_quality') && (
+                <button
+                  type="button"
+                  onClick={() => setGlassTab('thermal_quality')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    glassTab === 'thermal_quality'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>4. Thermal QC &amp; Defect Check</span>
+                </button>
+              )}
+              {isOpsTabAllowed('GLASS', 'cullet_recovery') && (
+                <button
+                  type="button"
+                  onClick={() => setGlassTab('cullet_recovery')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    glassTab === 'cullet_recovery'
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Recycle className="w-4 h-4" />
+                  <span>5. Cullet Scrap Recovery</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: BATCH HOUSE MANAGER */}
-            {glassTab === 'batch_house' && (
+            {glassTab === 'batch_house' && isOpsTabAllowed('GLASS', 'batch_house') && (
               <div className="space-y-4">
                 {/* Silo Levels Live Storage Banner */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -17542,7 +17815,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: KILN & FURNACE MANAGER */}
-            {glassTab === 'kiln_furnace' && (
+            {glassTab === 'kiln_furnace' && isOpsTabAllowed('GLASS', 'kiln_furnace') && (
               <div className="space-y-4">
                 {/* Furnace Telemetry Metrics */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -17645,7 +17918,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: MOULD & TOOLING MANAGER */}
-            {glassTab === 'mould_tooling' && (
+            {glassTab === 'mould_tooling' && isOpsTabAllowed('GLASS', 'mould_tooling') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -17749,7 +18022,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: THERMAL QUALITY IN-CHARGE */}
-            {glassTab === 'thermal_quality' && (
+            {glassTab === 'thermal_quality' && isOpsTabAllowed('GLASS', 'thermal_quality') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -17837,7 +18110,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: CULLET RECOVERY MANAGER */}
-            {glassTab === 'cullet_recovery' && (
+            {glassTab === 'cullet_recovery' && isOpsTabAllowed('GLASS', 'cullet_recovery') && (
               <div className="space-y-4">
                 {/* Environmental Savings Widget */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -17954,58 +18227,66 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Steel Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setSteelTab('weighbridge')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  steelTab === 'weighbridge'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Scale className="w-4 h-4" />
-                <span>1. Weighbridge &amp; Logistics</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSteelTab('metallurgy')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  steelTab === 'metallurgy'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <FlaskConical className="w-4 h-4" />
-                <span>2. Metallurgy Lab &amp; MTC</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSteelTab('jobwork')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  steelTab === 'jobwork'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>3. Subcontracting Job Work</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSteelTab('ehs')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  steelTab === 'ehs'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Flame className="w-4 h-4" />
-                <span>4. EHS &amp; Hot Work Safety</span>
-              </button>
+              {isOpsTabAllowed('STEEL', 'weighbridge') && (
+                <button
+                  type="button"
+                  onClick={() => setSteelTab('weighbridge')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    steelTab === 'weighbridge'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Scale className="w-4 h-4" />
+                  <span>1. Weighbridge &amp; Logistics</span>
+                </button>
+              )}
+              {isOpsTabAllowed('STEEL', 'metallurgy') && (
+                <button
+                  type="button"
+                  onClick={() => setSteelTab('metallurgy')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    steelTab === 'metallurgy'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <FlaskConical className="w-4 h-4" />
+                  <span>2. Metallurgy Lab &amp; MTC</span>
+                </button>
+              )}
+              {isOpsTabAllowed('STEEL', 'jobwork') && (
+                <button
+                  type="button"
+                  onClick={() => setSteelTab('jobwork')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    steelTab === 'jobwork'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>3. Subcontracting Job Work</span>
+                </button>
+              )}
+              {isOpsTabAllowed('STEEL', 'ehs') && (
+                <button
+                  type="button"
+                  onClick={() => setSteelTab('ehs')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    steelTab === 'ehs'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Flame className="w-4 h-4" />
+                  <span>4. EHS &amp; Hot Work Safety</span>
+                </button>
+              )}
             </div>
 
             {/* STEEL WEIGHBRIDGE */}
-            {steelTab === 'weighbridge' && (
+            {steelTab === 'weighbridge' && isOpsTabAllowed('STEEL', 'weighbridge') && (
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
@@ -18060,7 +18341,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* STEEL METALLURGY */}
-            {steelTab === 'metallurgy' && (
+            {steelTab === 'metallurgy' && isOpsTabAllowed('STEEL', 'metallurgy') && (
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
@@ -18112,7 +18393,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* STEEL JOBWORK */}
-            {steelTab === 'jobwork' && (
+            {steelTab === 'jobwork' && isOpsTabAllowed('STEEL', 'jobwork') && (
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <h3 className="text-base font-extrabold">Subcontracting Challans &amp; Conversion Reconciliation</h3>
                 <p className="text-sm text-slate-500">
@@ -18154,7 +18435,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* STEEL EHS */}
-            {steelTab === 'ehs' && (
+            {steelTab === 'ehs' && isOpsTabAllowed('STEEL', 'ehs') && (
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <h3 className="text-base font-extrabold">EHS Workplace Safety &amp; Electronic Hot Work Permits</h3>
                 <p className="text-sm text-slate-500">
@@ -18210,70 +18491,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Chemical Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setChemicalTab('rd_formula')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  chemicalTab === 'rd_formula'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <FlaskConical className="w-4 h-4" />
-                <span>1. R&amp;D Formula &amp; Stoichiometry</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setChemicalTab('ehs_hazmat')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  chemicalTab === 'ehs_hazmat'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <AlertTriangle className="w-4 h-4" />
-                <span>2. EHS Hazmat &amp; Disposal</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setChemicalTab('qa_lab')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  chemicalTab === 'qa_lab'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <FileCheck2 className="w-4 h-4" />
-                <span>3. QA Analytical Lab &amp; CoA</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setChemicalTab('reactor_batch')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  chemicalTab === 'reactor_batch'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Activity className="w-4 h-4" />
-                <span>4. Reactor Cycles &amp; Utilities</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setChemicalTab('dangerous_goods')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  chemicalTab === 'dangerous_goods'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Truck className="w-4 h-4" />
-                <span>5. Dangerous Goods Logistics</span>
-              </button>
+              {isOpsTabAllowed('CHEMICAL', 'rd_formula') && (
+                <button
+                  type="button"
+                  onClick={() => setChemicalTab('rd_formula')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    chemicalTab === 'rd_formula'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <FlaskConical className="w-4 h-4" />
+                  <span>1. R&amp;D Formula &amp; Stoichiometry</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CHEMICAL', 'ehs_hazmat') && (
+                <button
+                  type="button"
+                  onClick={() => setChemicalTab('ehs_hazmat')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    chemicalTab === 'ehs_hazmat'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <AlertTriangle className="w-4 h-4" />
+                  <span>2. EHS Hazmat &amp; Disposal</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CHEMICAL', 'qa_lab') && (
+                <button
+                  type="button"
+                  onClick={() => setChemicalTab('qa_lab')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    chemicalTab === 'qa_lab'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <FileCheck2 className="w-4 h-4" />
+                  <span>3. QA Analytical Lab &amp; CoA</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CHEMICAL', 'reactor_batch') && (
+                <button
+                  type="button"
+                  onClick={() => setChemicalTab('reactor_batch')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    chemicalTab === 'reactor_batch'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>4. Reactor Cycles &amp; Utilities</span>
+                </button>
+              )}
+              {isOpsTabAllowed('CHEMICAL', 'dangerous_goods') && (
+                <button
+                  type="button"
+                  onClick={() => setChemicalTab('dangerous_goods')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    chemicalTab === 'dangerous_goods'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Truck className="w-4 h-4" />
+                  <span>5. Dangerous Goods Logistics</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: R&D FORMULA CHEMIST & STOICHIOMETRY */}
-            {chemicalTab === 'rd_formula' && (
+            {chemicalTab === 'rd_formula' && isOpsTabAllowed('CHEMICAL', 'rd_formula') && (
               <div className="space-y-4">
                 {/* Header & New Formula Trigger */}
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
@@ -18457,7 +18748,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: EHS HAZMAT & DISPOSAL MANIFESTS */}
-            {chemicalTab === 'ehs_hazmat' && (
+            {chemicalTab === 'ehs_hazmat' && isOpsTabAllowed('CHEMICAL', 'ehs_hazmat') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -18564,7 +18855,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: QA ANALYTICAL LAB & CERTIFICATE OF ANALYSIS */}
-            {chemicalTab === 'qa_lab' && (
+            {chemicalTab === 'qa_lab' && isOpsTabAllowed('CHEMICAL', 'qa_lab') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -18677,7 +18968,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: REACTOR BATCH CYCLES & UTILITIES */}
-            {chemicalTab === 'reactor_batch' && (
+            {chemicalTab === 'reactor_batch' && isOpsTabAllowed('CHEMICAL', 'reactor_batch') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -18810,7 +19101,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: DANGEROUS GOODS LOGISTICS & TREMCARDS */}
-            {chemicalTab === 'dangerous_goods' && (
+            {chemicalTab === 'dangerous_goods' && isOpsTabAllowed('CHEMICAL', 'dangerous_goods') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -18928,70 +19219,80 @@ export default function SpecializedOperationsHubPage() {
           <div className="space-y-4">
             {/* Paint Operational Navigation Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <button
-                type="button"
-                onClick={() => setPaintTab('color_shade')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  paintTab === 'color_shade'
-                    ? 'bg-fuchsia-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Palette className="w-4 h-4" />
-                <span>1. Color Lab &amp; Shade Cards</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaintTab('dispersion_mill')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  paintTab === 'dispersion_mill'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>2. Pigment &amp; Resin Dispersion</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaintTab('rheology_qc')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  paintTab === 'rheology_qc'
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <FlaskConical className="w-4 h-4" />
-                <span>3. Rheology QC &amp; CoA Lock</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaintTab('base_tinting')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  paintTab === 'base_tinting'
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Droplet className="w-4 h-4" />
-                <span>4. Base Stocks &amp; Auto-Tinting</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaintTab('packaging_voc')}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                  paintTab === 'packaging_voc'
-                    ? 'bg-rose-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Box className="w-4 h-4" />
-                <span>5. Flammable Packaging &amp; VOC Safety</span>
-              </button>
+              {isOpsTabAllowed('PAINT', 'color_shade') && (
+                <button
+                  type="button"
+                  onClick={() => setPaintTab('color_shade')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    paintTab === 'color_shade'
+                      ? 'bg-fuchsia-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Palette className="w-4 h-4" />
+                  <span>1. Color Lab &amp; Shade Cards</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PAINT', 'dispersion_mill') && (
+                <button
+                  type="button"
+                  onClick={() => setPaintTab('dispersion_mill')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    paintTab === 'dispersion_mill'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>2. Pigment &amp; Resin Dispersion</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PAINT', 'rheology_qc') && (
+                <button
+                  type="button"
+                  onClick={() => setPaintTab('rheology_qc')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    paintTab === 'rheology_qc'
+                      ? 'bg-cyan-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <FlaskConical className="w-4 h-4" />
+                  <span>3. Rheology QC &amp; CoA Lock</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PAINT', 'base_tinting') && (
+                <button
+                  type="button"
+                  onClick={() => setPaintTab('base_tinting')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    paintTab === 'base_tinting'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Droplet className="w-4 h-4" />
+                  <span>4. Base Stocks &amp; Auto-Tinting</span>
+                </button>
+              )}
+              {isOpsTabAllowed('PAINT', 'packaging_voc') && (
+                <button
+                  type="button"
+                  onClick={() => setPaintTab('packaging_voc')}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold transition-all ${
+                    paintTab === 'packaging_voc'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>5. Flammable Packaging &amp; VOC Safety</span>
+                </button>
+              )}
             </div>
 
             {/* TAB 1: COLOR LAB & SHADE CARDS (COLOR_LAB_SHADE_MANAGER) */}
-            {paintTab === 'color_shade' && (
+            {paintTab === 'color_shade' && isOpsTabAllowed('PAINT', 'color_shade') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -20550,7 +20851,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 2: PIGMENT & RESIN DISPERSION GRINDING (PIGMENT_RESIN_DISPERSION_MANAGER) */}
-            {paintTab === 'dispersion_mill' && (
+            {paintTab === 'dispersion_mill' && isOpsTabAllowed('PAINT', 'dispersion_mill') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -20659,7 +20960,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 3: QUALITY RHEOLOGY & STRICT PACKAGING GATE (QUALITY_RHEOLOGY_MANAGER) */}
-            {paintTab === 'rheology_qc' && (
+            {paintTab === 'rheology_qc' && isOpsTabAllowed('PAINT', 'rheology_qc') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -20768,7 +21069,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 4: BULK BASE STOCK & AUTOMATIC TINTING (BASE_STOCK_TINTING_MANAGER) */}
-            {paintTab === 'base_tinting' && (
+            {paintTab === 'base_tinting' && isOpsTabAllowed('PAINT', 'base_tinting') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -20861,7 +21162,7 @@ export default function SpecializedOperationsHubPage() {
             )}
 
             {/* TAB 5: FLAMMABLE PACKAGING & VOC SAFETY (FLAMMABLE_PACKAGING_COMPLIANCE_MANAGER) */}
-            {paintTab === 'packaging_voc' && (
+            {paintTab === 'packaging_voc' && isOpsTabAllowed('PAINT', 'packaging_voc') && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

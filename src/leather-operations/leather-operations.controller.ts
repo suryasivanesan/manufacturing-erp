@@ -22,7 +22,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('leather')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class LeatherOperationsController {
   constructor(private readonly leatherService: LeatherOperationsService) {}
 
@@ -43,6 +42,7 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('wet-blue')
+  @ModuleKey('ops:leather:hide_wetblue')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -58,6 +58,7 @@ export class LeatherOperationsController {
   }
 
   @Post('wet-blue')
+  @ModuleKey('ops:leather:hide_wetblue')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -78,6 +79,7 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('crust')
+  @ModuleKey('ops:leather:retanning_dyeing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -93,6 +95,7 @@ export class LeatherOperationsController {
   }
 
   @Post('crust')
+  @ModuleKey('ops:leather:retanning_dyeing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -113,6 +116,7 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('splitting')
+  @ModuleKey('ops:leather:splitting_shaving')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -128,6 +132,7 @@ export class LeatherOperationsController {
   }
 
   @Post('splitting')
+  @ModuleKey('ops:leather:splitting_shaving')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -148,6 +153,7 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('finishing')
+  @ModuleKey('ops:leather:finishing_embossing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -161,6 +167,7 @@ export class LeatherOperationsController {
   }
 
   @Post('finishing')
+  @ModuleKey('ops:leather:finishing_embossing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -181,6 +188,7 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('qc-area')
+  @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -196,6 +204,7 @@ export class LeatherOperationsController {
   }
 
   @Post('qc-area')
+  @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -212,6 +221,7 @@ export class LeatherOperationsController {
   }
 
   @Patch('qc-area/:id/certify')
+  @ModuleKey('ops:leather:area_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -232,6 +242,13 @@ export class LeatherOperationsController {
   // =========================================================================
 
   @Get('audit/export')
+  @ModuleKey(
+    'ops:leather:hide_wetblue',
+    'ops:leather:retanning_dyeing',
+    'ops:leather:splitting_shaving',
+    'ops:leather:finishing_embossing',
+    'ops:leather:area_qc',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('pipes-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class PipesOperationsController {
   constructor(private readonly pipesService: PipesOperationsService) {}
 
@@ -35,6 +34,7 @@ export class PipesOperationsController {
 
   @Post('extrusion')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:pipes:extrusion_line')
   @Roles(
     Role.EXTRUSION_LINE_OPERATIONS_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -51,6 +51,7 @@ export class PipesOperationsController {
   }
 
   @Get('extrusion')
+  @ModuleKey('ops:pipes:extrusion_line')
   @Roles(
     Role.EXTRUSION_LINE_OPERATIONS_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -70,6 +71,7 @@ export class PipesOperationsController {
 
   @Post('ultrasonic')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:pipes:ultrasonic_qc')
   @Roles(
     Role.WALL_THICKNESS_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -86,6 +88,7 @@ export class PipesOperationsController {
   }
 
   @Get('ultrasonic')
+  @ModuleKey('ops:pipes:ultrasonic_qc')
   @Roles(
     Role.WALL_THICKNESS_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -100,6 +103,7 @@ export class PipesOperationsController {
   }
 
   @Patch('ultrasonic/:id/gate')
+  @ModuleKey('ops:pipes:ultrasonic_qc')
   @Roles(
     Role.WALL_THICKNESS_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -126,6 +130,7 @@ export class PipesOperationsController {
 
   @Post('hydrostatic')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:pipes:hydrostatic_burst')
   @Roles(
     Role.HYDROSTATIC_BURST_TESTING_MANAGER,
     Role.QUALITY_MANAGER,
@@ -142,6 +147,7 @@ export class PipesOperationsController {
   }
 
   @Get('hydrostatic')
+  @ModuleKey('ops:pipes:hydrostatic_burst')
   @Roles(
     Role.HYDROSTATIC_BURST_TESTING_MANAGER,
     Role.QUALITY_MANAGER,
@@ -161,6 +167,7 @@ export class PipesOperationsController {
 
   @Post('belling')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:pipes:belling_socket')
   @Roles(
     Role.SOCKETING_BELLING_JOINTING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -177,6 +184,7 @@ export class PipesOperationsController {
   }
 
   @Get('belling')
+  @ModuleKey('ops:pipes:belling_socket')
   @Roles(
     Role.SOCKETING_BELLING_JOINTING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -196,6 +204,7 @@ export class PipesOperationsController {
 
   @Post('dry-blend')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:pipes:dry_blend')
   @Roles(
     Role.PVC_DRY_BLEND_REGRIND_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -212,6 +221,7 @@ export class PipesOperationsController {
   }
 
   @Get('dry-blend')
+  @ModuleKey('ops:pipes:dry_blend')
   @Roles(
     Role.PVC_DRY_BLEND_REGRIND_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -230,6 +240,13 @@ export class PipesOperationsController {
   // =========================================================================
 
   @Get('telemetry')
+  @ModuleKey(
+    'ops:pipes:extrusion_line',
+    'ops:pipes:ultrasonic_qc',
+    'ops:pipes:hydrostatic_burst',
+    'ops:pipes:belling_socket',
+    'ops:pipes:dry_blend',
+  )
   @Roles(
     Role.EXTRUSION_LINE_OPERATIONS_MANAGER,
     Role.WALL_THICKNESS_QUALITY_INCHARGE,

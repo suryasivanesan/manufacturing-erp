@@ -24,7 +24,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('rubber-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class RubberOperationsController {
   constructor(private readonly rubberService: RubberOperationsService) {}
 
@@ -34,6 +33,7 @@ export class RubberOperationsController {
 
   @Post('compounding')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:rubber:compounding')
   @Roles(
     Role.RUBBER_COMPOUNDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -50,6 +50,7 @@ export class RubberOperationsController {
   }
 
   @Get('compounding')
+  @ModuleKey('ops:rubber:compounding')
   @Roles(
     Role.RUBBER_COMPOUNDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -64,6 +65,7 @@ export class RubberOperationsController {
   }
 
   @Get('compounding/:id')
+  @ModuleKey('ops:rubber:compounding')
   @Roles(
     Role.RUBBER_COMPOUNDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -81,6 +83,7 @@ export class RubberOperationsController {
 
   @Post('extrusion')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:rubber:extrusion')
   @Roles(
     Role.EXTRUSION_CALENDERING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -97,6 +100,7 @@ export class RubberOperationsController {
   }
 
   @Get('extrusion')
+  @ModuleKey('ops:rubber:extrusion')
   @Roles(
     Role.EXTRUSION_CALENDERING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -111,6 +115,7 @@ export class RubberOperationsController {
   }
 
   @Get('extrusion/:id')
+  @ModuleKey('ops:rubber:extrusion')
   @Roles(
     Role.EXTRUSION_CALENDERING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -128,6 +133,7 @@ export class RubberOperationsController {
 
   @Post('tyre-building')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:rubber:tyre_building')
   @Roles(
     Role.TYRE_BUILDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -144,6 +150,7 @@ export class RubberOperationsController {
   }
 
   @Get('tyre-building')
+  @ModuleKey('ops:rubber:tyre_building')
   @Roles(
     Role.TYRE_BUILDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -158,6 +165,7 @@ export class RubberOperationsController {
   }
 
   @Get('tyre-building/:id')
+  @ModuleKey('ops:rubber:tyre_building')
   @Roles(
     Role.TYRE_BUILDING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -175,6 +183,7 @@ export class RubberOperationsController {
 
   @Post('curing')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:rubber:curing')
   @Roles(
     Role.CURING_VULCANIZATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -191,6 +200,7 @@ export class RubberOperationsController {
   }
 
   @Get('curing')
+  @ModuleKey('ops:rubber:curing')
   @Roles(
     Role.CURING_VULCANIZATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -205,6 +215,7 @@ export class RubberOperationsController {
   }
 
   @Get('curing/:id')
+  @ModuleKey('ops:rubber:curing')
   @Roles(
     Role.CURING_VULCANIZATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -222,6 +233,7 @@ export class RubberOperationsController {
 
   @Post('testing')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:rubber:uniformity')
   @Roles(
     Role.TYRE_TESTING_UNIFORMITY_MANAGER,
     Role.QUALITY_MANAGER,
@@ -238,6 +250,7 @@ export class RubberOperationsController {
   }
 
   @Get('testing')
+  @ModuleKey('ops:rubber:uniformity')
   @Roles(
     Role.TYRE_TESTING_UNIFORMITY_MANAGER,
     Role.QUALITY_MANAGER,
@@ -252,6 +265,7 @@ export class RubberOperationsController {
   }
 
   @Get('testing/:id')
+  @ModuleKey('ops:rubber:uniformity')
   @Roles(
     Role.TYRE_TESTING_UNIFORMITY_MANAGER,
     Role.QUALITY_MANAGER,

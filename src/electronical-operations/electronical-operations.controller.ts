@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('electronical-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class ElectronicalOperationsController {
   constructor(private readonly electronicalService: ElectronicalOperationsService) {}
 
@@ -35,6 +34,7 @@ export class ElectronicalOperationsController {
 
   @Post('smt-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electronical:smt_assembly')
   @Roles(
     Role.SMT_PCB_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -51,6 +51,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('smt-logs')
+  @ModuleKey('ops:electronical:smt_assembly')
   @Roles(
     Role.SMT_PCB_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -64,6 +65,7 @@ export class ElectronicalOperationsController {
   }
 
   @Patch('smt-logs/:id/status')
+  @ModuleKey('ops:electronical:smt_assembly')
   @Roles(
     Role.SMT_PCB_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -86,6 +88,7 @@ export class ElectronicalOperationsController {
 
   @Post('testing-records')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electronical:electrical_testing')
   @Roles(
     Role.ELECTRICAL_TESTING_CALIBRATION_MANAGER,
     Role.QUALITY_MANAGER,
@@ -102,6 +105,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('testing-records')
+  @ModuleKey('ops:electronical:electrical_testing')
   @Roles(
     Role.ELECTRICAL_TESTING_CALIBRATION_MANAGER,
     Role.QUALITY_MANAGER,
@@ -115,6 +119,7 @@ export class ElectronicalOperationsController {
   }
 
   @Patch('testing-records/:id/certify')
+  @ModuleKey('ops:electronical:electrical_testing')
   @Roles(
     Role.ELECTRICAL_TESTING_CALIBRATION_MANAGER,
     Role.QUALITY_MANAGER,
@@ -132,6 +137,7 @@ export class ElectronicalOperationsController {
 
   @Post('flashing-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electronical:firmware_flashing')
   @Roles(
     Role.FIRMWARE_FLASHING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -148,6 +154,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('flashing-logs')
+  @ModuleKey('ops:electronical:firmware_flashing')
   @Roles(
     Role.FIRMWARE_FLASHING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -161,6 +168,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('flashing-logs/verify/:deviceSerialNumber')
+  @ModuleKey('ops:electronical:firmware_flashing')
   @Roles(
     Role.FIRMWARE_FLASHING_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -182,6 +190,7 @@ export class ElectronicalOperationsController {
 
   @Post('ebom-records')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electronical:ebom_lifecycle')
   @Roles(
     Role.COMPONENT_OBSOLESCENCE_EBOM_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -199,6 +208,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('ebom-records')
+  @ModuleKey('ops:electronical:ebom_lifecycle')
   @Roles(
     Role.COMPONENT_OBSOLESCENCE_EBOM_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -213,6 +223,7 @@ export class ElectronicalOperationsController {
   }
 
   @Patch('ebom-records/:id/approve-substitute')
+  @ModuleKey('ops:electronical:ebom_lifecycle')
   @Roles(
     Role.COMPONENT_OBSOLESCENCE_EBOM_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -241,6 +252,7 @@ export class ElectronicalOperationsController {
 
   @Post('esd-audits')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electronical:esd_cleanroom')
   @Roles(
     Role.ESD_CLEANROOM_COMPLIANCE_MANAGER,
     Role.EHS_SAFETY_MANAGER,
@@ -258,6 +270,7 @@ export class ElectronicalOperationsController {
   }
 
   @Get('esd-audits')
+  @ModuleKey('ops:electronical:esd_cleanroom')
   @Roles(
     Role.ESD_CLEANROOM_COMPLIANCE_MANAGER,
     Role.EHS_SAFETY_MANAGER,
@@ -271,6 +284,7 @@ export class ElectronicalOperationsController {
   }
 
   @Patch('esd-audits/:id/status')
+  @ModuleKey('ops:electronical:esd_cleanroom')
   @Roles(
     Role.ESD_CLEANROOM_COMPLIANCE_MANAGER,
     Role.EHS_SAFETY_MANAGER,

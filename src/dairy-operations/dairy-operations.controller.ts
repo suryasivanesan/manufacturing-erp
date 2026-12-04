@@ -20,7 +20,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('dairy')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class DairyOperationsController {
   constructor(private readonly dairyService: DairyOperationsService) {}
 
@@ -41,6 +40,13 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('summary')
+  @ModuleKey(
+    'ops:dairy:milk_reception',
+    'ops:dairy:pasteurization',
+    'ops:dairy:fermentation',
+    'ops:dairy:dairy_qa_mbrt',
+    'ops:dairy:cold_chain',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -66,6 +72,7 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('milk-collection')
+  @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -81,6 +88,7 @@ export class DairyOperationsController {
   }
 
   @Post('milk-collection')
+  @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -94,6 +102,7 @@ export class DairyOperationsController {
   }
 
   @Get('milk-collection/:id')
+  @ModuleKey('ops:dairy:milk_reception')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -113,6 +122,7 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('pasteurization')
+  @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -126,6 +136,7 @@ export class DairyOperationsController {
   }
 
   @Post('pasteurization')
+  @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -139,6 +150,7 @@ export class DairyOperationsController {
   }
 
   @Get('pasteurization/:id')
+  @ModuleKey('ops:dairy:pasteurization')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -156,6 +168,7 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('fermentation')
+  @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -169,6 +182,7 @@ export class DairyOperationsController {
   }
 
   @Post('fermentation')
+  @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -182,6 +196,7 @@ export class DairyOperationsController {
   }
 
   @Get('fermentation/:id')
+  @ModuleKey('ops:dairy:fermentation')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -199,6 +214,7 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('qa-mbrt')
+  @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -212,6 +228,7 @@ export class DairyOperationsController {
   }
 
   @Post('qa-mbrt')
+  @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -225,6 +242,7 @@ export class DairyOperationsController {
   }
 
   @Get('qa-mbrt/:id')
+  @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -238,6 +256,7 @@ export class DairyOperationsController {
   }
 
   @Post('qa-mbrt/:id/certify')
+  @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -251,6 +270,7 @@ export class DairyOperationsController {
   }
 
   @Post('qa-mbrt/:id/toggle-packaging-gate')
+  @ModuleKey('ops:dairy:dairy_qa_mbrt')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -268,6 +288,7 @@ export class DairyOperationsController {
   // =========================================================================
 
   @Get('cold-chain')
+  @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -281,6 +302,7 @@ export class DairyOperationsController {
   }
 
   @Post('cold-chain')
+  @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -294,6 +316,7 @@ export class DairyOperationsController {
   }
 
   @Get('cold-chain/:id')
+  @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -307,6 +330,7 @@ export class DairyOperationsController {
   }
 
   @Post('cold-chain/:id/toggle-dispatch-block')
+  @ModuleKey('ops:dairy:cold_chain')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

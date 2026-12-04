@@ -22,7 +22,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('jewellery')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class JewelleryOperationsController {
   constructor(private readonly jewelleryService: JewelleryOperationsService) {}
 
@@ -43,6 +42,7 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('vault')
+  @ModuleKey('ops:jewellery:bullion_vault')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -58,6 +58,7 @@ export class JewelleryOperationsController {
   }
 
   @Post('vault')
+  @ModuleKey('ops:jewellery:bullion_vault')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -77,6 +78,7 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('cad-cam')
+  @ModuleKey('ops:jewellery:cad_cam')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -90,6 +92,7 @@ export class JewelleryOperationsController {
   }
 
   @Post('cad-cam')
+  @ModuleKey('ops:jewellery:cad_cam')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -107,6 +110,7 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('casting')
+  @ModuleKey('ops:jewellery:casting_melting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -120,6 +124,7 @@ export class JewelleryOperationsController {
   }
 
   @Post('casting')
+  @ModuleKey('ops:jewellery:casting_melting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -137,6 +142,7 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('karigar')
+  @ModuleKey('ops:jewellery:karigar_jobwork')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -151,6 +157,7 @@ export class JewelleryOperationsController {
   }
 
   @Post('karigar')
+  @ModuleKey('ops:jewellery:karigar_jobwork')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -168,6 +175,7 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('hallmarking-qc')
+  @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -181,6 +189,7 @@ export class JewelleryOperationsController {
   }
 
   @Post('hallmarking-qc')
+  @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -194,6 +203,7 @@ export class JewelleryOperationsController {
   }
 
   @Patch('hallmarking-qc/:id/certify')
+  @ModuleKey('ops:jewellery:hallmarking_qc')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -211,6 +221,13 @@ export class JewelleryOperationsController {
   // =========================================================================
 
   @Get('audit/export')
+  @ModuleKey(
+    'ops:jewellery:bullion_vault',
+    'ops:jewellery:cad_cam',
+    'ops:jewellery:casting_melting',
+    'ops:jewellery:karigar_jobwork',
+    'ops:jewellery:hallmarking_qc',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

@@ -22,7 +22,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('textiles')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class TextilesOperationsController {
   constructor(private readonly textilesService: TextilesOperationsService) {}
 
@@ -43,6 +42,7 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('spinning')
+  @ModuleKey('ops:textiles:spinning_yarn')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -56,6 +56,7 @@ export class TextilesOperationsController {
   }
 
   @Post('spinning')
+  @ModuleKey('ops:textiles:spinning_yarn')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -73,6 +74,7 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('weaving')
+  @ModuleKey('ops:textiles:weaving_knitting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -87,6 +89,7 @@ export class TextilesOperationsController {
   }
 
   @Post('weaving')
+  @ModuleKey('ops:textiles:weaving_knitting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -104,6 +107,7 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('dyeing')
+  @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -117,6 +121,7 @@ export class TextilesOperationsController {
   }
 
   @Post('dyeing')
+  @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -130,6 +135,7 @@ export class TextilesOperationsController {
   }
 
   @Patch('dyeing/:id/approve-shade')
+  @ModuleKey('ops:textiles:dyeing_process')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -147,6 +153,7 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('garmenting')
+  @ModuleKey('ops:textiles:garmenting_finishing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -161,6 +168,7 @@ export class TextilesOperationsController {
   }
 
   @Post('garmenting')
+  @ModuleKey('ops:textiles:garmenting_finishing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -178,6 +186,7 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('quality-inspections')
+  @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -191,6 +200,7 @@ export class TextilesOperationsController {
   }
 
   @Post('quality-inspections')
+  @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -204,6 +214,7 @@ export class TextilesOperationsController {
   }
 
   @Patch('quality-inspections/:id/certify')
+  @ModuleKey('ops:textiles:fabric_quality')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -221,6 +232,13 @@ export class TextilesOperationsController {
   // =========================================================================
 
   @Get('export/audit')
+  @ModuleKey(
+    'ops:textiles:spinning_yarn',
+    'ops:textiles:weaving_knitting',
+    'ops:textiles:dyeing_process',
+    'ops:textiles:garmenting_finishing',
+    'ops:textiles:fabric_quality',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

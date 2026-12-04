@@ -1,7 +1,6 @@
-export type ErpModuleKey =
+export type CoreErpModuleKey =
   | 'dashboard'
   | 'users'
-  | 'roles'
   | 'super-admin'
   | 'executive'
   | 'quality'
@@ -13,14 +12,140 @@ export type ErpModuleKey =
   | 'logistics'
   | 'gate-security';
 
+export type SpecializedSectorKey =
+  | 'STEEL'
+  | 'GLASS'
+  | 'CHEMICAL'
+  | 'PAINT'
+  | 'RUBBER'
+  | 'PIPES'
+  | 'AUTOMOBILE'
+  | 'ELECTRONICAL'
+  | 'ELECTRIC_EQUIPMENT'
+  | 'CABLE_WIRE'
+  | 'TEXTILES'
+  | 'JEWELLERY'
+  | 'LEATHER'
+  | 'FURNITURE'
+  | 'DAIRY';
+
+export type SpecializedOpsModuleKey =
+  | 'ops:steel:weighbridge'
+  | 'ops:steel:metallurgy'
+  | 'ops:steel:jobwork'
+  | 'ops:steel:ehs'
+  | 'ops:glass:batch_house'
+  | 'ops:glass:kiln_furnace'
+  | 'ops:glass:mould_tooling'
+  | 'ops:glass:thermal_quality'
+  | 'ops:glass:cullet_recovery'
+  | 'ops:chemical:rd_formula'
+  | 'ops:chemical:ehs_hazmat'
+  | 'ops:chemical:qa_lab'
+  | 'ops:chemical:reactor_batch'
+  | 'ops:chemical:dangerous_goods'
+  | 'ops:paint:color_shade'
+  | 'ops:paint:dispersion_mill'
+  | 'ops:paint:rheology_qc'
+  | 'ops:paint:base_tinting'
+  | 'ops:paint:packaging_voc'
+  | 'ops:rubber:compounding'
+  | 'ops:rubber:extrusion'
+  | 'ops:rubber:tyre_building'
+  | 'ops:rubber:curing'
+  | 'ops:rubber:uniformity'
+  | 'ops:pipes:extrusion_line'
+  | 'ops:pipes:ultrasonic_qc'
+  | 'ops:pipes:hydrostatic_burst'
+  | 'ops:pipes:belling_socket'
+  | 'ops:pipes:dry_blend'
+  | 'ops:automobile:kanban_jis'
+  | 'ops:automobile:press_biw'
+  | 'ops:automobile:tcf_assembly'
+  | 'ops:automobile:ed_paint_shop'
+  | 'ops:automobile:eol_vin'
+  | 'ops:electronical:smt_assembly'
+  | 'ops:electronical:electrical_testing'
+  | 'ops:electronical:firmware_flashing'
+  | 'ops:electronical:ebom_lifecycle'
+  | 'ops:electronical:esd_cleanroom'
+  | 'ops:electric_equipment:coil_winding'
+  | 'ops:electric_equipment:core_lamination'
+  | 'ops:electric_equipment:vpi_insulation'
+  | 'ops:electric_equipment:hv_testing'
+  | 'ops:electric_equipment:busbar_enclosure'
+  | 'ops:cable_wire:wire_drawing'
+  | 'ops:cable_wire:bunching_stranding'
+  | 'ops:cable_wire:insulation_sheathing'
+  | 'ops:cable_wire:armouring_bedding'
+  | 'ops:cable_wire:spark_testing'
+  | 'ops:textiles:spinning_yarn'
+  | 'ops:textiles:weaving_knitting'
+  | 'ops:textiles:dyeing_process'
+  | 'ops:textiles:garmenting_finishing'
+  | 'ops:textiles:fabric_quality'
+  | 'ops:jewellery:bullion_vault'
+  | 'ops:jewellery:cad_cam'
+  | 'ops:jewellery:casting_melting'
+  | 'ops:jewellery:karigar_jobwork'
+  | 'ops:jewellery:hallmarking_qc'
+  | 'ops:leather:hide_wetblue'
+  | 'ops:leather:retanning_dyeing'
+  | 'ops:leather:splitting_shaving'
+  | 'ops:leather:finishing_embossing'
+  | 'ops:leather:area_qc'
+  | 'ops:furniture:kiln_drying'
+  | 'ops:furniture:cnc_nesting'
+  | 'ops:furniture:upholstery_foam'
+  | 'ops:furniture:sanding_finishing'
+  | 'ops:furniture:kd_packaging'
+  | 'ops:dairy:milk_reception'
+  | 'ops:dairy:pasteurization'
+  | 'ops:dairy:fermentation'
+  | 'ops:dairy:dairy_qa_mbrt'
+  | 'ops:dairy:cold_chain';
+
+export type ErpModuleKey = CoreErpModuleKey | SpecializedOpsModuleKey;
+
 export interface ErpModuleMeta {
   key: ErpModuleKey;
   label: string;
   shortLabel: string;
   route: string;
-  section: 'Core Administration' | 'Department Operations';
+  section: 'Core Administration' | 'Department Operations' | 'Specialized Operations Hub';
   description: string;
 }
+
+export interface SpecializedOpsModuleMeta {
+  key: SpecializedOpsModuleKey;
+  sector: SpecializedSectorKey;
+  sectorLabel: string;
+  tabKey: string;
+  role: string;
+  associatedDepartment: 'PRODUCTION' | 'QUALITY' | 'INVENTORY' | 'SECURITY' | 'PACKING' | 'MACHINE_MAINTENANCE';
+  label: string;
+  shortLabel: string;
+  route: string;
+  description: string;
+}
+
+export const SECTOR_LABELS: Record<SpecializedSectorKey, string> = {
+  STEEL: 'Steel & Heavy Metals',
+  GLASS: 'Glass & Ceramic',
+  CHEMICAL: 'Process & Chemical',
+  PAINT: 'Paint & Coatings',
+  RUBBER: 'Rubber & Tyre',
+  PIPES: 'Pipes & Polymer Tubes',
+  AUTOMOBILE: 'Automobiles',
+  ELECTRONICAL: 'Electronical',
+  ELECTRIC_EQUIPMENT: 'Electric Equipment',
+  CABLE_WIRE: 'Cable & Wire',
+  TEXTILES: 'Textiles & Garmenting',
+  JEWELLERY: 'Jewellery & Precious Metals',
+  LEATHER: 'Leather & Tannery',
+  FURNITURE: 'Furniture & Wood',
+  DAIRY: 'Dairy Products',
+};
 
 export const ERP_MODULES: ErpModuleMeta[] = [
   {
@@ -38,14 +163,6 @@ export const ERP_MODULES: ErpModuleMeta[] = [
     route: '/dashboard/users',
     section: 'Core Administration',
     description: 'Employee directory, onboarding, and role assignment',
-  },
-  {
-    key: 'roles',
-    label: 'Specialized Operations',
-    shortLabel: 'Ops Hub',
-    route: '/dashboard/roles',
-    section: 'Core Administration',
-    description: 'Sector-specific shop floor & manufacturing workflows',
   },
   {
     key: 'super-admin',
@@ -129,7 +246,875 @@ export const ERP_MODULES: ErpModuleMeta[] = [
   },
 ];
 
-export const ALL_ERP_MODULE_KEYS: ErpModuleKey[] = ERP_MODULES.map((m) => m.key);
+const RAW_SPECIALIZED_OPS: Array<Omit<SpecializedOpsModuleMeta, 'route'>> = [
+  // 1. STEEL
+  {
+    key: 'ops:steel:weighbridge',
+    sector: 'STEEL',
+    sectorLabel: 'Steel & Heavy Metals',
+    tabKey: 'weighbridge',
+    role: 'WEIGHBRIDGE_LOGISTICS_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'Weighbridge & Logistics',
+    shortLabel: 'Weighbridge',
+    description: 'Electronic weighbridge tare/gross weight slips and truck approvals',
+  },
+  {
+    key: 'ops:steel:metallurgy',
+    sector: 'STEEL',
+    sectorLabel: 'Steel & Heavy Metals',
+    tabKey: 'metallurgy',
+    role: 'METALLURGY_LAB_INCHARGE',
+    associatedDepartment: 'QUALITY',
+    label: 'Metallurgy Lab & MTC',
+    shortLabel: 'Metallurgy',
+    description: 'Spectrometer heat tests and Material Test Certificate (MTC) sign-off',
+  },
+  {
+    key: 'ops:steel:jobwork',
+    sector: 'STEEL',
+    sectorLabel: 'Steel & Heavy Metals',
+    tabKey: 'jobwork',
+    role: 'SUBCONTRACTING_JOBWORK_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Subcontracting & Job Work',
+    shortLabel: 'Job Work',
+    description: 'Job-work challans, external processing & scrap loss reconciliation',
+  },
+  {
+    key: 'ops:steel:ehs',
+    sector: 'STEEL',
+    sectorLabel: 'Steel & Heavy Metals',
+    tabKey: 'ehs',
+    role: 'EHS_SAFETY_MANAGER',
+    associatedDepartment: 'SECURITY',
+    label: 'EHS & Safety Permits',
+    shortLabel: 'EHS Safety',
+    description: 'Shop-floor safety incidents and electronic Hot Work Permits',
+  },
+
+  // 2. GLASS
+  {
+    key: 'ops:glass:batch_house',
+    sector: 'GLASS',
+    sectorLabel: 'Glass & Ceramic',
+    tabKey: 'batch_house',
+    role: 'BATCH_HOUSE_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Batch House & Silos',
+    shortLabel: 'Batch House',
+    description: 'Glass raw mix recipes, hopper dosing & silo levels',
+  },
+  {
+    key: 'ops:glass:kiln_furnace',
+    sector: 'GLASS',
+    sectorLabel: 'Glass & Ceramic',
+    tabKey: 'kiln_furnace',
+    role: 'KILN_FURNACE_MANAGER',
+    associatedDepartment: 'MACHINE_MAINTENANCE',
+    label: 'Kiln & Furnace Operations',
+    shortLabel: 'Kiln Furnace',
+    description: 'Melting/annealing furnace telemetry and gas consumption per ton',
+  },
+  {
+    key: 'ops:glass:mould_tooling',
+    sector: 'GLASS',
+    sectorLabel: 'Glass & Ceramic',
+    tabKey: 'mould_tooling',
+    role: 'MOULD_TOOLING_MANAGER',
+    associatedDepartment: 'MACHINE_MAINTENANCE',
+    label: 'Mould & Tooling Shop',
+    shortLabel: 'Mould Tooling',
+    description: 'Mould shot lifecycle, cavity polishing & refurbishment',
+  },
+  {
+    key: 'ops:glass:thermal_quality',
+    sector: 'GLASS',
+    sectorLabel: 'Glass & Ceramic',
+    tabKey: 'thermal_quality',
+    role: 'THERMAL_QUALITY_INCHARGE',
+    associatedDepartment: 'QUALITY',
+    label: 'Thermal Quality QC',
+    shortLabel: 'Thermal QC',
+    description: 'Optical defect inspection, thermal shock & polarimeter checks',
+  },
+  {
+    key: 'ops:glass:cullet_recovery',
+    sector: 'GLASS',
+    sectorLabel: 'Glass & Ceramic',
+    tabKey: 'cullet_recovery',
+    role: 'CULLET_RECOVERY_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Cullet Recovery',
+    shortLabel: 'Cullet Recov',
+    description: 'Hot/cold rejection cullet recycling and mass balance',
+  },
+
+  // 3. CHEMICAL
+  {
+    key: 'ops:chemical:rd_formula',
+    sector: 'CHEMICAL',
+    sectorLabel: 'Process & Chemical',
+    tabKey: 'rd_formula',
+    role: 'RD_FORMULA_CHEMIST_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'R&D Formula & Stoichiometry',
+    shortLabel: 'R&D Formula',
+    description: 'Chemical formulation master, theoretical yield & SDS',
+  },
+  {
+    key: 'ops:chemical:ehs_hazmat',
+    sector: 'CHEMICAL',
+    sectorLabel: 'Process & Chemical',
+    tabKey: 'ehs_hazmat',
+    role: 'EHS_HAZMAT_MANAGER',
+    associatedDepartment: 'SECURITY',
+    label: 'EHS & Hazmat Safety',
+    shortLabel: 'EHS Hazmat',
+    description: 'Hazardous waste manifests, PPE compliance & permits',
+  },
+  {
+    key: 'ops:chemical:qa_lab',
+    sector: 'CHEMICAL',
+    sectorLabel: 'Process & Chemical',
+    tabKey: 'qa_lab',
+    role: 'QA_ANALYTICAL_LAB_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'QA Analytical Lab & CoA',
+    shortLabel: 'QA Lab',
+    description: 'Assay purity tests, dispatch gate locks & Certificate of Analysis',
+  },
+  {
+    key: 'ops:chemical:reactor_batch',
+    sector: 'CHEMICAL',
+    sectorLabel: 'Process & Chemical',
+    tabKey: 'reactor_batch',
+    role: 'REACTOR_BATCH_PRODUCTION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Reactor Batch Cycles',
+    shortLabel: 'Reactor',
+    description: '7-stage batch reactor progression and utility duty logs',
+  },
+  {
+    key: 'ops:chemical:dangerous_goods',
+    sector: 'CHEMICAL',
+    sectorLabel: 'Process & Chemical',
+    tabKey: 'dangerous_goods',
+    role: 'HAZARDOUS_LOGISTICS_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'Dangerous Goods Logistics',
+    shortLabel: 'Hazmat Log',
+    description: 'UN numbers, Tremcard issuance & Hazmat transit permits',
+  },
+
+  // 4. PAINT
+  {
+    key: 'ops:paint:color_shade',
+    sector: 'PAINT',
+    sectorLabel: 'Paint & Coatings',
+    tabKey: 'color_shade',
+    role: 'COLOR_LAB_SHADE_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Color Lab & Shade Master',
+    shortLabel: 'Color Lab',
+    description: 'CIELAB Delta E evaluation and master shade card approvals',
+  },
+  {
+    key: 'ops:paint:dispersion_mill',
+    sector: 'PAINT',
+    sectorLabel: 'Paint & Coatings',
+    tabKey: 'dispersion_mill',
+    role: 'PIGMENT_RESIN_DISPERSION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Pigment & Resin Dispersion',
+    shortLabel: 'Dispersion',
+    description: 'Bead/sand mill grinding batches & loading sequence telemetry',
+  },
+  {
+    key: 'ops:paint:rheology_qc',
+    sector: 'PAINT',
+    sectorLabel: 'Paint & Coatings',
+    tabKey: 'rheology_qc',
+    role: 'QUALITY_RHEOLOGY_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Quality & Rheology Lab',
+    shortLabel: 'Rheology QC',
+    description: 'Krebs viscosity, Hegman fineness & paint batch CoA release',
+  },
+  {
+    key: 'ops:paint:base_tinting',
+    sector: 'PAINT',
+    sectorLabel: 'Paint & Coatings',
+    tabKey: 'base_tinting',
+    role: 'BASE_STOCK_TINTING_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'Base Stock & Tinting',
+    shortLabel: 'Base Tinting',
+    description: 'Bulk base tanks & automated colorant dispenser reconciliation',
+  },
+  {
+    key: 'ops:paint:packaging_voc',
+    sector: 'PAINT',
+    sectorLabel: 'Paint & Coatings',
+    tabKey: 'packaging_voc',
+    role: 'FLAMMABLE_PACKAGING_COMPLIANCE_MANAGER',
+    associatedDepartment: 'PACKING',
+    label: 'Flammable Packaging & VOC',
+    shortLabel: 'Paint Pack',
+    description: 'Canning compliance, static grounding & VOC checks',
+  },
+
+  // 5. RUBBER
+  {
+    key: 'ops:rubber:compounding',
+    sector: 'RUBBER',
+    sectorLabel: 'Rubber & Tyre',
+    tabKey: 'compounding',
+    role: 'RUBBER_COMPOUNDING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Rubber Compounding',
+    shortLabel: 'Compounding',
+    description: 'Banbury mixing, Mooney viscosity & carbon black dispersion',
+  },
+  {
+    key: 'ops:rubber:extrusion',
+    sector: 'RUBBER',
+    sectorLabel: 'Rubber & Tyre',
+    tabKey: 'extrusion',
+    role: 'EXTRUSION_CALENDERING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Extrusion & Calendering',
+    shortLabel: 'Extrusion',
+    description: 'Tread/sidewall extrusion dies & steel cord calender tension',
+  },
+  {
+    key: 'ops:rubber:tyre_building',
+    sector: 'RUBBER',
+    sectorLabel: 'Rubber & Tyre',
+    tabKey: 'tyre_building',
+    role: 'TYRE_BUILDING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Green Tyre Building',
+    shortLabel: 'Tyre Build',
+    description: 'Carcass, belt & tread assembly WIP and BOM traceability',
+  },
+  {
+    key: 'ops:rubber:curing',
+    sector: 'RUBBER',
+    sectorLabel: 'Rubber & Tyre',
+    tabKey: 'curing',
+    role: 'CURING_VULCANIZATION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Curing & Vulcanization',
+    shortLabel: 'Curing Press',
+    description: 'Press temperature/pressure PLC logs & bladder shot life',
+  },
+  {
+    key: 'ops:rubber:uniformity',
+    sector: 'RUBBER',
+    sectorLabel: 'Rubber & Tyre',
+    tabKey: 'uniformity',
+    role: 'TYRE_TESTING_UNIFORMITY_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Tyre Testing & Uniformity',
+    shortLabel: 'Tyre QC',
+    description: 'Dynamic balance, RFV/LFV uniformity & DOT serialization',
+  },
+
+  // 6. PIPES
+  {
+    key: 'ops:pipes:extrusion_line',
+    sector: 'PIPES',
+    sectorLabel: 'Pipes & Polymer Tubes',
+    tabKey: 'extrusion_line',
+    role: 'EXTRUSION_LINE_OPERATIONS_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Extrusion Line Operations',
+    shortLabel: 'Pipe Extrusion',
+    description: 'Multi-zone barrel temp, screw RPM & haul-off telemetry',
+  },
+  {
+    key: 'ops:pipes:ultrasonic_qc',
+    sector: 'PIPES',
+    sectorLabel: 'Pipes & Polymer Tubes',
+    tabKey: 'ultrasonic_qc',
+    role: 'WALL_THICKNESS_QUALITY_INCHARGE',
+    associatedDepartment: 'QUALITY',
+    label: 'Wall Thickness Ultrasonic QC',
+    shortLabel: 'Ultrasonic QC',
+    description: 'Laser/ultrasonic wall gauge & tolerance gate lock',
+  },
+  {
+    key: 'ops:pipes:hydrostatic_burst',
+    sector: 'PIPES',
+    sectorLabel: 'Pipes & Polymer Tubes',
+    tabKey: 'hydrostatic_burst',
+    role: 'HYDROSTATIC_BURST_TESTING_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Hydrostatic Burst Testing',
+    shortLabel: 'Burst Test',
+    description: 'Long-term hydrostatic pressure resistance certifications',
+  },
+  {
+    key: 'ops:pipes:belling_socket',
+    sector: 'PIPES',
+    sectorLabel: 'Pipes & Polymer Tubes',
+    tabKey: 'belling_socket',
+    role: 'SOCKETING_BELLING_JOINTING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Socketing & Belling',
+    shortLabel: 'Belling',
+    description: 'Pipe socketing oven profiles & rubber ring jointing',
+  },
+  {
+    key: 'ops:pipes:dry_blend',
+    sector: 'PIPES',
+    sectorLabel: 'Pipes & Polymer Tubes',
+    tabKey: 'dry_blend',
+    role: 'PVC_DRY_BLEND_REGRIND_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'PVC Dry Blend & Regrind',
+    shortLabel: 'Dry Blend',
+    description: 'Resin-stabilizer dry blending and regrind ratio balancing',
+  },
+
+  // 7. AUTOMOBILE
+  {
+    key: 'ops:automobile:kanban_jis',
+    sector: 'AUTOMOBILE',
+    sectorLabel: 'Automobiles',
+    tabKey: 'kanban_jis',
+    role: 'JIT_JIS_SUPPLY_CHAIN_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'JIT / JIS Supply Chain',
+    shortLabel: 'JIT Kanban',
+    description: 'Just-in-sequence supplier Kanban calls & line-side feeds',
+  },
+  {
+    key: 'ops:automobile:press_biw',
+    sector: 'AUTOMOBILE',
+    sectorLabel: 'Automobiles',
+    tabKey: 'press_biw',
+    role: 'PRESS_SHOP_BIW_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Press Shop & BIW Stamping',
+    shortLabel: 'Press & BIW',
+    description: 'Stamping press tonnage, BIW weld cells & die changeover logs',
+  },
+  {
+    key: 'ops:automobile:tcf_assembly',
+    sector: 'AUTOMOBILE',
+    sectorLabel: 'Automobiles',
+    tabKey: 'tcf_assembly',
+    role: 'VEHICLE_ASSEMBLY_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Vehicle TCF Assembly',
+    shortLabel: 'TCF Assembly',
+    description: 'Trim-Chassis-Final line takt time & station torque tracking',
+  },
+  {
+    key: 'ops:automobile:ed_paint_shop',
+    sector: 'AUTOMOBILE',
+    sectorLabel: 'Automobiles',
+    tabKey: 'ed_paint_shop',
+    role: 'PAINT_SHOP_ANTI_CORROSION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'ED Paint Shop & Anti-Corrosion',
+    shortLabel: 'ED Paint',
+    description: 'Phosphate pre-treatment, ED coat film build & oven cure',
+  },
+  {
+    key: 'ops:automobile:eol_vin',
+    sector: 'AUTOMOBILE',
+    sectorLabel: 'Automobiles',
+    tabKey: 'eol_vin',
+    role: 'EOL_TESTING_VIN_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'EOL Testing & VIN Gate Pass',
+    shortLabel: 'EOL & VIN',
+    description: 'Dynamometer, ADAS checks & VIN vehicle gate pass',
+  },
+
+  // 8. ELECTRONICAL
+  {
+    key: 'ops:electronical:smt_assembly',
+    sector: 'ELECTRONICAL',
+    sectorLabel: 'Electronical',
+    tabKey: 'smt_assembly',
+    role: 'SMT_PCB_ASSEMBLY_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'SMT & PCB Assembly',
+    shortLabel: 'SMT PCB',
+    description: 'Pick-and-place feeder setup, 10-zone reflow & AOI yield',
+  },
+  {
+    key: 'ops:electronical:electrical_testing',
+    sector: 'ELECTRONICAL',
+    sectorLabel: 'Electronical',
+    tabKey: 'electrical_testing',
+    role: 'ELECTRICAL_TESTING_CALIBRATION_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Electrical Testing & Calibration',
+    shortLabel: 'ICT / FCT',
+    description: 'ICT/FCT test benches & instrument calibration lockouts',
+  },
+  {
+    key: 'ops:electronical:firmware_flashing',
+    sector: 'ELECTRONICAL',
+    sectorLabel: 'Electronical',
+    tabKey: 'firmware_flashing',
+    role: 'FIRMWARE_FLASHING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Firmware Flashing & Serialization',
+    shortLabel: 'Firmware',
+    description: '1-to-1 MCU firmware checksum programming & MAC/IMEI logs',
+  },
+  {
+    key: 'ops:electronical:ebom_lifecycle',
+    sector: 'ELECTRONICAL',
+    sectorLabel: 'Electronical',
+    tabKey: 'ebom_lifecycle',
+    role: 'COMPONENT_OBSOLESCENCE_EBOM_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'EBOM & Component Lifecycle',
+    shortLabel: 'EBOM',
+    description: 'EOL component alerts & AVL alternate part approvals',
+  },
+  {
+    key: 'ops:electronical:esd_cleanroom',
+    sector: 'ELECTRONICAL',
+    sectorLabel: 'Electronical',
+    tabKey: 'esd_cleanroom',
+    role: 'ESD_CLEANROOM_COMPLIANCE_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'ESD & Cleanroom Compliance',
+    shortLabel: 'ESD Audit',
+    description: 'ANSI/ESD S20.20 wrist-strap audits & ISO cleanroom telemetry',
+  },
+
+  // 9. ELECTRIC EQUIPMENT
+  {
+    key: 'ops:electric_equipment:coil_winding',
+    sector: 'ELECTRIC_EQUIPMENT',
+    sectorLabel: 'Electric Equipment',
+    tabKey: 'coil_winding',
+    role: 'WINDING_COIL_FABRICATION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Coil Winding & Fabrication',
+    shortLabel: 'Coil Winding',
+    description: 'Copper/aluminium conductor weight, turns count & resistance',
+  },
+  {
+    key: 'ops:electric_equipment:core_lamination',
+    sector: 'ELECTRIC_EQUIPMENT',
+    sectorLabel: 'Electric Equipment',
+    tabKey: 'core_lamination',
+    role: 'CORE_ASSEMBLY_LAMINATION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'CRGO Core Lamination',
+    shortLabel: 'Core Assembly',
+    description: 'Step-lap CRGO stacking, core clamping & burr checks',
+  },
+  {
+    key: 'ops:electric_equipment:vpi_insulation',
+    sector: 'ELECTRIC_EQUIPMENT',
+    sectorLabel: 'Electric Equipment',
+    tabKey: 'vpi_insulation',
+    role: 'VPI_INSULATION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'VPI Vacuum Insulation',
+    shortLabel: 'VPI Resin',
+    description: 'Vacuum pressure impregnation resin cycles & bake curing',
+  },
+  {
+    key: 'ops:electric_equipment:hv_testing',
+    sector: 'ELECTRIC_EQUIPMENT',
+    sectorLabel: 'Electric Equipment',
+    tabKey: 'hv_testing',
+    role: 'HV_ROUTINE_TESTING_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'HV Routine Testing',
+    shortLabel: 'HV Testing',
+    description: 'Breakdown voltage, turns ratio & tan-delta routine tests',
+  },
+  {
+    key: 'ops:electric_equipment:busbar_enclosure',
+    sector: 'ELECTRIC_EQUIPMENT',
+    sectorLabel: 'Electric Equipment',
+    tabKey: 'busbar_enclosure',
+    role: 'BUSBAR_FABRICATION_ENCLOSURE_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Busbar & Enclosure IP',
+    shortLabel: 'Busbar & IP',
+    description: 'Switchgear copper busbar bending & IP54/IP65 ingress checks',
+  },
+
+  // 10. CABLE & WIRE
+  {
+    key: 'ops:cable_wire:wire_drawing',
+    sector: 'CABLE_WIRE',
+    sectorLabel: 'Cable & Wire',
+    tabKey: 'wire_drawing',
+    role: 'WIRE_DRAWING_ANNEALING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Wire Drawing & Annealing',
+    shortLabel: 'Wire Drawing',
+    description: 'Rod breakdown dies, continuous annealer current & elongation',
+  },
+  {
+    key: 'ops:cable_wire:bunching_stranding',
+    sector: 'CABLE_WIRE',
+    sectorLabel: 'Cable & Wire',
+    tabKey: 'bunching_stranding',
+    role: 'BUNCHING_STRANDING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Bunching & Stranding',
+    shortLabel: 'Stranding',
+    description: 'Lay length pitch, stranding direction & drum pay-off',
+  },
+  {
+    key: 'ops:cable_wire:insulation_sheathing',
+    sector: 'CABLE_WIRE',
+    sectorLabel: 'Cable & Wire',
+    tabKey: 'insulation_sheathing',
+    role: 'INSULATION_SHEATHING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Insulation & Sheathing',
+    shortLabel: 'Sheathing',
+    description: 'PVC/XLPE extrusion, laser OD eccentricity & capacitance',
+  },
+  {
+    key: 'ops:cable_wire:armouring_bedding',
+    sector: 'CABLE_WIRE',
+    sectorLabel: 'Cable & Wire',
+    tabKey: 'armouring_bedding',
+    role: 'ARMOURING_BEDDING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Armouring & Bedding',
+    shortLabel: 'Armouring',
+    description: 'GI strip/wire coverage & inner bedding thickness logs',
+  },
+  {
+    key: 'ops:cable_wire:spark_testing',
+    sector: 'CABLE_WIRE',
+    sectorLabel: 'Cable & Wire',
+    tabKey: 'spark_testing',
+    role: 'HV_SPARK_TESTING_QA_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'HV Spark Testing QA',
+    shortLabel: 'Spark Test',
+    description: 'High-voltage pinhole spark faults & conductor DC resistance',
+  },
+
+  // 11. TEXTILES
+  {
+    key: 'ops:textiles:spinning_yarn',
+    sector: 'TEXTILES',
+    sectorLabel: 'Textiles & Garmenting',
+    tabKey: 'spinning_yarn',
+    role: 'SPINNING_YARN_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Spinning & Yarn Recipes',
+    shortLabel: 'Spinning',
+    description: 'Ring frame RPM, Lea strength CSP & comber noil %',
+  },
+  {
+    key: 'ops:textiles:weaving_knitting',
+    sector: 'TEXTILES',
+    sectorLabel: 'Textiles & Garmenting',
+    tabKey: 'weaving_knitting',
+    role: 'WEAVING_KNITTING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Weaving & Knitting Looms',
+    shortLabel: 'Weaving',
+    description: 'Loom efficiency, warp/weft stops & greige roll tracking',
+  },
+  {
+    key: 'ops:textiles:dyeing_process',
+    sector: 'TEXTILES',
+    sectorLabel: 'Textiles & Garmenting',
+    tabKey: 'dyeing_process',
+    role: 'DYEING_PROCESS_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Dyeing & Shade Matching',
+    shortLabel: 'Dyeing',
+    description: 'Jet dyeing liquor ratio, recipes & CIELAB shade sign-off',
+  },
+  {
+    key: 'ops:textiles:garmenting_finishing',
+    sector: 'TEXTILES',
+    sectorLabel: 'Textiles & Garmenting',
+    tabKey: 'garmenting_finishing',
+    role: 'GARMENTING_FINISHING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Garmenting & Finishing',
+    shortLabel: 'Garmenting',
+    description: 'CAD marker nesting utilization, sewing lines & steam finishing',
+  },
+  {
+    key: 'ops:textiles:fabric_quality',
+    sector: 'TEXTILES',
+    sectorLabel: 'Textiles & Garmenting',
+    tabKey: 'fabric_quality',
+    role: 'FABRIC_QUALITY_INSPECTION_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Fabric 4-Point Quality QC',
+    shortLabel: 'Fabric QC',
+    description: 'ASTM D5430 4-point inspection points & CoA issuance',
+  },
+
+  // 12. JEWELLERY
+  {
+    key: 'ops:jewellery:bullion_vault',
+    sector: 'JEWELLERY',
+    sectorLabel: 'Jewellery & Precious Metals',
+    tabKey: 'bullion_vault',
+    role: 'BULLION_VAULT_SECURITY_MANAGER',
+    associatedDepartment: 'SECURITY',
+    label: 'Bullion Vault & Custody',
+    shortLabel: 'Bullion Vault',
+    description: 'Fine gold/silver bullion ledger & dual-custody vault reconciliation',
+  },
+  {
+    key: 'ops:jewellery:cad_cam',
+    sector: 'JEWELLERY',
+    sectorLabel: 'Jewellery & Precious Metals',
+    tabKey: 'cad_cam',
+    role: 'CAD_CAM_PROTOTYPING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'CAD/CAM & Wax Prototyping',
+    shortLabel: 'CAD / CAM',
+    description: '3D STL designs, wax tree weight & master rubber moulds',
+  },
+  {
+    key: 'ops:jewellery:casting_melting',
+    sector: 'JEWELLERY',
+    sectorLabel: 'Jewellery & Precious Metals',
+    tabKey: 'casting_melting',
+    role: 'CASTING_MELTING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Induction Melting & Casting',
+    shortLabel: 'Casting',
+    description: 'Stoichiometric karatage alloy alloying & sprues recovery',
+  },
+  {
+    key: 'ops:jewellery:karigar_jobwork',
+    sector: 'JEWELLERY',
+    sectorLabel: 'Jewellery & Precious Metals',
+    tabKey: 'karigar_jobwork',
+    role: 'GOLDSMITH_KARIGAR_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Karigar Job Work & Ghath',
+    shortLabel: 'Karigar',
+    description: 'Goldsmith issue/receipt, stone setting & ghath loss',
+  },
+  {
+    key: 'ops:jewellery:hallmarking_qc',
+    sector: 'JEWELLERY',
+    sectorLabel: 'Jewellery & Precious Metals',
+    tabKey: 'hallmarking_qc',
+    role: 'GEMSTONE_HALLMARKING_QC_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'BIS Hallmarking & Gemstone QC',
+    shortLabel: 'Hallmark QC',
+    description: 'XRF purity assay, 6-digit HUID laser stamping & certificates',
+  },
+
+  // 13. LEATHER
+  {
+    key: 'ops:leather:hide_wetblue',
+    sector: 'LEATHER',
+    sectorLabel: 'Leather & Tannery',
+    tabKey: 'hide_wetblue',
+    role: 'HIDE_WETBLUE_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Hide & Wet-Blue Drums',
+    shortLabel: 'Wet-Blue',
+    description: 'Liming/pickling drum recipes, chrome basicity & boil shrinkage',
+  },
+  {
+    key: 'ops:leather:retanning_dyeing',
+    sector: 'LEATHER',
+    sectorLabel: 'Leather & Tannery',
+    tabKey: 'retanning_dyeing',
+    role: 'RETANNING_DYEING_CRUST_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Retanning & Dyeing Crust',
+    shortLabel: 'Crust Dye',
+    description: 'Drum retanning, fatliquoring, shade match & vacuum drying',
+  },
+  {
+    key: 'ops:leather:splitting_shaving',
+    sector: 'LEATHER',
+    sectorLabel: 'Leather & Tannery',
+    tabKey: 'splitting_shaving',
+    role: 'SPLITTING_SHAVING_CALIBRATION_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Splitting & Shaving',
+    shortLabel: 'Splitting',
+    description: 'Bandknife calibration & 5-point hide thickness uniformity',
+  },
+  {
+    key: 'ops:leather:finishing_embossing',
+    sector: 'LEATHER',
+    sectorLabel: 'Leather & Tannery',
+    tabKey: 'finishing_embossing',
+    role: 'FINISHING_BUFFING_EMBOSSING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Finishing & Embossing',
+    shortLabel: 'Finishing',
+    description: 'Spray pigment booths, hydraulic plate grain & Veslic rubs',
+  },
+  {
+    key: 'ops:leather:area_qc',
+    sector: 'LEATHER',
+    sectorLabel: 'Leather & Tannery',
+    tabKey: 'area_qc',
+    role: 'LEATHER_QC_AREA_MEASUREMENT_MANAGER',
+    associatedDepartment: 'QUALITY',
+    label: 'Area Measurement & QC',
+    shortLabel: 'Area & QC',
+    description: 'Optical sq.ft leather grading & CoA certification',
+  },
+
+  // 14. FURNITURE
+  {
+    key: 'ops:furniture:kiln_drying',
+    sector: 'FURNITURE',
+    sectorLabel: 'Furniture & Wood',
+    tabKey: 'kiln_drying',
+    role: 'TIMBER_SEASONING_KILN_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Timber Seasoning & Kilns',
+    shortLabel: 'Timber Kiln',
+    description: 'Wood kiln moisture cycles (EMC 6-8%) & shrinkage logs',
+  },
+  {
+    key: 'ops:furniture:cnc_nesting',
+    sector: 'FURNITURE',
+    sectorLabel: 'Furniture & Wood',
+    tabKey: 'cnc_nesting',
+    role: 'DIMENSION_MILL_CNC_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Dimension Mill & CNC Nesting',
+    shortLabel: 'CNC Nest',
+    description: 'Panel yield %, edge-banding PUR glue temp & tolerances',
+  },
+  {
+    key: 'ops:furniture:upholstery_foam',
+    sector: 'FURNITURE',
+    sectorLabel: 'Furniture & Wood',
+    tabKey: 'upholstery_foam',
+    role: 'UPHOLSTERY_FOAM_CUTTING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Upholstery & Foam Cutting',
+    shortLabel: 'Upholstery',
+    description: 'Foam density cutting, seam pull strength & FR compliance',
+  },
+  {
+    key: 'ops:furniture:sanding_finishing',
+    sector: 'FURNITURE',
+    sectorLabel: 'Furniture & Wood',
+    tabKey: 'sanding_finishing',
+    role: 'SANDING_FINISHING_POLISHING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Sanding, Lacquer & Polish',
+    shortLabel: 'Wood Finish',
+    description: 'P80-P320 grit sanding, PU/UV spray gloss & adhesion QC',
+  },
+  {
+    key: 'ops:furniture:kd_packaging',
+    sector: 'FURNITURE',
+    sectorLabel: 'Furniture & Wood',
+    tabKey: 'kd_packaging',
+    role: 'KD_PACKAGING_HARDWARE_KITTING_MANAGER',
+    associatedDepartment: 'PACKING',
+    label: 'KD Hardware Kitting & Packing',
+    shortLabel: 'KD Packing',
+    description: 'Flat-pack hardware blisters, ISTA drop test & release',
+  },
+
+  // 15. DAIRY
+  {
+    key: 'ops:dairy:milk_reception',
+    sector: 'DAIRY',
+    sectorLabel: 'Dairy Products',
+    tabKey: 'milk_reception',
+    role: 'MILK_COLLECTION_RECEPTION_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'Milk Reception & Silos',
+    shortLabel: 'Milk Dock',
+    description: 'Tanker weighbridge, Fat/SNF analyzer & 2-4°C silo intake',
+  },
+  {
+    key: 'ops:dairy:pasteurization',
+    sector: 'DAIRY',
+    sectorLabel: 'Dairy Products',
+    tabKey: 'pasteurization',
+    role: 'PASTEURIZATION_PROCESSING_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'HTST Pasteurization',
+    shortLabel: 'Pasteurize',
+    description: '72-75°C HTST hold logs, FDV divert & homogenization pressure',
+  },
+  {
+    key: 'ops:dairy:fermentation',
+    sector: 'DAIRY',
+    sectorLabel: 'Dairy Products',
+    tabKey: 'fermentation',
+    role: 'FERMENTATION_CULTURE_MANAGER',
+    associatedDepartment: 'PRODUCTION',
+    label: 'Fermentation & Culture',
+    shortLabel: 'Ferment',
+    description: 'DVS starter cultures, curd pH drop curve & syneresis control',
+  },
+  {
+    key: 'ops:dairy:dairy_qa_mbrt',
+    sector: 'DAIRY',
+    sectorLabel: 'Dairy Products',
+    tabKey: 'dairy_qa_mbrt',
+    role: 'QA_MBRT_ANTIBIOTIC_INCHARGE',
+    associatedDepartment: 'QUALITY',
+    label: 'Dairy QA & MBRT / Antibiotic',
+    shortLabel: 'Dairy QA',
+    description: 'MBRT decolorization, antibiotic residue tests & packing gate lock',
+  },
+  {
+    key: 'ops:dairy:cold_chain',
+    sector: 'DAIRY',
+    sectorLabel: 'Dairy Products',
+    tabKey: 'cold_chain',
+    role: 'COLD_CHAIN_EXPIRY_MANAGER',
+    associatedDepartment: 'INVENTORY',
+    label: 'Cold-Chain & FEFO Expiry',
+    shortLabel: 'Cold-Chain',
+    description: '2-4°C reefer truck telemetry & FEFO batch dispatch release',
+  },
+];
+
+export const SPECIALIZED_OPS_MODULES: SpecializedOpsModuleMeta[] = RAW_SPECIALIZED_OPS.map(
+  (op) => ({
+    ...op,
+    route: `/dashboard/roles?sector=${op.sector}&tab=${op.tabKey}`,
+  }),
+);
+
+export const ALL_SPECIALIZED_OPS_KEYS: SpecializedOpsModuleKey[] =
+  SPECIALIZED_OPS_MODULES.map((m) => m.key);
+
+export const ALL_ERP_MODULE_KEYS: ErpModuleKey[] = [
+  ...ERP_MODULES.map((m) => m.key),
+  ...ALL_SPECIALIZED_OPS_KEYS,
+];
+
+const SPECIALIZED_OPS_BY_ROLE = new Map<string, SpecializedOpsModuleMeta>(
+  SPECIALIZED_OPS_MODULES.map((m) => [m.role.toUpperCase(), m]),
+);
+
+const OPS_KEYS_BY_DEPT = (dept: string): SpecializedOpsModuleKey[] =>
+  SPECIALIZED_OPS_MODULES.filter(
+    (m) => m.associatedDepartment.toUpperCase() === dept.toUpperCase(),
+  ).map((m) => m.key);
 
 export const STANDARD_BASE_ROLES: string[] = [
   'SUPER_ADMIN',
@@ -151,66 +1136,29 @@ export const STANDARD_BASE_ROLES: string[] = [
   'MACHINE_MAINTENANCE',
 ];
 
+const LEADERSHIP_DEFAULT_MODULES: ErpModuleKey[] = [
+  'dashboard',
+  'executive',
+  'users',
+  'quality',
+  'inventory',
+  'finance',
+  'hr',
+  'procurement',
+  'sales',
+  'logistics',
+  'gate-security',
+  ...ALL_SPECIALIZED_OPS_KEYS,
+];
+
 const DEFAULT_ROLE_MAP: Record<string, ErpModuleKey[]> = {
   SUPER_ADMIN: [...ALL_ERP_MODULE_KEYS],
-  CEO: [
-    'dashboard',
-    'executive',
-    'users',
-    'roles',
-    'quality',
-    'inventory',
-    'finance',
-    'hr',
-    'procurement',
-    'sales',
-    'logistics',
-    'gate-security',
-  ],
-  MD: [
-    'dashboard',
-    'executive',
-    'users',
-    'roles',
-    'quality',
-    'inventory',
-    'finance',
-    'hr',
-    'procurement',
-    'sales',
-    'logistics',
-    'gate-security',
-  ],
-  OWNER: [
-    'dashboard',
-    'executive',
-    'users',
-    'roles',
-    'quality',
-    'inventory',
-    'finance',
-    'hr',
-    'procurement',
-    'sales',
-    'logistics',
-    'gate-security',
-  ],
-  EXECUTIVE: [
-    'dashboard',
-    'executive',
-    'users',
-    'roles',
-    'quality',
-    'inventory',
-    'finance',
-    'hr',
-    'procurement',
-    'sales',
-    'logistics',
-    'gate-security',
-  ],
-  QUALITY: ['dashboard', 'quality'],
-  INVENTORY: ['dashboard', 'inventory'],
+  CEO: [...LEADERSHIP_DEFAULT_MODULES],
+  MD: [...LEADERSHIP_DEFAULT_MODULES],
+  OWNER: [...LEADERSHIP_DEFAULT_MODULES],
+  EXECUTIVE: [...LEADERSHIP_DEFAULT_MODULES],
+  QUALITY: ['dashboard', 'quality', ...OPS_KEYS_BY_DEPT('QUALITY')],
+  INVENTORY: ['dashboard', 'inventory', ...OPS_KEYS_BY_DEPT('INVENTORY')],
   FINANCE: ['dashboard', 'finance'],
   HR: ['dashboard', 'hr', 'users'],
   PROCUREMENT: ['dashboard', 'procurement'],
@@ -218,15 +1166,110 @@ const DEFAULT_ROLE_MAP: Record<string, ErpModuleKey[]> = {
   SALES: ['dashboard', 'sales'],
   LOGISTICS: ['dashboard', 'logistics'],
   GATE_SECURITY: ['dashboard', 'gate-security'],
-  SECURITY: ['dashboard', 'gate-security'],
-  PRODUCTION: ['dashboard', 'roles'],
-  PACKING: ['dashboard', 'roles'],
-  MACHINE_MAINTENANCE: ['dashboard', 'roles'],
+  SECURITY: ['dashboard', 'gate-security', ...OPS_KEYS_BY_DEPT('SECURITY')],
+  PRODUCTION: ['dashboard', ...OPS_KEYS_BY_DEPT('PRODUCTION')],
+  PACKING: ['dashboard', ...OPS_KEYS_BY_DEPT('PACKING')],
+  MACHINE_MAINTENANCE: ['dashboard', ...OPS_KEYS_BY_DEPT('MACHINE_MAINTENANCE')],
 };
+
+export function resolveSectorFromSubCategory(
+  subCategory?: string | null,
+): SpecializedSectorKey | null {
+  const normalized = String(subCategory || '')
+    .trim()
+    .toLowerCase();
+  if (!normalized) return null;
+
+  if (normalized.includes('dairy') || normalized.includes('milk') || normalized.includes('cheese') || normalized.includes('butter') || normalized.includes('curd') || normalized.includes('yogurt') || normalized.includes('ice cream')) {
+    return 'DAIRY';
+  }
+  if (normalized.includes('furniture') || normalized.includes('wood') || normalized.includes('timber') || normalized.includes('carpentry') || normalized.includes('cabinet')) {
+    return 'FURNITURE';
+  }
+  if (normalized.includes('leather') || normalized.includes('tannery') || normalized.includes('tanning') || normalized.includes('hide') || normalized.includes('skin')) {
+    return 'LEATHER';
+  }
+  if (normalized.includes('jewel') || normalized.includes('jewelry') || normalized.includes('jewellery') || normalized.includes('gold') || normalized.includes('diamond') || normalized.includes('bullion')) {
+    return 'JEWELLERY';
+  }
+  if (normalized.includes('textile') || normalized.includes('apparel') || normalized.includes('garment') || normalized.includes('fabric') || normalized.includes('yarn')) {
+    return 'TEXTILES';
+  }
+  if (normalized.includes('cable') || normalized.includes('wire')) {
+    return 'CABLE_WIRE';
+  }
+  if (normalized.includes('electric') || normalized.includes('equipment') || normalized.includes('transformer') || normalized.includes('switchgear')) {
+    return 'ELECTRIC_EQUIPMENT';
+  }
+  if (normalized.includes('electron')) {
+    return 'ELECTRONICAL';
+  }
+  if (normalized.includes('auto') || normalized.includes('vehicle')) {
+    return 'AUTOMOBILE';
+  }
+  if (normalized === 'pipes' || normalized.includes('pipe')) {
+    return 'PIPES';
+  }
+  if (normalized.includes('rubber') || normalized.includes('tyre') || normalized.includes('tire')) {
+    return 'RUBBER';
+  }
+  if (normalized === 'paint' || normalized.includes('paint') || normalized.includes('coating')) {
+    return 'PAINT';
+  }
+  if (normalized === 'chemicals' || normalized.includes('chemical')) {
+    return 'CHEMICAL';
+  }
+  if (normalized.includes('glass') || normalized.includes('ceramic')) {
+    return 'GLASS';
+  }
+  if (normalized.includes('steel') || normalized.includes('heavy metal')) {
+    return 'STEEL';
+  }
+  return null;
+}
+
+export function getSpecializedOpsForSector(
+  sector: SpecializedSectorKey | null,
+): SpecializedOpsModuleMeta[] {
+  if (!sector) return SPECIALIZED_OPS_MODULES;
+  return SPECIALIZED_OPS_MODULES.filter((m) => m.sector === sector);
+}
+
+export function getPermittedSpecializedOps(
+  allowedModules: ErpModuleKey[],
+  sector: SpecializedSectorKey | null,
+  isSuperAdmin = false,
+): SpecializedOpsModuleMeta[] {
+  const sectorOps = getSpecializedOpsForSector(sector);
+  if (isSuperAdmin) return sectorOps;
+  const set = new Set<string>(allowedModules || []);
+  return sectorOps.filter((op) => set.has(op.key));
+}
+
+export function hasAnySpecializedAccess(
+  allowedModules: ErpModuleKey[],
+  sector: SpecializedSectorKey | null,
+  isSuperAdmin = false,
+): boolean {
+  return getPermittedSpecializedOps(allowedModules, sector, isSuperAdmin).length > 0;
+}
+
+export function getFirstSpecializedHref(
+  allowedModules: ErpModuleKey[],
+  sector: SpecializedSectorKey | null,
+  isSuperAdmin = false,
+): string {
+  const list = getPermittedSpecializedOps(allowedModules, sector, isSuperAdmin);
+  return list[0]?.route || '/dashboard/roles';
+}
 
 export function getBaseRoleGroupClient(role?: string | null): string | null {
   const upper = String(role || '').trim().toUpperCase();
   if (!upper) return null;
+
+  if (SPECIALIZED_OPS_BY_ROLE.has(upper)) {
+    return null;
+  }
 
   if (['SUPER_ADMIN', 'CEO', 'MD', 'OWNER', 'EXECUTIVE'].includes(upper)) return upper;
   if (upper.startsWith('QUALITY')) return 'QUALITY';
@@ -236,16 +1279,11 @@ export function getBaseRoleGroupClient(role?: string | null): string | null {
   if (upper.startsWith('PROCUREMENT') || upper.startsWith('PURCHASING_SOURCING')) return 'PROCUREMENT';
   if (upper.startsWith('SALES')) return 'SALES';
   if (upper.startsWith('LOGISTICS')) return 'LOGISTICS';
-  if (upper.startsWith('GATE_SECURITY') || upper === 'SECURITY' || upper.startsWith('SECURITY_')) {
-    return 'GATE_SECURITY';
-  }
-  if (
-    upper.startsWith('PRODUCTION') ||
-    upper.startsWith('PACKING') ||
-    upper.startsWith('MACHINE_MAINTENANCE')
-  ) {
-    return 'PRODUCTION';
-  }
+  if (upper.startsWith('GATE_SECURITY')) return 'GATE_SECURITY';
+  if (upper.startsWith('SECURITY')) return 'SECURITY';
+  if (upper.startsWith('PRODUCTION')) return 'PRODUCTION';
+  if (upper.startsWith('PACKING')) return 'PACKING';
+  if (upper.startsWith('MACHINE_MAINTENANCE')) return 'MACHINE_MAINTENANCE';
   return null;
 }
 
@@ -254,6 +1292,10 @@ export function getDefaultAllowedModulesClient(
   department?: string | null,
 ): ErpModuleKey[] {
   const upper = String(role || '').trim().toUpperCase();
+  const specializedOp = SPECIALIZED_OPS_BY_ROLE.get(upper);
+  if (specializedOp) {
+    return ['dashboard', specializedOp.key];
+  }
   if (DEFAULT_ROLE_MAP[upper]) {
     return [...DEFAULT_ROLE_MAP[upper]];
   }
@@ -268,14 +1310,14 @@ export function getDefaultAllowedModulesClient(
       return [...DEFAULT_ROLE_MAP[deptBase]];
     }
   }
-  return ['dashboard', 'roles'];
+  return ['dashboard'];
 }
 
-export function getRouteModuleKey(pathname: string): ErpModuleKey | null {
+export function getRouteModuleKey(pathname: string): CoreErpModuleKey | 'roles-hub' | null {
   if (!pathname) return null;
   if (pathname === '/dashboard') return 'dashboard';
   if (pathname.startsWith('/dashboard/users')) return 'users';
-  if (pathname.startsWith('/dashboard/roles')) return 'roles';
+  if (pathname.startsWith('/dashboard/roles')) return 'roles-hub';
   if (pathname.startsWith('/dashboard/super-admin')) return 'super-admin';
   if (pathname.startsWith('/dashboard/executive')) return 'executive';
   if (pathname.startsWith('/dashboard/quality')) return 'quality';

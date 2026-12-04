@@ -45,6 +45,9 @@ import {
   ALL_ERP_MODULE_KEYS,
   ErpModuleKey,
   getDefaultAllowedModulesClient,
+  getFirstSpecializedHref,
+  hasAnySpecializedAccess,
+  resolveSectorFromSubCategory,
 } from '../../lib/rolePermissions';
 
 export default function DashboardPage() {
@@ -121,8 +124,17 @@ export default function DashboardPage() {
     }
   }, []);
 
+  const isSuperAdminRole = String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN';
+  const companySubCategory =
+    currentUser?.company?.subCategory ||
+    currentUser?.subCategory ||
+    'Steel and Heavy Metals';
+  const companySector = resolveSectorFromSubCategory(companySubCategory);
+  const hasOpsAccess = hasAnySpecializedAccess(allowedModules, companySector, isSuperAdminRole);
+  const firstOpsHref = getFirstSpecializedHref(allowedModules, companySector, isSuperAdminRole);
+
   const canAccess = (mod: ErpModuleKey) => {
-    if (String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN') {
+    if (isSuperAdminRole) {
       return ALL_ERP_MODULE_KEYS.includes(mod);
     }
     return allowedModules.includes(mod);
@@ -152,10 +164,6 @@ export default function DashboardPage() {
     currentUser?.company?.industryCategory ||
     currentUser?.industryCategory ||
     'Heavy and Raw Materials';
-  const companySubCategory =
-    currentUser?.company?.subCategory ||
-    currentUser?.subCategory ||
-    'Steel and Heavy Metals';
   const defaultUnit =
     currentUser?.company?.defaultUnit || 'MT';
   const tenantCode = currentUser?.company?.code || 'TENANT-001';
@@ -184,9 +192,9 @@ export default function DashboardPage() {
           </div>
 
           {/* Operations Hub Button */}
-          {canAccess('roles') && (
+          {hasOpsAccess && (
             <Link
-              href="/dashboard/roles"
+              href={firstOpsHref}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold transition-all whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
@@ -250,9 +258,9 @@ export default function DashboardPage() {
                     <span>Manage Workforce &amp; Roles</span>
                   </Link>
                 )}
-                {canAccess('roles') && (
+                {hasOpsAccess && (
                   <Link
-                    href="/dashboard/roles"
+                    href={firstOpsHref}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white font-bold text-xs border border-white/20 transition-all"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
@@ -390,9 +398,9 @@ export default function DashboardPage() {
                     No production runs or work orders are currently logged for {companyName}. Start a work order or log a batch in the Operations Hub to stream live telemetry.
                   </p>
                 </div>
-                {canAccess('roles') && (
+                {hasOpsAccess && (
                   <Link
-                    href="/dashboard/roles"
+                    href={firstOpsHref}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
@@ -464,7 +472,7 @@ export default function DashboardPage() {
               </div>
 
               {/* Quick Launch Card */}
-              {canAccess('roles') && (
+              {hasOpsAccess && (
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-tr from-slate-900 to-slate-800 text-white space-y-2.5 shadow-md">
                   <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -477,7 +485,7 @@ export default function DashboardPage() {
                     Access digital approvals, sensor logs, and statutory testing modules configured strictly for {companySubCategory}.
                   </p>
                   <Link
-                    href="/dashboard/roles"
+                    href={firstOpsHref}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all"
                   >
                     <span>Launch Operations Hub</span>

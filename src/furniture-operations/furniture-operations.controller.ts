@@ -20,7 +20,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('furniture')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class FurnitureOperationsController {
   constructor(private readonly furnitureService: FurnitureOperationsService) {}
 
@@ -41,6 +40,13 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('summary')
+  @ModuleKey(
+    'ops:furniture:kiln_drying',
+    'ops:furniture:cnc_nesting',
+    'ops:furniture:upholstery_foam',
+    'ops:furniture:sanding_finishing',
+    'ops:furniture:kd_packaging',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -68,6 +74,7 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('kiln')
+  @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -83,6 +90,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('kiln')
+  @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -97,6 +105,7 @@ export class FurnitureOperationsController {
   }
 
   @Get('kiln/:id')
+  @ModuleKey('ops:furniture:kiln_drying')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -115,6 +124,7 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('cnc')
+  @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -128,6 +138,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('cnc')
+  @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -141,6 +152,7 @@ export class FurnitureOperationsController {
   }
 
   @Get('cnc/:id')
+  @ModuleKey('ops:furniture:cnc_nesting')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -158,6 +170,7 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('upholstery')
+  @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -172,6 +185,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('upholstery')
+  @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -186,6 +200,7 @@ export class FurnitureOperationsController {
   }
 
   @Get('upholstery/:id')
+  @ModuleKey('ops:furniture:upholstery_foam')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -204,6 +219,7 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('finishing')
+  @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -219,6 +235,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('finishing')
+  @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -233,6 +250,7 @@ export class FurnitureOperationsController {
   }
 
   @Get('finishing/:id')
+  @ModuleKey('ops:furniture:sanding_finishing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -251,6 +269,7 @@ export class FurnitureOperationsController {
   // =========================================================================
 
   @Get('packaging')
+  @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -266,6 +285,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('packaging')
+  @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -281,6 +301,7 @@ export class FurnitureOperationsController {
   }
 
   @Get('packaging/:id')
+  @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -296,6 +317,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('packaging/:id/certify')
+  @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -310,6 +332,7 @@ export class FurnitureOperationsController {
   }
 
   @Post('packaging/:id/toggle-block')
+  @ModuleKey('ops:furniture:kd_packaging')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

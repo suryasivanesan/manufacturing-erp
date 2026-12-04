@@ -5,14 +5,22 @@ import {
   Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { getSpecializedRolesForSubCategory, Role } from '../auth/constants/rbac.constants';
+import {
+  ALL_SPECIALIZED_ROLES_METADATA,
+  getSpecializedRolesForSubCategory,
+  Role,
+} from '../auth/constants/rbac.constants';
 import {
   ALL_MODULE_KEYS,
+  CORE_MODULE_DEFINITIONS,
   ErpModuleKey,
   getBaseRoleGroup,
   getDefaultAllowedModulesForRole,
   MODULE_DEFINITIONS,
+  normalizeSavedModulesForRole,
+  resolveSpecializedSector,
   sanitizeModuleKeys,
+  SPECIALIZED_OPS_DEFINITIONS,
   STANDARD_BASE_ROLES,
   STANDARD_SUB_ROLES,
 } from '../auth/constants/role-permissions.constants';
@@ -54,7 +62,7 @@ export class RolesService {
         for (const row of rows || []) {
           const roleKey = String(row.role || '').trim().toUpperCase();
           if (roleKey && Array.isArray(row.allowedModules)) {
-            map[roleKey] = sanitizeModuleKeys(row.allowedModules);
+            map[roleKey] = normalizeSavedModulesForRole(roleKey, row.allowedModules);
           }
         }
       }
@@ -170,7 +178,11 @@ export class RolesService {
     }
 
     const specializedMeta = getSpecializedRolesForSubCategory(subCategory);
-    const specializedRoles = specializedMeta.map((s) => String(s.role).toUpperCase());
+    const specializedRoles =
+      specializedMeta.length > 0
+        ? specializedMeta.map((s) => String(s.role).toUpperCase())
+        : ALL_SPECIALIZED_ROLES_METADATA.map((s) => String(s.role).toUpperCase());
+    const sectorKey = resolveSpecializedSector(subCategory);
 
     const allRoleKeys = Array.from(
       new Set<string>([
@@ -200,10 +212,14 @@ export class RolesService {
 
     return {
       companyId,
+      companySubCategory: subCategory || null,
+      sectorKey,
       currentUserRole: upperRole,
       isSuperAdmin: true,
       allowedModules,
       modules: MODULE_DEFINITIONS,
+      coreModules: CORE_MODULE_DEFINITIONS,
+      specializedOpsModules: SPECIALIZED_OPS_DEFINITIONS,
       permissions,
       baseRoles: STANDARD_BASE_ROLES,
       subRoles: STANDARD_SUB_ROLES,

@@ -20,7 +20,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('cable-wire')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class CableWireOperationsController {
   constructor(private readonly cableWireService: CableWireOperationsService) {}
 
@@ -41,6 +40,7 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('wire-drawing')
+  @ModuleKey('ops:cable_wire:wire_drawing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -54,6 +54,7 @@ export class CableWireOperationsController {
   }
 
   @Post('wire-drawing')
+  @ModuleKey('ops:cable_wire:wire_drawing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -71,6 +72,7 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('bunching-stranding')
+  @ModuleKey('ops:cable_wire:bunching_stranding')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -84,6 +86,7 @@ export class CableWireOperationsController {
   }
 
   @Post('bunching-stranding')
+  @ModuleKey('ops:cable_wire:bunching_stranding')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -101,6 +104,7 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('insulation-sheathing')
+  @ModuleKey('ops:cable_wire:insulation_sheathing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -114,6 +118,7 @@ export class CableWireOperationsController {
   }
 
   @Post('insulation-sheathing')
+  @ModuleKey('ops:cable_wire:insulation_sheathing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -131,6 +136,7 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('armouring-bedding')
+  @ModuleKey('ops:cable_wire:armouring_bedding')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -146,6 +152,7 @@ export class CableWireOperationsController {
   }
 
   @Post('armouring-bedding')
+  @ModuleKey('ops:cable_wire:armouring_bedding')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -165,6 +172,7 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('spark-testing')
+  @ModuleKey('ops:cable_wire:spark_testing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -178,6 +186,7 @@ export class CableWireOperationsController {
   }
 
   @Post('spark-testing')
+  @ModuleKey('ops:cable_wire:spark_testing')
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,
@@ -195,6 +204,13 @@ export class CableWireOperationsController {
   // =========================================================================
 
   @Get('export/excel')
+  @ModuleKey(
+    'ops:cable_wire:wire_drawing',
+    'ops:cable_wire:bunching_stranding',
+    'ops:cable_wire:insulation_sheathing',
+    'ops:cable_wire:armouring_bedding',
+    'ops:cable_wire:spark_testing',
+  )
   @Roles(
     Role.SUPER_ADMIN,
     Role.EXECUTIVE,

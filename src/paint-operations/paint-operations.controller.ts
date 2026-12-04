@@ -24,7 +24,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('paint-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class PaintOperationsController {
   constructor(private readonly paintService: PaintOperationsService) {}
 
@@ -34,6 +33,7 @@ export class PaintOperationsController {
 
   @Post('shades')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:paint:color_shade')
   @Roles(
     Role.COLOR_LAB_SHADE_MANAGER,
     Role.QUALITY_MANAGER,
@@ -47,6 +47,7 @@ export class PaintOperationsController {
   }
 
   @Get('shades')
+  @ModuleKey('ops:paint:color_shade')
   @Roles(
     Role.COLOR_LAB_SHADE_MANAGER,
     Role.QUALITY_MANAGER,
@@ -63,6 +64,7 @@ export class PaintOperationsController {
 
   @Post('shades/:id/evaluate-delta-e')
   @HttpCode(HttpStatus.OK)
+  @ModuleKey('ops:paint:color_shade')
   @Roles(
     Role.COLOR_LAB_SHADE_MANAGER,
     Role.QUALITY_MANAGER,
@@ -91,6 +93,7 @@ export class PaintOperationsController {
 
   @Post('dispersion-batches')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:paint:dispersion_mill')
   @Roles(
     Role.PIGMENT_RESIN_DISPERSION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -107,6 +110,7 @@ export class PaintOperationsController {
   }
 
   @Get('dispersion-batches')
+  @ModuleKey('ops:paint:dispersion_mill')
   @Roles(
     Role.PIGMENT_RESIN_DISPERSION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -126,6 +130,7 @@ export class PaintOperationsController {
 
   @Post('rheology-tests')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:paint:rheology_qc')
   @Roles(
     Role.QUALITY_RHEOLOGY_MANAGER,
     Role.QUALITY_MANAGER,
@@ -139,6 +144,7 @@ export class PaintOperationsController {
   }
 
   @Get('rheology-tests')
+  @ModuleKey('ops:paint:rheology_qc')
   @Roles(
     Role.QUALITY_RHEOLOGY_MANAGER,
     Role.QUALITY_MANAGER,
@@ -154,6 +160,7 @@ export class PaintOperationsController {
 
   @Post('rheology-tests/:id/generate-coa')
   @HttpCode(HttpStatus.OK)
+  @ModuleKey('ops:paint:rheology_qc')
   @Roles(
     Role.QUALITY_RHEOLOGY_MANAGER,
     Role.QUALITY_MANAGER,
@@ -171,6 +178,7 @@ export class PaintOperationsController {
 
   @Post('base-dispenses')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:paint:base_tinting')
   @Roles(
     Role.BASE_STOCK_TINTING_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -187,6 +195,7 @@ export class PaintOperationsController {
   }
 
   @Get('base-dispenses')
+  @ModuleKey('ops:paint:base_tinting')
   @Roles(
     Role.BASE_STOCK_TINTING_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -206,6 +215,7 @@ export class PaintOperationsController {
 
   @Post('packaging-compliances')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:paint:packaging_voc')
   @Roles(
     Role.FLAMMABLE_PACKAGING_COMPLIANCE_MANAGER,
     Role.PACKING_MANAGER,
@@ -222,6 +232,7 @@ export class PaintOperationsController {
   }
 
   @Get('packaging-compliances')
+  @ModuleKey('ops:paint:packaging_voc')
   @Roles(
     Role.FLAMMABLE_PACKAGING_COMPLIANCE_MANAGER,
     Role.PACKING_MANAGER,

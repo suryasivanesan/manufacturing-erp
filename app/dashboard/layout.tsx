@@ -32,7 +32,10 @@ import {
   ALL_ERP_MODULE_KEYS,
   ErpModuleKey,
   getDefaultAllowedModulesClient,
+  getPermittedSpecializedOps,
   getRouteModuleKey,
+  resolveSectorFromSubCategory,
+  SpecializedOpsModuleMeta,
 } from '../../lib/rolePermissions';
 
 export default function DashboardLayout({
@@ -50,6 +53,7 @@ export default function DashboardLayout({
   const [permissionsLoaded, setPermissionsLoaded] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [unreadNotifCount, setUnreadNotifCount] = useState<number>(0);
+  const [activeOpsTabParam, setActiveOpsTabParam] = useState<string | null>(null);
 
   const fetchEffectivePermissions = useCallback(async (token: string, fallbackUser?: UserPayload | null) => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -164,10 +168,38 @@ export default function DashboardLayout({
     };
   }, [fetchEffectivePermissions]);
 
-  // Close mobile drawer on route navigation
+  // Close mobile drawer on route navigation & sync URL ?tab= query param
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      setActiveOpsTabParam(params.get('tab'));
+    }
   }, [pathname]);
+
+  useEffect(() => {
+    const handleOpsNav = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: string }>).detail;
+      if (detail?.tab) {
+        setActiveOpsTabParam(detail.tab);
+      } else if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        setActiveOpsTabParam(params.get('tab'));
+      }
+    };
+    const handlePop = () => {
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        setActiveOpsTabParam(params.get('tab'));
+      }
+    };
+    window.addEventListener('erp-roles-nav', handleOpsNav);
+    window.addEventListener('popstate', handlePop);
+    return () => {
+      window.removeEventListener('erp-roles-nav', handleOpsNav);
+      window.removeEventListener('popstate', handlePop);
+    };
+  }, []);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -206,6 +238,16 @@ export default function DashboardLayout({
     return new Set<ErpModuleKey>(allowedModules);
   }, [isSuperAdmin, allowedModules]);
 
+  const companySector = useMemo(
+    () => resolveSectorFromSubCategory(currentUser?.company?.subCategory || currentUser?.subCategory),
+    [currentUser?.company?.subCategory, currentUser?.subCategory],
+  );
+
+  const permittedSpecializedOps: SpecializedOpsModuleMeta[] = useMemo(
+    () => getPermittedSpecializedOps(allowedModules, companySector, isSuperAdmin),
+    [allowedModules, companySector, isSuperAdmin],
+  );
+
   // Navigation Links with module keys
   const navSections = [
     {
@@ -225,14 +267,6 @@ export default function DashboardLayout({
           icon: Users,
           badge: '10 Depts',
           badgeColor: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300',
-        },
-        {
-          moduleKey: 'roles' as ErpModuleKey,
-          name: 'Specialized Operations',
-          href: '/dashboard/roles',
-          icon: Sparkles,
-          badge: 'Operations Hub',
-          badgeColor: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
         },
         {
           moduleKey: 'super-admin' as ErpModuleKey,
@@ -337,13 +371,20 @@ export default function DashboardLayout({
     .filter((section) => section.items.length > 0);
 
   const currentRouteModule = getRouteModuleKey(pathname);
+  const isSpecializedTabUnauthorized =
+    currentRouteModule === 'roles-hub' &&
+    Boolean(activeOpsTabParam) &&
+    !permittedSpecializedOps.some((op) => op.tabKey === activeOpsTabParam);
+
   const isRouteUnauthorized =
     permissionsLoaded &&
     Boolean(currentUser) &&
     !isSuperAdmin &&
     currentRouteModule !== null &&
     currentRouteModule !== 'dashboard' &&
-    !effectiveModuleSet.has(currentRouteModule);
+    (currentRouteModule === 'roles-hub'
+      ? permittedSpecializedOps.length === 0 || isSpecializedTabUnauthorized
+      : !effectiveModuleSet.has(currentRouteModule));
 
   const isLinkActive = (href: string, exact?: boolean) => {
     if (exact) {
@@ -417,6 +458,57 @@ export default function DashboardLayout({
             </nav>
           </div>
         ))}
+
+        {/* Granular Specialized Operations Hub Section */}
+        {permittedSpecializedOps.length > 0 && (
+          <div>
+            <div className="px-2.5 mb-1.5 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span>Specialized Operations Hub</span>
+              <span className="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/70 text-[9px]">
+                {permittedSpecializedOps.length}
+              </span>
+            </div>
+            <nav className="space-y-0.5">
+              {permittedSpecializedOps.map((op, idx) => {
+                const isOnRolesPage = pathname.startsWith('/dashboard/roles');
+                const active =
+                  isOnRolesPage &&
+                  (activeOpsTabParam ? activeOpsTabParam === op.tabKey : idx === 0);
+                return (
+                  <Link
+                    key={op.key}
+                    href={op.route}
+                    onClick={() => {
+                      setActiveOpsTabParam(op.tabKey);
+                      window.dispatchEvent(
+                        new CustomEvent('erp-roles-nav', {
+                          detail: { sector: op.sector, tab: op.tabKey },
+                        }),
+                      );
+                    }}
+                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-all ${
+                      active
+                        ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200 dark:border-amber-900/50'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title={op.description}
+                  >
+                    <div className="flex items-center gap-2.5 truncate">
+                      <Sparkles
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          active
+                            ? 'text-amber-600 dark:text-amber-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      />
+                      <span className="truncate">{op.label}</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        )}
 
         {/* Tenant Organization Metadata Box */}
         <div>

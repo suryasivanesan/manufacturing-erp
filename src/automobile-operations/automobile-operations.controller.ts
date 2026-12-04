@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('automobile-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class AutomobileOperationsController {
   constructor(private readonly autoService: AutomobileOperationsService) {}
 
@@ -35,6 +34,7 @@ export class AutomobileOperationsController {
 
   @Post('kanban')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:automobile:kanban_jis')
   @Roles(
     Role.JIT_JIS_SUPPLY_CHAIN_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -52,6 +52,7 @@ export class AutomobileOperationsController {
   }
 
   @Get('kanban')
+  @ModuleKey('ops:automobile:kanban_jis')
   @Roles(
     Role.JIT_JIS_SUPPLY_CHAIN_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -66,6 +67,7 @@ export class AutomobileOperationsController {
   }
 
   @Patch('kanban/:id/status')
+  @ModuleKey('ops:automobile:kanban_jis')
   @Roles(
     Role.JIT_JIS_SUPPLY_CHAIN_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -89,6 +91,7 @@ export class AutomobileOperationsController {
 
   @Post('press-shop')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:automobile:press_biw')
   @Roles(
     Role.PRESS_SHOP_BIW_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -105,6 +108,7 @@ export class AutomobileOperationsController {
   }
 
   @Get('press-shop')
+  @ModuleKey('ops:automobile:press_biw')
   @Roles(
     Role.PRESS_SHOP_BIW_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -124,6 +128,7 @@ export class AutomobileOperationsController {
 
   @Post('assembly')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:automobile:tcf_assembly')
   @Roles(
     Role.VEHICLE_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -140,6 +145,7 @@ export class AutomobileOperationsController {
   }
 
   @Get('assembly')
+  @ModuleKey('ops:automobile:tcf_assembly')
   @Roles(
     Role.VEHICLE_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -154,6 +160,7 @@ export class AutomobileOperationsController {
   }
 
   @Patch('assembly/:id/station')
+  @ModuleKey('ops:automobile:tcf_assembly')
   @Roles(
     Role.VEHICLE_ASSEMBLY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -176,6 +183,7 @@ export class AutomobileOperationsController {
 
   @Post('paint-shop')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:automobile:ed_paint_shop')
   @Roles(
     Role.PAINT_SHOP_ANTI_CORROSION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -192,6 +200,7 @@ export class AutomobileOperationsController {
   }
 
   @Get('paint-shop')
+  @ModuleKey('ops:automobile:ed_paint_shop')
   @Roles(
     Role.PAINT_SHOP_ANTI_CORROSION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -211,6 +220,7 @@ export class AutomobileOperationsController {
 
   @Post('eol-vin')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:automobile:eol_vin')
   @Roles(
     Role.EOL_TESTING_VIN_MANAGER,
     Role.QUALITY_MANAGER,
@@ -227,6 +237,7 @@ export class AutomobileOperationsController {
   }
 
   @Get('eol-vin')
+  @ModuleKey('ops:automobile:eol_vin')
   @Roles(
     Role.EOL_TESTING_VIN_MANAGER,
     Role.QUALITY_MANAGER,
@@ -242,6 +253,7 @@ export class AutomobileOperationsController {
 
   @Post('eol-vin/:id/gate-pass')
   @HttpCode(HttpStatus.OK)
+  @ModuleKey('ops:automobile:eol_vin')
   @Roles(
     Role.EOL_TESTING_VIN_MANAGER,
     Role.QUALITY_MANAGER,
@@ -258,6 +270,13 @@ export class AutomobileOperationsController {
   // =========================================================================
 
   @Get('summary')
+  @ModuleKey(
+    'ops:automobile:kanban_jis',
+    'ops:automobile:press_biw',
+    'ops:automobile:tcf_assembly',
+    'ops:automobile:ed_paint_shop',
+    'ops:automobile:eol_vin',
+  )
   @Roles(
     Role.JIT_JIS_SUPPLY_CHAIN_MANAGER,
     Role.PRESS_SHOP_BIW_MANAGER,

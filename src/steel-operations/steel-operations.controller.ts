@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('steel-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class SteelOperationsController {
   constructor(private readonly steelService: SteelOperationsService) {}
 
@@ -40,6 +39,7 @@ export class SteelOperationsController {
    */
   @Post('weighbridge/slips')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:steel:weighbridge')
   @Roles(
     Role.WEIGHBRIDGE_LOGISTICS_MANAGER,
     Role.CEO,
@@ -60,6 +60,7 @@ export class SteelOperationsController {
    * GET /steel-operations/weighbridge/slips
    */
   @Get('weighbridge/slips')
+  @ModuleKey('ops:steel:weighbridge')
   @Roles(
     Role.WEIGHBRIDGE_LOGISTICS_MANAGER,
     Role.CEO,
@@ -77,6 +78,7 @@ export class SteelOperationsController {
    * PATCH /steel-operations/weighbridge/slips/:id/approve
    */
   @Patch('weighbridge/slips/:id/approve')
+  @ModuleKey('ops:steel:weighbridge')
   @Roles(
     Role.WEIGHBRIDGE_LOGISTICS_MANAGER,
     Role.CEO,
@@ -102,6 +104,7 @@ export class SteelOperationsController {
    */
   @Post('metallurgy/heat-tests')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:steel:metallurgy')
   @Roles(
     Role.METALLURGY_LAB_INCHARGE,
     Role.CEO,
@@ -119,6 +122,7 @@ export class SteelOperationsController {
    * GET /steel-operations/metallurgy/heat-tests
    */
   @Get('metallurgy/heat-tests')
+  @ModuleKey('ops:steel:metallurgy')
   @Roles(
     Role.METALLURGY_LAB_INCHARGE,
     Role.CEO,
@@ -136,6 +140,7 @@ export class SteelOperationsController {
    * GET /steel-operations/metallurgy/heat-tests/:id/mtc
    */
   @Get('metallurgy/heat-tests/:id/mtc')
+  @ModuleKey('ops:steel:metallurgy')
   @Roles(
     Role.METALLURGY_LAB_INCHARGE,
     Role.CEO,
@@ -159,6 +164,7 @@ export class SteelOperationsController {
    */
   @Post('jobwork/challans')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:steel:jobwork')
   @Roles(
     Role.SUBCONTRACTING_JOBWORK_MANAGER,
     Role.CEO,
@@ -179,6 +185,7 @@ export class SteelOperationsController {
    * GET /steel-operations/jobwork/challans
    */
   @Get('jobwork/challans')
+  @ModuleKey('ops:steel:jobwork')
   @Roles(
     Role.SUBCONTRACTING_JOBWORK_MANAGER,
     Role.CEO,
@@ -195,6 +202,7 @@ export class SteelOperationsController {
    * PATCH /steel-operations/jobwork/challans/:id/reconcile
    */
   @Patch('jobwork/challans/:id/reconcile')
+  @ModuleKey('ops:steel:jobwork')
   @Roles(
     Role.SUBCONTRACTING_JOBWORK_MANAGER,
     Role.CEO,
@@ -221,6 +229,7 @@ export class SteelOperationsController {
    */
   @Post('ehs/incidents')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:steel:ehs')
   @Roles(
     Role.EHS_SAFETY_MANAGER,
     Role.CEO,
@@ -237,6 +246,7 @@ export class SteelOperationsController {
    * GET /steel-operations/ehs/incidents
    */
   @Get('ehs/incidents')
+  @ModuleKey('ops:steel:ehs')
   @Roles(
     Role.EHS_SAFETY_MANAGER,
     Role.CEO,
@@ -252,6 +262,7 @@ export class SteelOperationsController {
    * PATCH /steel-operations/ehs/permits/:id/approve
    */
   @Patch('ehs/permits/:id/approve')
+  @ModuleKey('ops:steel:ehs')
   @Roles(
     Role.EHS_SAFETY_MANAGER,
     Role.CEO,

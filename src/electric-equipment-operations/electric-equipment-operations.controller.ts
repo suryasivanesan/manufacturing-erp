@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('electric-equipment-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class ElectricEquipmentOperationsController {
   constructor(
     private readonly electricEquipmentService: ElectricEquipmentOperationsService,
@@ -37,6 +36,7 @@ export class ElectricEquipmentOperationsController {
 
   @Post('winding-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electric_equipment:coil_winding')
   @Roles(
     Role.WINDING_COIL_FABRICATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -53,6 +53,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('winding-logs')
+  @ModuleKey('ops:electric_equipment:coil_winding')
   @Roles(
     Role.WINDING_COIL_FABRICATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -66,6 +67,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('winding-logs/:id')
+  @ModuleKey('ops:electric_equipment:coil_winding')
   @Roles(
     Role.WINDING_COIL_FABRICATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -83,6 +85,7 @@ export class ElectricEquipmentOperationsController {
 
   @Post('core-assembly-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electric_equipment:core_lamination')
   @Roles(
     Role.CORE_ASSEMBLY_LAMINATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -100,6 +103,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('core-assembly-logs')
+  @ModuleKey('ops:electric_equipment:core_lamination')
   @Roles(
     Role.CORE_ASSEMBLY_LAMINATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -113,6 +117,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('core-assembly-logs/:id')
+  @ModuleKey('ops:electric_equipment:core_lamination')
   @Roles(
     Role.CORE_ASSEMBLY_LAMINATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -130,6 +135,7 @@ export class ElectricEquipmentOperationsController {
 
   @Post('vpi-process-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electric_equipment:vpi_insulation')
   @Roles(
     Role.VPI_INSULATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -146,6 +152,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('vpi-process-logs')
+  @ModuleKey('ops:electric_equipment:vpi_insulation')
   @Roles(
     Role.VPI_INSULATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -158,6 +165,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('vpi-process-logs/:id')
+  @ModuleKey('ops:electric_equipment:vpi_insulation')
   @Roles(
     Role.VPI_INSULATION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -175,6 +183,7 @@ export class ElectricEquipmentOperationsController {
 
   @Post('hv-testing-records')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electric_equipment:hv_testing')
   @Roles(
     Role.HV_ROUTINE_TESTING_MANAGER,
     Role.QUALITY_MANAGER,
@@ -191,6 +200,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('hv-testing-records')
+  @ModuleKey('ops:electric_equipment:hv_testing')
   @Roles(
     Role.HV_ROUTINE_TESTING_MANAGER,
     Role.QUALITY_MANAGER,
@@ -204,6 +214,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Patch('hv-testing-records/:id/certify')
+  @ModuleKey('ops:electric_equipment:hv_testing')
   @Roles(
     Role.HV_ROUTINE_TESTING_MANAGER,
     Role.QUALITY_MANAGER,
@@ -224,6 +235,7 @@ export class ElectricEquipmentOperationsController {
 
   @Post('busbar-enclosure-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:electric_equipment:busbar_enclosure')
   @Roles(
     Role.BUSBAR_FABRICATION_ENCLOSURE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -240,6 +252,7 @@ export class ElectricEquipmentOperationsController {
   }
 
   @Get('busbar-enclosure-logs')
+  @ModuleKey('ops:electric_equipment:busbar_enclosure')
   @Roles(
     Role.BUSBAR_FABRICATION_ENCLOSURE_MANAGER,
     Role.PRODUCTION_MANAGER,

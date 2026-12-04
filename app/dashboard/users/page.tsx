@@ -86,6 +86,14 @@ import {
 } from '../../../types/rbac';
 import { UserPayload } from '../../../types/auth';
 import RolePermissionsMatrix from '../../../components/rbac/RolePermissionsMatrix';
+import {
+  ALL_ERP_MODULE_KEYS,
+  ErpModuleKey,
+  getDefaultAllowedModulesClient,
+  getFirstSpecializedHref,
+  hasAnySpecializedAccess,
+  resolveSectorFromSubCategory,
+} from '../../../lib/rolePermissions';
 
 const DEPARTMENT_ICONS: Record<DepartmentKey, React.ComponentType<{ className?: string }>> = {
   EXECUTIVE: Crown,
@@ -221,6 +229,18 @@ export default function UserManagementPage() {
   // Filters & Navigation
   const [activeTab, setActiveTab] = useState<'directory' | 'matrix' | 'permissions' | 'dairy_roles' | 'automobile_roles' | 'electronical_roles' | 'electric_equipment_roles' | 'cable_wire_roles' | 'textiles_roles' | 'jewellery_roles' | 'leather_roles' | 'furniture_roles' | 'pipes_roles' | 'rubber_roles' | 'paint_roles' | 'chemical_roles' | 'glass_roles' | 'steel_roles'>('directory');
   const isSuperAdmin = String(currentUser?.role || '').toUpperCase() === 'SUPER_ADMIN';
+  const effectiveUserModules: ErpModuleKey[] = useMemo(() => {
+    if (isSuperAdmin) return ALL_ERP_MODULE_KEYS;
+    if (Array.isArray(currentUser?.allowedModules) && currentUser.allowedModules.length > 0) {
+      return currentUser.allowedModules as ErpModuleKey[];
+    }
+    return getDefaultAllowedModulesClient(currentUser?.role, currentUser?.department);
+  }, [isSuperAdmin, currentUser]);
+  const userSectorKey = resolveSectorFromSubCategory(
+    currentUser?.company?.subCategory || currentUser?.subCategory,
+  );
+  const canLaunchOpsHub = hasAnySpecializedAccess(effectiveUserModules, userSectorKey, isSuperAdmin);
+  const opsHubHref = getFirstSpecializedHref(effectiveUserModules, userSectorKey, isSuperAdmin);
   const [selectedDepartment, setSelectedDepartment] = useState<DepartmentKey | 'ALL' | 'DAIRY_SPECIALIZED' | 'AUTOMOBILE_SPECIALIZED' | 'ELECTRONICAL_SPECIALIZED' | 'ELECTRIC_EQUIPMENT_SPECIALIZED' | 'CABLE_WIRE_SPECIALIZED' | 'TEXTILES_SPECIALIZED' | 'JEWELLERY_SPECIALIZED' | 'LEATHER_SPECIALIZED' | 'FURNITURE_SPECIALIZED' | 'PIPES_SPECIALIZED' | 'RUBBER_SPECIALIZED' | 'PAINT_SPECIALIZED' | 'CHEMICAL_SPECIALIZED' | 'STEEL_SPECIALIZED' | 'GLASS_SPECIALIZED'>('ALL');
   const [selectedDesignation, setSelectedDesignation] = useState<DesignationKey | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -1058,32 +1078,38 @@ export default function UserManagementPage() {
               <span>Dashboard</span>
             </Link>
 
-            <Link
-              href="/dashboard/roles"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
-              title="Launch Specialized Operations Workflow Hub"
-            >
-              <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>Operations Hub</span>
-            </Link>
+            {canLaunchOpsHub && (
+              <Link
+                href={opsHubHref}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+                title="Launch Specialized Operations Workflow Hub"
+              >
+                <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                <span>Operations Hub</span>
+              </Link>
+            )}
 
-            <Link
-              href="/dashboard/super-admin"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
-              title="Super Admin Executive Control"
-            >
-              <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Super Admin</span>
-            </Link>
+            {(isSuperAdmin || effectiveUserModules.includes('super-admin')) && (
+              <Link
+                href="/dashboard/super-admin"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+                title="Super Admin Executive Control"
+              >
+                <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>Super Admin</span>
+              </Link>
+            )}
 
-            <Link
-              href="/dashboard/executive"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
-              title="Executive Leadership Portal"
-            >
-              <Award className="w-4 h-4 text-indigo-600 shrink-0" />
-              <span>Executive</span>
-            </Link>
+            {(isSuperAdmin || effectiveUserModules.includes('executive')) && (
+              <Link
+                href="/dashboard/executive"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs sm:text-sm font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
+                title="Executive Leadership Portal"
+              >
+                <Award className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span>Executive</span>
+              </Link>
+            )}
 
             {currentUser ? (
               <div className="hidden sm:flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800 whitespace-nowrap shrink-0">

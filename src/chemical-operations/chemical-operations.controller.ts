@@ -25,7 +25,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('chemical-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class ChemicalOperationsController {
   constructor(private readonly chemicalService: ChemicalOperationsService) {}
 
@@ -35,6 +34,7 @@ export class ChemicalOperationsController {
 
   @Post('formulas')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:chemical:rd_formula')
   @Roles(
     Role.RD_FORMULA_CHEMIST_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -48,6 +48,7 @@ export class ChemicalOperationsController {
   }
 
   @Get('formulas')
+  @ModuleKey('ops:chemical:rd_formula')
   @Roles(
     Role.RD_FORMULA_CHEMIST_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -63,6 +64,7 @@ export class ChemicalOperationsController {
   }
 
   @Patch('formulas/:id/authorize')
+  @ModuleKey('ops:chemical:rd_formula')
   @Roles(
     Role.RD_FORMULA_CHEMIST_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -85,6 +87,7 @@ export class ChemicalOperationsController {
 
   @Post('hazmat')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:chemical:ehs_hazmat')
   @Roles(
     Role.EHS_HAZMAT_MANAGER,
     Role.SECURITY_MANAGER,
@@ -98,6 +101,7 @@ export class ChemicalOperationsController {
   }
 
   @Get('hazmat')
+  @ModuleKey('ops:chemical:ehs_hazmat')
   @Roles(
     Role.EHS_HAZMAT_MANAGER,
     Role.SECURITY_MANAGER,
@@ -117,6 +121,7 @@ export class ChemicalOperationsController {
 
   @Post('lab-tests')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:chemical:qa_lab')
   @Roles(
     Role.QA_ANALYTICAL_LAB_MANAGER,
     Role.QUALITY_MANAGER,
@@ -130,6 +135,7 @@ export class ChemicalOperationsController {
   }
 
   @Get('lab-tests')
+  @ModuleKey('ops:chemical:qa_lab')
   @Roles(
     Role.QA_ANALYTICAL_LAB_MANAGER,
     Role.QUALITY_MANAGER,
@@ -150,6 +156,7 @@ export class ChemicalOperationsController {
 
   @Post('reactor-cycles')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:chemical:reactor_batch')
   @Roles(
     Role.REACTOR_BATCH_PRODUCTION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -163,6 +170,7 @@ export class ChemicalOperationsController {
   }
 
   @Get('reactor-cycles')
+  @ModuleKey('ops:chemical:reactor_batch')
   @Roles(
     Role.REACTOR_BATCH_PRODUCTION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -177,6 +185,7 @@ export class ChemicalOperationsController {
   }
 
   @Patch('reactor-cycles/:id/stage')
+  @ModuleKey('ops:chemical:reactor_batch')
   @Roles(
     Role.REACTOR_BATCH_PRODUCTION_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -210,6 +219,7 @@ export class ChemicalOperationsController {
 
   @Post('dangerous-goods')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:chemical:dangerous_goods')
   @Roles(
     Role.HAZARDOUS_LOGISTICS_MANAGER,
     Role.INVENTORY_MANAGER,
@@ -223,6 +233,7 @@ export class ChemicalOperationsController {
   }
 
   @Get('dangerous-goods')
+  @ModuleKey('ops:chemical:dangerous_goods')
   @Roles(
     Role.HAZARDOUS_LOGISTICS_MANAGER,
     Role.INVENTORY_MANAGER,

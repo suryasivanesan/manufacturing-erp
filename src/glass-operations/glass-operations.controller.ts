@@ -26,7 +26,6 @@ import { Role } from '../auth/constants/rbac.constants';
 
 @Controller('glass-operations')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@ModuleKey('roles')
 export class GlassOperationsController {
   constructor(private readonly glassService: GlassOperationsService) {}
 
@@ -40,6 +39,7 @@ export class GlassOperationsController {
    */
   @Post('batch-formulas')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:glass:batch_house')
   @Roles(
     Role.BATCH_HOUSE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -60,6 +60,7 @@ export class GlassOperationsController {
    * GET /glass-operations/batch-formulas
    */
   @Get('batch-formulas')
+  @ModuleKey('ops:glass:batch_house')
   @Roles(
     Role.BATCH_HOUSE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -79,6 +80,7 @@ export class GlassOperationsController {
    * PATCH /glass-operations/batch-formulas/:id/silo-levels
    */
   @Patch('batch-formulas/:id/silo-levels')
+  @ModuleKey('ops:glass:batch_house')
   @Roles(
     Role.BATCH_HOUSE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -105,6 +107,7 @@ export class GlassOperationsController {
    */
   @Post('kiln-logs')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:glass:kiln_furnace')
   @Roles(
     Role.KILN_FURNACE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -126,6 +129,7 @@ export class GlassOperationsController {
    * GET /glass-operations/kiln-logs
    */
   @Get('kiln-logs')
+  @ModuleKey('ops:glass:kiln_furnace')
   @Roles(
     Role.KILN_FURNACE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -146,6 +150,7 @@ export class GlassOperationsController {
    * GET /glass-operations/kiln-logs/summary
    */
   @Get('kiln-logs/summary')
+  @ModuleKey('ops:glass:kiln_furnace')
   @Roles(
     Role.KILN_FURNACE_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -168,6 +173,7 @@ export class GlassOperationsController {
    */
   @Post('mould-tooling')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:glass:mould_tooling')
   @Roles(
     Role.MOULD_TOOLING_MANAGER,
     Role.MACHINE_MAINTENANCE_MANAGER,
@@ -189,6 +195,7 @@ export class GlassOperationsController {
    * GET /glass-operations/mould-tooling
    */
   @Get('mould-tooling')
+  @ModuleKey('ops:glass:mould_tooling')
   @Roles(
     Role.MOULD_TOOLING_MANAGER,
     Role.MACHINE_MAINTENANCE_MANAGER,
@@ -209,6 +216,7 @@ export class GlassOperationsController {
    * PATCH /glass-operations/mould-tooling/:id/shots
    */
   @Patch('mould-tooling/:id/shots')
+  @ModuleKey('ops:glass:mould_tooling')
   @Roles(
     Role.MOULD_TOOLING_MANAGER,
     Role.MACHINE_MAINTENANCE_MANAGER,
@@ -230,6 +238,7 @@ export class GlassOperationsController {
    * PATCH /glass-operations/mould-tooling/:id/refurbish
    */
   @Patch('mould-tooling/:id/refurbish')
+  @ModuleKey('ops:glass:mould_tooling')
   @Roles(
     Role.MOULD_TOOLING_MANAGER,
     Role.MACHINE_MAINTENANCE_MANAGER,
@@ -255,6 +264,7 @@ export class GlassOperationsController {
    */
   @Post('thermal-inspections')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:glass:thermal_quality')
   @Roles(
     Role.THERMAL_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -275,6 +285,7 @@ export class GlassOperationsController {
    * GET /glass-operations/thermal-inspections
    */
   @Get('thermal-inspections')
+  @ModuleKey('ops:glass:thermal_quality')
   @Roles(
     Role.THERMAL_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -293,6 +304,7 @@ export class GlassOperationsController {
    * PATCH /glass-operations/thermal-inspections/:id/status
    */
   @Patch('thermal-inspections/:id/status')
+  @ModuleKey('ops:glass:thermal_quality')
   @Roles(
     Role.THERMAL_QUALITY_INCHARGE,
     Role.QUALITY_MANAGER,
@@ -319,6 +331,7 @@ export class GlassOperationsController {
    */
   @Post('cullet-recovery')
   @HttpCode(HttpStatus.CREATED)
+  @ModuleKey('ops:glass:cullet_recovery')
   @Roles(
     Role.CULLET_RECOVERY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -340,6 +353,7 @@ export class GlassOperationsController {
    * GET /glass-operations/cullet-recovery
    */
   @Get('cullet-recovery')
+  @ModuleKey('ops:glass:cullet_recovery')
   @Roles(
     Role.CULLET_RECOVERY_MANAGER,
     Role.PRODUCTION_MANAGER,
@@ -357,6 +371,7 @@ export class GlassOperationsController {
    * GET /glass-operations/cullet-recovery/metrics
    */
   @Get('cullet-recovery/metrics')
+  @ModuleKey('ops:glass:cullet_recovery')
   @Roles(
     Role.CULLET_RECOVERY_MANAGER,
     Role.PRODUCTION_MANAGER,
