@@ -58,27 +58,123 @@ export class BillingService {
     return products;
   }
 
+  private parseBillDateInput(raw?: string): Date {
+    const cleaned = String(raw || '').trim();
+    if (!cleaned) return new Date();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) {
+      const parsed = new Date(`${cleaned}T12:00:00.000Z`);
+      if (isNaN(parsed.getTime())) {
+        throw new BadRequestException('Invalid billDate provided.');
+      }
+      return parsed;
+    }
+    const parsed = new Date(cleaned);
+    if (isNaN(parsed.getTime())) {
+      throw new BadRequestException('Invalid billDate format.');
+    }
+    return parsed;
+  }
+
+  private parseDayBound(raw: string, endOfDay: boolean, label: string): Date {
+    const cleaned = String(raw || '').trim();
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(cleaned);
+    if (!match) {
+      throw new BadRequestException(`Invalid ${label}; expected YYYY-MM-DD.`);
+    }
+    const y = parseInt(match[1], 10);
+    const m = parseInt(match[2], 10);
+    const d = parseInt(match[3], 10);
+    const dt = endOfDay
+      ? new Date(Date.UTC(y, m - 1, d, 23, 59, 59, 999))
+      : new Date(Date.UTC(y, m - 1, d, 0, 0, 0, 0));
+    if (
+      dt.getUTCFullYear() !== y ||
+      dt.getUTCMonth() !== m - 1 ||
+      dt.getUTCDate() !== d
+    ) {
+      throw new BadRequestException(`Invalid calendar date for ${label}.`);
+    }
+    return dt;
+  }
+
   async listInvoices(
     user: BillingUserContext,
-    filters?: { search?: string; status?: string },
+    filters?: {
+      search?: string;
+      billNumber?: string;
+      customerName?: string;
+      mobile?: string;
+      date?: string;
+      fromDate?: string;
+      toDate?: string;
+      status?: string;
+    },
   ) {
     const companyId = this.requireCompanyId(user);
 
-    const where: any = { companyId };
+    const andConditions: any[] = [{ companyId }];
+
     const statusFilter = filters?.status?.trim().toUpperCase();
     if (statusFilter && statusFilter !== 'ALL') {
-      where.status = statusFilter;
+      andConditions.push({ status: statusFilter });
     }
 
     const q = filters?.search?.trim();
     if (q) {
-      where.OR = [
-        { invoiceNumber: { contains: q, mode: 'insensitive' } },
-        { customerName: { contains: q, mode: 'insensitive' } },
-        { customerPhone: { contains: q, mode: 'insensitive' } },
-        { customerEmail: { contains: q, mode: 'insensitive' } },
-      ];
+      andConditions.push({
+        OR: [
+          { invoiceNumber: { contains: q, mode: 'insensitive' } },
+          { customerName: { contains: q, mode: 'insensitive' } },
+          { customerPhone: { contains: q, mode: 'insensitive' } },
+          { customerEmail: { contains: q, mode: 'insensitive' } },
+        ],
+      });
     }
+
+    const billNum = filters?.billNumber?.trim();
+    if (billNum) {
+      andConditions.push({
+        invoiceNumber: { contains: billNum, mode: 'insensitive' },
+      });
+    }
+
+    const custName = filters?.customerName?.trim();
+    if (custName) {
+      andConditions.push({
+        customerName: { contains: custName, mode: 'insensitive' },
+      });
+    }
+
+    const mobile = filters?.mobile?.trim();
+    if (mobile) {
+      andConditions.push({
+        customerPhone: { contains: mobile, mode: 'insensitive' },
+      });
+    }
+
+    const exactDate = filters?.date?.trim();
+    const fromDate = filters?.fromDate?.trim();
+    const toDate = filters?.toDate?.trim();
+
+    if (exactDate) {
+      const start = this.parseDayBound(exactDate, false, 'date');
+      const end = this.parseDayBound(exactDate, true, 'date');
+      andConditions.push({ billDate: { gte: start, lte: end } });
+    } else if (fromDate || toDate) {
+      const range: any = {};
+      if (fromDate) {
+        range.gte = this.parseDayBound(fromDate, false, 'fromDate');
+      }
+      if (toDate) {
+        range.lte = this.parseDayBound(toDate, true, 'toDate');
+      }
+      if (range.gte && range.lte && range.lte.getTime() < range.gte.getTime()) {
+        throw new BadRequestException('toDate must be on or after fromDate.');
+      }
+      andConditions.push({ billDate: range });
+    }
+
+    const where = andConditions.length === 1 ? andConditions[0] : { AND: andConditions };
 
     const [invoices, allCompanyInvoices] = await Promise.all([
       this.prisma.invoice.findMany({
@@ -100,7 +196,7 @@ export class BillingService {
             orderBy: { createdAt: 'asc' },
           },
         },
-        orderBy: [{ createdAt: 'desc' }],
+        orderBy: [{ billDate: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.invoice.findMany({
         where: { companyId },
@@ -342,6 +438,7 @@ export class BillingService {
       }
 
       const now = new Date();
+      const resolvedBillDate = this.parseBillDateInput(dto.billDate);
       const created = await tx.invoice.create({
         data: {
           companyId,
@@ -361,7 +458,8 @@ export class BillingService {
           paidAmount,
           notes: dto.notes?.trim() || null,
           createdByUserId: user.id,
-          issuedAt: shouldDeductStock ? now : null,
+          billDate: resolvedBillDate,
+          issuedAt: shouldDeductStock ? resolvedBillDate : null,
           paidAt: targetStatus === 'PAID' ? now : null,
           items: {
             create: preparedItems,

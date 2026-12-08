@@ -5416,6 +5416,7 @@ model Invoice {
 
   notes           String?
   createdByUserId String?
+  billDate        DateTime      @default(now())
   issuedAt        DateTime?
   paidAt          DateTime?
   cancelledAt     DateTime?
@@ -5427,6 +5428,10 @@ model Invoice {
 
   @@unique([companyId, invoiceNumber])
   @@index([companyId])
+  @@index([companyId, billDate])
+  @@index([companyId, invoiceNumber])
+  @@index([companyId, customerPhone])
+  @@index([companyId, customerName])
   @@index([status])
   @@index([createdAt])
   @@map("invoices")

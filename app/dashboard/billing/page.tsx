@@ -65,6 +65,7 @@ interface InvoiceRecord {
   totalAmount: number;
   paidAmount: number;
   notes?: string | null;
+  billDate?: string | null;
   issuedAt?: string | null;
   paidAt?: string | null;
   cancelledAt?: string | null;
@@ -109,13 +110,19 @@ export default function BillingPage() {
   });
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [billNumberFilter, setBillNumberFilter] = useState<string>('');
+  const [customerNameFilter, setCustomerNameFilter] = useState<string>('');
+  const [mobileFilter, setMobileFilter] = useState<string>('');
+  const [billDateFilter, setBillDateFilter] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [feedbackSuccess, setFeedbackSuccess] = useState<string | null>(null);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
 
   // Create Bill / Invoice Modal State
   const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
+  const [billDateInput, setBillDateInput] = useState<string>(
+    () => new Date().toISOString().slice(0, 10),
+  );
   const [customerName, setCustomerName] = useState<string>('');
   const [customerPhone, setCustomerPhone] = useState<string>('');
   const [customerEmail, setCustomerEmail] = useState<string>('');
@@ -163,7 +170,10 @@ export default function BillingPage() {
     try {
       const params = new URLSearchParams();
       if (statusFilter !== 'ALL') params.set('status', statusFilter);
-      if (searchQuery.trim()) params.set('search', searchQuery.trim());
+      if (billNumberFilter.trim()) params.set('billNumber', billNumberFilter.trim());
+      if (customerNameFilter.trim()) params.set('customerName', customerNameFilter.trim());
+      if (mobileFilter.trim()) params.set('mobile', mobileFilter.trim());
+      if (billDateFilter.trim()) params.set('date', billDateFilter.trim());
 
       const [invRes, prodRes] = await Promise.all([
         fetch(`${apiUrl}/billing/invoices?${params.toString()}`, {
@@ -192,7 +202,64 @@ export default function BillingPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [statusFilter, searchQuery]);
+  }, [
+    statusFilter,
+    billNumberFilter,
+    customerNameFilter,
+    mobileFilter,
+    billDateFilter,
+  ]);
+
+  const handleClearFilters = () => {
+    setBillNumberFilter('');
+    setCustomerNameFilter('');
+    setMobileFilter('');
+    setBillDateFilter('');
+    setStatusFilter('ALL');
+  };
+
+  const hasActiveFilters = Boolean(
+    billNumberFilter.trim() ||
+      customerNameFilter.trim() ||
+      mobileFilter.trim() ||
+      billDateFilter.trim() ||
+      statusFilter !== 'ALL',
+  );
+
+  const groupedInvoicesByDate = useMemo(() => {
+    const groups = new Map<
+      string,
+      { dateKey: string; dateLabel: string; items: InvoiceRecord[]; dayTotal: number }
+    >();
+
+    for (const inv of invoices) {
+      const rawDate = inv.billDate || inv.issuedAt || inv.createdAt;
+      const dt = new Date(rawDate);
+      const dateKey = !isNaN(dt.getTime())
+        ? dt.toISOString().slice(0, 10)
+        : 'Unknown';
+      const dateLabel = !isNaN(dt.getTime())
+        ? dt.toLocaleDateString('en-US', {
+            weekday: 'short',
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'UTC',
+          })
+        : 'Unknown Date';
+
+      if (!groups.has(dateKey)) {
+        groups.set(dateKey, { dateKey, dateLabel, items: [], dayTotal: 0 });
+      }
+      const g = groups.get(dateKey)!;
+      g.items.push(inv);
+      if (inv.status !== 'CANCELLED' && inv.status !== 'DRAFT') {
+        g.dayTotal += Number(inv.totalAmount || 0);
+      }
+    }
+
+    return Array.from(groups.values());
+  }, [invoices]);
 
   useEffect(() => {
     fetchBillingData();
@@ -249,6 +316,7 @@ export default function BillingPage() {
 
   const openCreateModal = () => {
     const firstProd = products[0];
+    setBillDateInput(new Date().toISOString().slice(0, 10));
     setCustomerName('');
     setCustomerPhone('');
     setCustomerEmail('');
@@ -339,6 +407,7 @@ export default function BillingPage() {
 
     try {
       const payload: Record<string, any> = {
+        billDate: billDateInput || undefined,
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim() || undefined,
         customerEmail: customerEmail.trim() || undefined,
@@ -579,173 +648,254 @@ export default function BillingPage() {
           </div>
         </div>
 
-        {/* Search & Status Filters */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
-          <div className="relative flex-1 max-w-sm">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search invoice #, customer name, phone, email..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
-            />
+        {/* Multi-Field Search & Date-Wise Filter Bar */}
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                Bill Number
+              </label>
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="e.g. INV-2026-0001"
+                  value={billNumberFilter}
+                  onChange={(e) => setBillNumberFilter(e.target.value)}
+                  className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                Customer Name
+              </label>
+              <input
+                type="text"
+                placeholder="Search customer..."
+                value={customerNameFilter}
+                onChange={(e) => setCustomerNameFilter(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                Mobile Number
+              </label>
+              <input
+                type="text"
+                placeholder="Search mobile digits..."
+                value={mobileFilter}
+                onChange={(e) => setMobileFilter(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                Bill Date
+              </label>
+              <input
+                type="date"
+                value={billDateFilter}
+                onChange={(e) => setBillDateFilter(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                disabled={!hasActiveFilters}
+                className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 disabled:opacity-45 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors"
+              >
+                Clear Filters
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            {['ALL', 'ISSUED', 'PAID', 'PARTIAL', 'DRAFT', 'CANCELLED'].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                  statusFilter === st
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-                }`}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {['ALL', 'ISSUED', 'PAID', 'PARTIAL', 'DRAFT', 'CANCELLED'].map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setStatusFilter(st)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                    statusFilter === st
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+            <div className="text-[11px] font-semibold text-slate-500">
+              Showing {invoices.length} saved bill(s) across {groupedInvoicesByDate.length} date(s)
+            </div>
+          </div>
+        </div>
+
+        {/* Date-Wise Saved Bills History */}
+        {groupedInvoicesByDate.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10 text-center text-xs text-slate-500 shadow-sm">
+            {isLoading
+              ? 'Loading saved company bills...'
+              : 'No saved bills found matching your filters. Click "Create Bill / Invoice" to bill finished goods.'}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {groupedInvoicesByDate.map((group) => (
+              <div
+                key={group.dateKey}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm"
               >
-                {st}
-              </button>
+                <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-black text-slate-900 dark:text-white">
+                      {group.dateLabel}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                      {group.items.length} bill(s)
+                    </span>
+                  </div>
+                  <div className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
+                    Day Total: ₹{group.dayTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="bg-slate-50/50 dark:bg-slate-800/30 border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                      <tr>
+                        <th className="py-2 px-3">Bill Number</th>
+                        <th className="py-2 px-3">Customer Name</th>
+                        <th className="py-2 px-3">Mobile Number</th>
+                        <th className="py-2 px-3">Items</th>
+                        <th className="py-2 px-3 text-right">Total Amount</th>
+                        <th className="py-2 px-3 text-right">Paid / Balance</th>
+                        <th className="py-2 px-3">Status</th>
+                        <th className="py-2 px-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      {group.items.map((inv) => {
+                        const total = Number(inv.totalAmount || 0);
+                        const paid = Number(inv.paidAmount || 0);
+                        const balance = Math.max(0, total - paid);
+                        const isCancelled = inv.status === 'CANCELLED';
+                        const isPaid = inv.status === 'PAID';
+
+                        return (
+                          <tr key={inv.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                            <td className="py-2.5 px-3">
+                              <div className="font-mono font-bold text-blue-600">{inv.invoiceNumber}</div>
+                              <div className="text-[11px] text-slate-400">
+                                {new Date(inv.billDate || inv.issuedAt || inv.createdAt).toLocaleDateString('en-US', { timeZone: 'UTC' })}
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <div className="font-bold text-slate-900 dark:text-white">{inv.customerName}</div>
+                              {inv.customerGstin && (
+                                <div className="text-[11px] font-mono text-slate-400">
+                                  GSTIN: {inv.customerGstin}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">
+                              {inv.customerPhone || '—'}
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <div className="font-semibold text-slate-700 dark:text-slate-300">
+                                {inv.items?.length || 0} item(s)
+                              </div>
+                              <div className="text-[11px] text-slate-400 truncate max-w-[180px]">
+                                {inv.items?.map((i) => `${i.productName} ×${i.quantity}`).join(', ')}
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-mono font-black text-slate-900 dark:text-white">
+                              ₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-mono">
+                              <div className="text-emerald-600 font-bold">
+                                Paid: ₹{paid.toLocaleString()}
+                              </div>
+                              {!isCancelled && balance > 0 && (
+                                <div className="text-[11px] text-amber-600 font-semibold">
+                                  Due: ₹{balance.toLocaleString()}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                                  STATUS_BADGE[inv.status] || STATUS_BADGE.ISSUED
+                                }`}
+                              >
+                                {inv.status}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3 text-right">
+                              <div className="flex items-center justify-end gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => setViewingInvoice(inv)}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-[11px] font-bold"
+                                  title="View / Print Bill"
+                                >
+                                  <Eye className="w-3 h-3 text-blue-600" />
+                                  <span>View / Print</span>
+                                </button>
+
+                                {!isCancelled && !isPaid && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => openStatusActionModal(inv, 'PAID')}
+                                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"
+                                      title="Mark Fully Paid"
+                                    >
+                                      <CheckCircle2 className="w-3 h-3" />
+                                      <span>Paid</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => openStatusActionModal(inv, 'PARTIAL')}
+                                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold"
+                                      title="Record Partial Payment"
+                                    >
+                                      <CreditCard className="w-3 h-3" />
+                                      <span>Partial</span>
+                                    </button>
+                                  </>
+                                )}
+
+                                {!isCancelled && (
+                                  <button
+                                    type="button"
+                                    onClick={() => openStatusActionModal(inv, 'CANCELLED')}
+                                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
+                                    title="Cancel Invoice & Restore Stock"
+                                  >
+                                    <Ban className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-
-        {/* Invoices Table */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto shadow-sm">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th className="py-2.5 px-3">Invoice #</th>
-                <th className="py-2.5 px-3">Customer</th>
-                <th className="py-2.5 px-3">Billed Items</th>
-                <th className="py-2.5 px-3 text-right">Subtotal / Tax</th>
-                <th className="py-2.5 px-3 text-right">Total Amount</th>
-                <th className="py-2.5 px-3 text-right">Paid / Balance</th>
-                <th className="py-2.5 px-3">Status</th>
-                <th className="py-2.5 px-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {invoices.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-10 text-center text-xs text-slate-500">
-                    {isLoading
-                      ? 'Loading company invoices...'
-                      : 'No invoices found matching your filter. Click "Create Bill / Invoice" to bill finished goods.'}
-                  </td>
-                </tr>
-              ) : (
-                invoices.map((inv) => {
-                  const total = Number(inv.totalAmount || 0);
-                  const paid = Number(inv.paidAmount || 0);
-                  const balance = Math.max(0, total - paid);
-                  const isCancelled = inv.status === 'CANCELLED';
-                  const isPaid = inv.status === 'PAID';
-
-                  return (
-                    <tr key={inv.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                      <td className="py-2.5 px-3">
-                        <div className="font-mono font-bold text-blue-600">{inv.invoiceNumber}</div>
-                        <div className="text-[11px] text-slate-400">
-                          {new Date(inv.createdAt).toLocaleDateString()}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <div className="font-bold text-slate-900 dark:text-white">{inv.customerName}</div>
-                        <div className="text-[11px] text-slate-400">
-                          {inv.customerPhone || inv.customerEmail || (inv.customerGstin ? `GSTIN: ${inv.customerGstin}` : 'Walk-in / Direct')}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <div className="font-semibold text-slate-700 dark:text-slate-300">
-                          {inv.items?.length || 0} item(s)
-                        </div>
-                        <div className="text-[11px] text-slate-400 truncate max-w-[180px]">
-                          {inv.items?.map((i) => `${i.productName} ×${i.quantity}`).join(', ')}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono">
-                        <div>₹{Number(inv.subtotal || 0).toLocaleString()}</div>
-                        <div className="text-[11px] text-slate-400">
-                          Tax {inv.taxPercent}% (+₹{Number(inv.taxAmount || 0).toLocaleString()})
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-black text-slate-900 dark:text-white">
-                        ₹{total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono">
-                        <div className="text-emerald-600 font-bold">
-                          Paid: ₹{paid.toLocaleString()}
-                        </div>
-                        {!isCancelled && balance > 0 && (
-                          <div className="text-[11px] text-amber-600 font-semibold">
-                            Due: ₹{balance.toLocaleString()}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
-                            STATUS_BADGE[inv.status] || STATUS_BADGE.ISSUED
-                          }`}
-                        >
-                          {inv.status}
-                        </span>
-                      </td>
-                      <td className="py-2.5 px-3 text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setViewingInvoice(inv)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-[11px] font-bold"
-                            title="View / Print Receipt"
-                          >
-                            <Eye className="w-3 h-3 text-blue-600" />
-                            <span>Receipt</span>
-                          </button>
-
-                          {!isCancelled && !isPaid && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => openStatusActionModal(inv, 'PAID')}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"
-                                title="Mark Fully Paid"
-                              >
-                                <CheckCircle2 className="w-3 h-3" />
-                                <span>Paid</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => openStatusActionModal(inv, 'PARTIAL')}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold"
-                                title="Record Partial Payment"
-                              >
-                                <CreditCard className="w-3 h-3" />
-                                <span>Partial</span>
-                              </button>
-                            </>
-                          )}
-
-                          {!isCancelled && (
-                            <button
-                              type="button"
-                              onClick={() => openStatusActionModal(inv, 'CANCELLED')}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
-                              title="Cancel Invoice & Restore Stock"
-                            >
-                              <Ban className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+        )}
       </main>
 
       {/* MODAL 1: CREATE BILL / INVOICE */}
@@ -770,8 +920,20 @@ export default function BillingPage() {
             </div>
 
             <form onSubmit={handleCreateInvoice} className="space-y-4">
-              {/* Customer Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Customer Details & Bill Date */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+                    Bill Date *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={billDateInput}
+                    onChange={(e) => setBillDateInput(e.target.value)}
+                    className="w-full p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs font-mono font-bold"
+                  />
+                </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                     Customer Name *
@@ -787,7 +949,7 @@ export default function BillingPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
-                    Customer Phone
+                    Mobile Number
                   </label>
                   <input
                     type="text"
@@ -1174,7 +1336,7 @@ export default function BillingPage() {
                   {viewingInvoice.invoiceNumber}
                 </h3>
                 <div className="text-xs text-slate-500">
-                  {companyName} (#{tenantCode}) &bull; Issued {new Date(viewingInvoice.issuedAt || viewingInvoice.createdAt).toLocaleString()}
+                  {companyName} (#{tenantCode}) &bull; Bill Date: {new Date(viewingInvoice.billDate || viewingInvoice.issuedAt || viewingInvoice.createdAt).toLocaleDateString('en-US', { timeZone: 'UTC' })}
                 </div>
               </div>
               <div className="flex items-center gap-2">

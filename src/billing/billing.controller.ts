@@ -53,10 +53,23 @@ export class BillingController {
   listInvoices(
     @Request() req: any,
     @Query('search') search?: string,
+    @Query('billNumber') billNumber?: string,
+    @Query('customerName') customerName?: string,
+    @Query('mobile') mobile?: string,
+    @Query('customerPhone') customerPhone?: string,
+    @Query('date') date?: string,
+    @Query('fromDate') fromDate?: string,
+    @Query('toDate') toDate?: string,
     @Query('status') status?: string,
   ) {
     return this.billingService.listInvoices(this.extractUser(req), {
       search,
+      billNumber,
+      customerName,
+      mobile: mobile || customerPhone,
+      date,
+      fromDate,
+      toDate,
       status,
     });
   }

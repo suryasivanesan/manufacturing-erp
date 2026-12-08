@@ -73,6 +73,10 @@ export class CreateInvoiceDto {
   @IsOptional()
   notes?: string;
 
+  @IsString()
+  @IsOptional()
+  billDate?: string;
+
   @IsArray()
   @ArrayMinSize(1, { message: 'At least one product line item is required' })
   @ValidateNested({ each: true })
