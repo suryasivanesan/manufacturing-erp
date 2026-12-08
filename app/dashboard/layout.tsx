@@ -250,7 +250,18 @@ export default function DashboardLayout({
   );
 
   // Navigation Links with module keys
-  const navSections = [
+  const navSections: Array<{
+    title: string;
+    items: Array<{
+      moduleKey: ErpModuleKey;
+      name: string;
+      href: string;
+      icon: any;
+      exact?: boolean;
+      badge?: string;
+      badgeColor?: string;
+    }>;
+  }> = [
     {
       title: 'Core Administration',
       items: [
@@ -266,19 +277,17 @@ export default function DashboardLayout({
           name: 'Workforce & Roles',
           href: '/dashboard/users',
           icon: Users,
-          badge: '10 Depts',
-          badgeColor: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300',
         },
         {
           moduleKey: 'super-admin' as ErpModuleKey,
           name: 'Super Admin Portal',
           href: '/dashboard/super-admin',
           icon: ShieldAlert,
-          badge: unreadNotifCount > 0 ? `${unreadNotifCount} Alerts` : 'Control',
+          badge: unreadNotifCount > 0 ? `${unreadNotifCount} Alerts` : undefined,
           badgeColor:
             unreadNotifCount > 0
               ? 'bg-rose-500 text-white font-extrabold animate-pulse'
-              : 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
+              : undefined,
           exact: true,
         },
       ],
@@ -291,72 +300,54 @@ export default function DashboardLayout({
           name: 'Quality Department',
           href: '/dashboard/quality',
           icon: ShieldCheck,
-          badge: 'QA / QC',
-          badgeColor: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300',
         },
         {
           moduleKey: 'inventory' as ErpModuleKey,
           name: 'Inventory Department',
           href: '/dashboard/inventory',
           icon: Package,
-          badge: 'Storage',
-          badgeColor: 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300',
         },
         {
           moduleKey: 'finance' as ErpModuleKey,
           name: 'Finance Department',
           href: '/dashboard/finance',
           icon: Landmark,
-          badge: 'Ledgers',
-          badgeColor: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
         },
         {
           moduleKey: 'hr' as ErpModuleKey,
           name: 'HR Department',
           href: '/dashboard/hr',
           icon: UserCheck,
-          badge: 'Personnel',
-          badgeColor: 'bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300',
         },
         {
           moduleKey: 'procurement' as ErpModuleKey,
           name: 'Procurement Dept',
           href: '/dashboard/procurement',
           icon: ShoppingCart,
-          badge: 'Sourcing',
-          badgeColor: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
         },
         {
           moduleKey: 'sales' as ErpModuleKey,
           name: 'Sales Department',
           href: '/dashboard/sales',
           icon: TrendingUp,
-          badge: 'Revenue',
-          badgeColor: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
         },
         {
           moduleKey: 'billing' as ErpModuleKey,
           name: 'Billing & Invoicing',
           href: '/dashboard/billing',
           icon: Receipt,
-          badge: 'Invoices',
-          badgeColor: 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300',
         },
         {
           moduleKey: 'logistics' as ErpModuleKey,
           name: 'Logistics Department',
           href: '/dashboard/logistics',
           icon: Truck,
-          badge: 'Fleet',
-          badgeColor: 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300',
         },
         {
           moduleKey: 'gate-security' as ErpModuleKey,
           name: 'Gate Security',
           href: '/dashboard/gate-security',
           icon: ShieldAlert,
-          badge: 'Access',
-          badgeColor: 'bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300',
         },
       ],
     },
@@ -427,13 +418,13 @@ export default function DashboardLayout({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-all ${
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg font-semibold text-xs transition-all ${
                       active
                         ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 shadow-sm border border-blue-200 dark:border-blue-900/50'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 truncate">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <IconComponent
                         className={`w-3.5 h-3.5 shrink-0 ${
                           active
@@ -446,7 +437,7 @@ export default function DashboardLayout({
                     {item.badge && (
                       <span
                         className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 ${
-                          item.badgeColor || 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          item.badgeColor || 'bg-rose-500 text-white'
                         }`}
                       >
                         {item.badge}
@@ -486,7 +477,7 @@ export default function DashboardLayout({
                         }),
                       );
                     }}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-all ${
+                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-semibold text-xs transition-all ${
                       active
                         ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200 dark:border-amber-900/50'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
