@@ -30,3 +30,57 @@ body {
     scrollbar-width: none;
   }
 }
+
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes splashProgressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-splash-enter {
+  animation: splashFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-splash-glow {
+  animation: splashGlowPulse 3.6s ease-in-out infinite;
+}
+
+.animate-splash-progress {
+  animation: splashProgressFill 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-enter,
+  .animate-splash-glow,
+  .animate-splash-progress {
+    animation: none !important;
+  }
+  .animate-splash-progress {
+    width: 100%;
+  }
+}
